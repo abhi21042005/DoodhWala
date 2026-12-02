@@ -1,63 +1,85 @@
 
-<!-- ==================== ANIMATED HERO ==================== -->
+<!-- ====================================================== -->
+<!--          DOODHWALA | PREMIUM PROJECT README            -->
+<!-- ====================================================== -->
 
 <div align="center">
 
-<h1>DoodhWala</h1>
+<sub>● &nbsp; F U L L - S T A C K &nbsp; W E B &nbsp; A P P L I C A T I O N</sub>
 
-<a href="https://doodh-wala-six.vercel.app">
-<img src="https://readme-typing-svg.demolab.com?font=Montserrat&weight=800&size=52&duration=3000&pause=1800&color=10B981&center=true&vCenter=true&repeat=true&width=800&height=100&lines=DoodhWala;From+Farm+to+Doorstep" alt="DoodhWala"/>
-</a>
+<br/><br/>
 
-<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=21&duration=2800&pause=1000&color=34D399&center=true&vCenter=true&width=850&height=45&lines=Engineering+with+React.js+%26+Next.js;Modern+Full-Stack+Web+Architecture;Smart+Subscriptions+%26+Automated+Billing;Designed+for+a+Seamless+Experience" alt="Technology Animation"/>
+<img src="https://readme-typing-svg.demolab.com?font=Montserrat&weight=900&size=75&duration=2500&pause=3000&color=10B981&center=true&vCenter=true&repeat=true&width=850&height=110&lines=DoodhWala." alt="DoodhWala"/>
 
-<h3>Reimagining Dairy Distribution Through Modern Web Engineering</h3>
+<h2>Cow Milk Subscription & Delivery System</h2>
 
 <p>
-A full-stack dairy subscription and delivery management platform
-combining modern frontend engineering, server-side architecture,
-automated billing, and intelligent delivery workflows.
+<b>Fresh Milk. Smart Subscriptions. Seamless Deliveries.</b>
 </p>
 
-<img src="https://skillicons.dev/icons?i=react,nextjs&theme=dark" width="130" alt="React and Next.js"/>
+<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=21&duration=2800&pause=1200&color=34D399&center=true&vCenter=true&width=850&height=55&lines=Engineered+with+React.js+%26+Next.js;Where+Technology+Meets+Tradition;Intelligent+Subscriptions.+Automated+Billing.;From+Farm+to+Doorstep." alt="Engineering Animation"/>
+
+<p>
+A modern full-stack platform transforming traditional cow milk delivery
+into a seamless digital experience through personalized subscriptions,
+automated billing, prepaid wallets, and intelligent delivery management.
+</p>
+
+<br/>
+
+<a href="https://react.dev">
+<img src="https://skillicons.dev/icons?i=react&theme=dark" width="70" alt="React.js"/>
+</a>
+&nbsp;&nbsp;
+<a href="https://nextjs.org">
+<img src="https://skillicons.dev/icons?i=nextjs&theme=dark" width="70" alt="Next.js"/>
+</a>
 
 <br/><br/>
 
-<a href="https://react.dev">
-<img src="https://img.shields.io/badge/React-19-20232A?style=for-the-badge&logo=react&logoColor=61DAFB"/>
-</a>
-<a href="https://nextjs.org">
-<img src="https://img.shields.io/badge/Next.js-16-000000?style=for-the-badge&logo=nextdotjs&logoColor=white"/>
-</a>
-<img src="https://img.shields.io/badge/Architecture-Full%20Stack-059669?style=for-the-badge&logo=stackblitz&logoColor=white"/>
+<img src="https://img.shields.io/badge/REACT-19-20232A?style=for-the-badge&logo=react&logoColor=61DAFB"/>
+<img src="https://img.shields.io/badge/NEXT.JS-16-000000?style=for-the-badge&logo=nextdotjs&logoColor=white"/>
+<img src="https://img.shields.io/badge/ARCHITECTURE-FULL%20STACK-059669?style=for-the-badge"/>
 
 <br/><br/>
 
 <a href="https://doodh-wala-six.vercel.app">
-<img src="https://img.shields.io/badge/LIVE%20DEMO-Explore%20Application-10B981?style=for-the-badge&logo=vercel&logoColor=white"/>
+<img src="https://img.shields.io/badge/LIVE%20DEMO-Explore%20Application-059669?style=for-the-badge&logo=vercel&logoColor=white"/>
 </a>
-<a href="https://github.com/abhi21042005/DoodhWala">
+&nbsp;
+<a href="https://github.com/Rudrapratap0005/DoodhWala">
 <img src="https://img.shields.io/badge/SOURCE%20CODE-View%20Repository-181717?style=for-the-badge&logo=github&logoColor=white"/>
 </a>
 
 <br/><br/>
 
-<img src="https://img.shields.io/github/stars/abhi21042005/DoodhWala?style=flat-square&color=10B981&logo=github"/>
-<img src="https://img.shields.io/github/forks/abhi21042005/DoodhWala?style=flat-square&color=10B981"/>
-<img src="https://img.shields.io/github/last-commit/abhi21042005/DoodhWala?style=flat-square&color=10B981"/>
-<img src="https://img.shields.io/github/languages/top/abhi21042005/DoodhWala?style=flat-square&color=10B981"/>
-<img src="https://img.shields.io/github/repo-size/abhi21042005/DoodhWala?style=flat-square&color=10B981"/>
+<img src="https://img.shields.io/github/stars/Rudrapratap0005/DoodhWala?style=flat-square&color=10B981&logo=github"/>
+<img src="https://img.shields.io/github/forks/Rudrapratap0005/DoodhWala?style=flat-square&color=10B981"/>
+<img src="https://img.shields.io/github/last-commit/Rudrapratap0005/DoodhWala?style=flat-square&color=10B981"/>
+<img src="https://img.shields.io/github/languages/top/Rudrapratap0005/DoodhWala?style=flat-square&color=10B981"/>
+<img src="https://img.shields.io/github/repo-size/Rudrapratap0005/DoodhWala?style=flat-square&color=10B981"/>
+
+<br/><br/>
+
+<sub>
+D E S I G N E D &nbsp; F O R &nbsp; R E A L &nbsp; L I F E
+&nbsp; • &nbsp;
+B U I L T &nbsp; W I T H &nbsp; P U R P O S E
+</sub>
 
 <br/><br/>
 
 <p>
-<a href="#overview">Overview</a> •
-<a href="#technology-stack">Technology</a> •
-<a href="#core-features">Features</a> •
-<a href="#system-architecture">Architecture</a> •
-<a href="#getting-started">Installation</a> •
-<a href="#project-team">Team</a>
+<a href="#01--overview">Overview</a> &nbsp;•&nbsp;
+<a href="#02--technology-stack">Technology</a> &nbsp;•&nbsp;
+<a href="#03--application-preview">Preview</a> &nbsp;•&nbsp;
+<a href="#04--core-features">Features</a> &nbsp;•&nbsp;
+<a href="#07--system-architecture">Architecture</a> &nbsp;•&nbsp;
+<a href="#14--getting-started">Installation</a> &nbsp;•&nbsp;
+<a href="#18--project-team">Team</a>
 </p>
+
+<br/>
 
 <img src="https://images.unsplash.com/photo-1550583724-b2692b85b150?auto=format&fit=crop&w=1400&h=450&q=85" width="100%" alt="Fresh Dairy Products"/>
 
@@ -65,21 +87,29 @@ automated billing, and intelligent delivery workflows.
 
 ---
 
-<!-- ==================== OVERVIEW ==================== -->
+<!-- ==================== 01 OVERVIEW ==================== -->
 
-## Overview
+## 01 / Overview
 
-**DoodhWala** is a modern full-stack dairy subscription and delivery management platform built primarily with **React.js and Next.js**.
+<img src="https://img.shields.io/badge/PRODUCT-OVERVIEW-059669?style=flat-square"/>
 
-The platform enables household customers to personalize milk subscriptions, manage prepaid balances, schedule deliveries, and track transactions while providing dairy administrators with centralized operational controls.
+**DoodhWala** is a full-stack **Cow Milk Subscription & Delivery System** designed to modernize traditional dairy operations through an integrated digital platform.
 
-Designed around regional dairy operations in Punjab, India, the application demonstrates practical implementation of modern frontend development, backend engineering, database management, and automated business workflows.
+Built primarily with **React.js 19 and Next.js 16**, the application combines component-driven frontend engineering, server-side application architecture, relational database management, and automated business workflows.
+
+Customers can personalize milk subscriptions, manage prepaid wallet balances, modify delivery schedules, and monitor transactions. Dairy administrators can manage customers, product pricing, delivery operations, and billing through a centralized dashboard.
+
+### Bridging Tradition with Technology
 
 <table>
 <tr>
 <td width="50%" valign="top">
 
 <h3>The Challenge</h3>
+
+<sub>TRADITIONAL DAIRY OPERATIONS</sub>
+
+<br/><br/>
 
 <ul>
 <li>Manual subscription records</li>
@@ -95,13 +125,17 @@ Designed around regional dairy operations in Punjab, India, the application demo
 
 <h3>Our Solution</h3>
 
+<sub>MODERN DIGITAL EXPERIENCE</sub>
+
+<br/><br/>
+
 <ul>
 <li>Digital subscription management</li>
 <li>Personalized weekly milk plans</li>
 <li>Transparent prepaid wallets</li>
 <li>Interactive delivery calendars</li>
 <li>Automated billing operations</li>
-<li>Centralized administrative controls</li>
+<li>Centralized administration</li>
 </ul>
 
 </td>
@@ -110,68 +144,88 @@ Designed around regional dairy operations in Punjab, India, the application demo
 
 <div align="center">
 
-| Domain | Architecture | Core Frameworks | Deployment |
+| Product Domain | Architecture | Core Frameworks | Deployment |
 | :---: | :---: | :---: | :---: |
-| DairyTech | Full Stack | React & Next.js | Vercel |
+| DairyTech | Full Stack | React.js & Next.js | Vercel |
 
 </div>
 
 ---
 
-<!-- ==================== TECHNOLOGY STACK ==================== -->
+<!-- ==================== 02 TECHNOLOGY ==================== -->
 
-## Technology Stack
+## 02 / Technology Stack
 
 <div align="center">
 
-<h3>Core Application Frameworks</h3>
+<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=23&pause=1500&color=10B981&center=true&vCenter=true&width=750&lines=Modern+Tools.+Meaningful+Engineering.;Built+with+React.js+and+Next.js." alt="Technology Stack"/>
+
+<h3>Primary Engineering Frameworks</h3>
 
 <table>
 <tr>
 <td align="center" width="50%">
 
-<a href="https://react.dev">
-<img src="https://skillicons.dev/icons?i=react&theme=dark" width="105" alt="React.js"/>
-</a>
-
-<br/><br/>
-
-<b>React.js 19</b>
-
 <br/>
 
-<sub>Modern Component-Based Frontend Engineering</sub>
+<a href="https://react.dev">
+<img src="https://skillicons.dev/icons?i=react&theme=dark" width="110" alt="React.js"/>
+</a>
+
+<h2>React.js 19</h2>
+
+<sub>COMPONENT-DRIVEN FRONTEND ENGINEERING</sub>
 
 <br/><br/>
 
-<img src="https://img.shields.io/badge/Components-Hooks%20and%20State-61DAFB?style=flat-square&logo=react&logoColor=black"/>
+Reusable Components • React Hooks
+
+State Management • Interactive UI
+
+Optimistic Updates • Custom Hooks
+
+<br/><br/>
+
+<img src="https://img.shields.io/badge/Frontend-React.js-20232A?style=for-the-badge&logo=react&logoColor=61DAFB"/>
+
+<br/><br/>
 
 </td>
 <td align="center" width="50%">
 
-<a href="https://nextjs.org">
-<img src="https://skillicons.dev/icons?i=nextjs&theme=dark" width="105" alt="Next.js"/>
-</a>
-
-<br/><br/>
-
-<b>Next.js 16</b>
-
 <br/>
 
-<sub>Modern Full-Stack Application Framework</sub>
+<a href="https://nextjs.org">
+<img src="https://skillicons.dev/icons?i=nextjs&theme=dark" width="110" alt="Next.js"/>
+</a>
+
+<h2>Next.js 16</h2>
+
+<sub>UNIFIED FULL-STACK ARCHITECTURE</sub>
 
 <br/><br/>
 
-<img src="https://img.shields.io/badge/App%20Router-Server%20Actions-000000?style=flat-square&logo=nextdotjs"/>
+App Router • Server Components
+
+Server Actions • REST APIs
+
+SSR • CSR • SSG • ISR
+
+<br/><br/>
+
+<img src="https://img.shields.io/badge/Framework-Next.js-000000?style=for-the-badge&logo=nextdotjs&logoColor=white"/>
+
+<br/><br/>
 
 </td>
 </tr>
 </table>
 
+<br/>
+
 <h3>Frontend Engineering</h3>
 
-<img src="https://skillicons.dev/icons?i=react,nextjs,js,html,css,tailwind&theme=dark"/>
+<img src="https://skillicons.dev/icons?i=react,nextjs,js,html,css,tailwind&theme=dark" alt="Frontend Stack"/>
 
 <br/><br/>
 
@@ -179,9 +233,11 @@ Designed around regional dairy operations in Punjab, India, the application demo
 <img src="https://img.shields.io/badge/TanStack%20Query-FF4154?style=for-the-badge&logo=reactquery&logoColor=white"/>
 <img src="https://img.shields.io/badge/Context%20API-20232A?style=for-the-badge&logo=react&logoColor=61DAFB"/>
 
+<br/><br/>
+
 <h3>Backend & Database Engineering</h3>
 
-<img src="https://skillicons.dev/icons?i=nodejs,nextjs,prisma,sqlite&theme=dark"/>
+<img src="https://skillicons.dev/icons?i=nodejs,nextjs,prisma,sqlite&theme=dark" alt="Backend Stack"/>
 
 <br/><br/>
 
@@ -190,9 +246,11 @@ Designed around regional dairy operations in Punjab, India, the application demo
 <img src="https://img.shields.io/badge/JWT-000000?style=for-the-badge&logo=jsonwebtokens"/>
 <img src="https://img.shields.io/badge/Zod-3068B7?style=for-the-badge&logo=zod&logoColor=white"/>
 
-<h3>Development, Testing & Deployment</h3>
+<br/><br/>
 
-<img src="https://skillicons.dev/icons?i=git,github,npm,vscode,vercel&theme=dark"/>
+<h3>Development & Deployment Ecosystem</h3>
+
+<img src="https://skillicons.dev/icons?i=git,github,npm,vscode,vercel&theme=dark" alt="Development Tools"/>
 
 <br/><br/>
 
@@ -203,35 +261,41 @@ Designed around regional dairy operations in Punjab, India, the application demo
 
 ### Technology Responsibilities
 
-| Layer | Technologies | Application |
+| Engineering Layer | Technology | Implementation |
 | :--- | :--- | :--- |
-| Frontend | **React.js 19** | Components, hooks and interactive interfaces |
-| Framework | **Next.js 16** | Routing, rendering and backend operations |
+| Frontend | **React.js 19** | Reusable components and interactive interfaces |
+| Full-Stack Framework | **Next.js 16** | Routing, rendering and server-side operations |
 | Programming | JavaScript ES6+ | Business logic and asynchronous operations |
-| Styling | HTML5, CSS3, Tailwind CSS | Responsive interface development |
+| Styling | Tailwind CSS, HTML5, CSS3 | Responsive interface development |
 | Client State | Zustand, Context API | Global UI and authentication state |
 | Server State | TanStack React Query | Data fetching, caching and synchronization |
-| Backend | Next.js, Node.js | REST APIs and Server Actions |
+| Backend Runtime | Node.js | Server-side execution |
+| API Architecture | REST APIs, Server Actions | Client-server communication |
 | Authentication | JWT, Cookies | Session management and authorization |
-| Validation | Zod | Client-side and server-side validation |
+| Validation | Zod | Schema-based input validation |
 | Database | SQLite | Relational data persistence |
-| ORM | Prisma | Structured queries and atomic transactions |
+| ORM | Prisma | Database queries and atomic transactions |
 | Testing | Node.js Test Runner | Utility-level unit testing |
 | Code Quality | ESLint | Static code analysis |
-| Version Control | Git, GitHub | Collaborative development |
+| Version Control | Git, GitHub | Collaborative software development |
 | Deployment | Vercel | Cloud application deployment |
 
 ---
 
-<!-- ==================== APPLICATION PREVIEW ==================== -->
+<!-- ==================== 03 PREVIEW ==================== -->
 
-## Application Preview
+## 03 / Application Preview
 
 <div align="center">
 
-<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=20&pause=1500&color=10B981&center=true&vCenter=true&width=650&lines=Designed+for+a+Seamless+Experience;Responsive.+Interactive.+Intuitive." alt="Application Preview Animation"/>
+<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=22&pause=1500&color=10B981&center=true&vCenter=true&width=750&lines=Designed+for+a+Seamless+Experience.;Responsive.+Interactive.+Intuitive." alt="Application Preview"/>
 
-<h3>Public Landing Page</h3>
+<p>
+An intuitive interface designed around customer convenience,
+operational efficiency, and responsive web experiences.
+</p>
+
+<h3>01 — Public Landing Experience</h3>
 
 <a href="https://doodh-wala-six.vercel.app">
 <img src="https://image.thum.io/get/width/1200/crop/800/noanimate/https://doodh-wala-six.vercel.app/" width="98%" alt="DoodhWala Landing Page"/>
@@ -239,36 +303,36 @@ Designed around regional dairy operations in Punjab, India, the application demo
 
 <br/><br/>
 
+<sub>Modern landing interface introducing the platform and subscription experience.</sub>
+
+<br/><br/>
+
 <table>
 <tr>
 <td align="center" width="50%">
+
+<h3>02 — Authentication</h3>
 
 <a href="https://doodh-wala-six.vercel.app/login">
 <img src="https://image.thum.io/get/width/700/crop/500/noanimate/https://doodh-wala-six.vercel.app/login" width="100%" alt="Authentication Interface"/>
 </a>
 
-<br/>
+<br/><br/>
 
-<b>Authentication Interface</b>
-
-<br/>
-
-<sub>Session-based authentication</sub>
+<sub>Session-based authentication experience</sub>
 
 </td>
 <td align="center" width="50%">
+
+<h3>03 — Registration</h3>
 
 <a href="https://doodh-wala-six.vercel.app/register">
 <img src="https://image.thum.io/get/width/700/crop/500/noanimate/https://doodh-wala-six.vercel.app/register" width="100%" alt="Registration Interface"/>
 </a>
 
-<br/>
+<br/><br/>
 
-<b>Registration Interface</b>
-
-<br/>
-
-<sub>Customer onboarding experience</sub>
+<sub>Streamlined customer onboarding</sub>
 
 </td>
 </tr>
@@ -277,25 +341,32 @@ Designed around regional dairy operations in Punjab, India, the application demo
 <br/>
 
 <a href="https://doodh-wala-six.vercel.app">
-<img src="https://img.shields.io/badge/Experience%20DoodhWala-Live%20Application-059669?style=for-the-badge&logo=googlechrome&logoColor=white"/>
+<img src="https://img.shields.io/badge/EXPERIENCE%20DOODHWALA-Launch%20Application-059669?style=for-the-badge&logo=googlechrome&logoColor=white"/>
 </a>
 
 </div>
 
 ---
 
-<!-- ==================== FEATURES ==================== -->
+<!-- ==================== 04 FEATURES ==================== -->
 
-## Core Features
+## 04 / Core Features
+
+<div align="center">
+
+<sub>ENGINEERED FOR CONVENIENCE. DESIGNED FOR EFFICIENCY.</sub>
+
+</div>
+
+<br/>
 
 <table>
-
 <tr>
 <td width="50%" valign="top">
 
-<h3>Subscription Management</h3>
+<img src="https://img.shields.io/badge/01-SUBSCRIPTIONS-059669?style=for-the-badge"/>
 
-<img src="https://img.shields.io/badge/Module-Subscription-059669?style=flat-square"/>
+<h3>Smart Subscription Management</h3>
 
 <ul>
 <li>Personalized weekly milk plans</li>
@@ -308,15 +379,15 @@ Designed around regional dairy operations in Punjab, India, the application demo
 </td>
 <td width="50%" valign="top">
 
-<h3>Digital Wallet</h3>
+<img src="https://img.shields.io/badge/02-DIGITAL%20WALLET-059669?style=for-the-badge"/>
 
-<img src="https://img.shields.io/badge/Module-Wallet-059669?style=flat-square"/>
+<h3>Prepaid Wallet & Billing</h3>
 
 <ul>
 <li>Prepaid balance management</li>
 <li>Simulated wallet recharge</li>
 <li>Automated delivery deductions</li>
-<li>Detailed transaction history</li>
+<li>Detailed transaction ledger</li>
 <li>Remaining delivery-day forecast</li>
 </ul>
 
@@ -326,24 +397,24 @@ Designed around regional dairy operations in Punjab, India, the application demo
 <tr>
 <td width="50%" valign="top">
 
-<h3>Delivery Management</h3>
+<img src="https://img.shields.io/badge/03-DELIVERIES-059669?style=for-the-badge"/>
 
-<img src="https://img.shields.io/badge/Module-Delivery-059669?style=flat-square"/>
+<h3>Interactive Delivery Management</h3>
 
 <ul>
-<li>Interactive delivery calendar</li>
+<li>Interactive monthly calendar</li>
 <li>Delivery status visualization</li>
 <li>Upcoming delivery modification</li>
 <li>Flexible delivery skip options</li>
-<li>10:00 PM IST order cutoff</li>
+<li>Previous-day order cutoff</li>
 </ul>
 
 </td>
 <td width="50%" valign="top">
 
-<h3>Subscription Flexibility</h3>
+<img src="https://img.shields.io/badge/04-SCHEDULING-059669?style=for-the-badge"/>
 
-<img src="https://img.shields.io/badge/Module-Scheduling-059669?style=flat-square"/>
+<h3>Flexible Subscription Scheduling</h3>
 
 <ul>
 <li>Date-range subscription pauses</li>
@@ -359,24 +430,24 @@ Designed around regional dairy operations in Punjab, India, the application demo
 <tr>
 <td width="50%" valign="top">
 
-<h3>Administration</h3>
+<img src="https://img.shields.io/badge/05-ADMINISTRATION-059669?style=for-the-badge"/>
 
-<img src="https://img.shields.io/badge/Module-Administration-059669?style=flat-square"/>
+<h3>Centralized Administration</h3>
 
 <ul>
-<li>Centralized admin dashboard</li>
+<li>Administrative dashboard</li>
 <li>Area-based delivery grouping</li>
 <li>Customer management</li>
-<li>Dynamic milk price management</li>
+<li>Dynamic product pricing</li>
 <li>Delivery proof image uploads</li>
 </ul>
 
 </td>
 <td width="50%" valign="top">
 
-<h3>Authentication & Data Integrity</h3>
+<img src="https://img.shields.io/badge/06-AUTHENTICATION-059669?style=for-the-badge"/>
 
-<img src="https://img.shields.io/badge/Module-Security-059669?style=flat-square"/>
+<h3>Authentication & Data Integrity</h3>
 
 <ul>
 <li>JWT-based authentication</li>
@@ -388,51 +459,59 @@ Designed around regional dairy operations in Punjab, India, the application demo
 
 </td>
 </tr>
-
 </table>
 
 ### Additional Capabilities
 
-- Mobile-first responsive design
-- English and Hindi language support
-- Interactive forms and dashboards
-- Loading and error handling
-- SEO metadata and sitemap
-- Insufficient wallet balance handling
+| Capability | Description |
+| :--- | :--- |
+| Responsive Design | Mobile-first interface development |
+| Internationalization | English and Hindi language support |
+| Error Handling | Structured loading and error states |
+| SEO | Metadata, sitemap and crawler configuration |
+| Data Integrity | Consistent wallet and delivery records |
+| User Experience | Interactive forms and dynamic dashboards |
 
 ---
 
-<!-- ==================== REACT ENGINEERING ==================== -->
+<!-- ==================== 05 REACT ==================== -->
 
-## React.js Engineering
+## 05 / React.js Engineering
 
 <div align="center">
 
-<img src="https://skillicons.dev/icons?i=react&theme=dark" width="90"/>
+<img src="https://skillicons.dev/icons?i=react&theme=dark" width="100" alt="React.js"/>
 
-<h3>Component-Driven Frontend Architecture</h3>
+<h2>Component-Driven Frontend Architecture</h2>
 
 <img src="https://img.shields.io/badge/React-19-20232A?style=for-the-badge&logo=react&logoColor=61DAFB"/>
 <img src="https://img.shields.io/badge/Architecture-Component%20Based-61DAFB?style=for-the-badge&logo=react&logoColor=black"/>
 
+<br/><br/>
+
+<sub>REUSABLE COMPONENTS • PREDICTABLE STATE • INTERACTIVE EXPERIENCES</sub>
+
 </div>
 
-The application uses React.js to build modular, interactive,
-reusable, and maintainable user interfaces.
+<br/>
 
-### React Concepts & Implementation
+React.js serves as the frontend foundation of DoodhWala,
+enabling modular component architecture, interactive user interfaces,
+efficient state management, and reusable application logic.
 
-| React Concept | Practical Implementation |
+### React Concepts & Practical Implementation
+
+| React Concept | Application in DoodhWala |
 | :--- | :--- |
 | Functional Components | Reusable interfaces and dashboards |
 | JSX | Declarative interface development |
-| Props | Component communication |
+| Props | Communication between components |
 | Component Composition | Reusable cards, buttons and inputs |
-| Conditional Rendering | State-dependent interface elements |
+| Conditional Rendering | Dynamic delivery statuses and UI states |
 | Lifting State Up | Weekly subscription planner |
-| Controlled Forms | Login, registration and wallet forms |
-| Uncontrolled Forms | Administrative product pricing |
-| Event Handling | Forms, buttons and calendar interactions |
+| Controlled Components | Authentication and wallet forms |
+| Uncontrolled Components | Administrative product pricing |
+| Event Handling | Form submissions and calendar interactions |
 | React.memo | Calendar cell rendering optimization |
 | Custom Hooks | Reusable wallet and countdown logic |
 | Context API | Shared authentication state |
@@ -453,17 +532,41 @@ reusable, and maintainable user interfaces.
 
 </div>
 
-| Hook | Application |
+| React Hook | Practical Responsibility |
 | :--- | :--- |
-| `useState` | Local component state |
+| `useState` | Local component state and form inputs |
 | `useEffect` | Side effects and timer synchronization |
-| `useContext` | Access shared authentication state |
+| `useContext` | Accessing shared authentication state |
 | `useMemo` | Memoized subscription cost calculations |
 | `useCallback` | Memoized event handlers |
 | `useRef` | Uncontrolled administrative form inputs |
 | `useOptimistic` | Immediate subscription pause updates |
 
-### Implementation References
+### State Management Architecture
+
+```mermaid
+flowchart TD
+    UI["React Components"] --> LOCAL["Local State"]
+    UI --> GLOBAL["Zustand Store"]
+    UI --> CONTEXT["Context API"]
+    UI --> QUERY["TanStack React Query"]
+
+    LOCAL --> FORMS["Forms and Interactions"]
+    GLOBAL --> SHARED["Shared UI State"]
+    CONTEXT --> AUTH["Authentication State"]
+    QUERY --> API["Server Data and APIs"]
+
+    classDef react fill:#20232a,stroke:#61dafb,color:#61dafb
+    classDef green fill:#064e3b,stroke:#10b981,color:#ffffff
+
+    class UI,LOCAL,GLOBAL,CONTEXT,QUERY react
+    class FORMS,SHARED,AUTH,API green
+```
+
+<details>
+<summary><b>Explore React implementation references</b></summary>
+
+<br/>
 
 | Feature | Source File |
 | :--- | :--- |
@@ -476,126 +579,144 @@ reusable, and maintainable user interfaces.
 | Global UI store | `stores/uiStore.js` |
 | Optimistic updates | `features/pause/ActivePausesList.js` |
 
+</details>
+
 ---
 
-<!-- ==================== NEXT.JS ENGINEERING ==================== -->
+<!-- ==================== 06 NEXT.JS ==================== -->
 
-## Next.js Engineering
+## 06 / Next.js Engineering
 
 <div align="center">
 
-<img src="https://skillicons.dev/icons?i=nextjs&theme=dark" width="90"/>
+<img src="https://skillicons.dev/icons?i=nextjs&theme=dark" width="100" alt="Next.js"/>
 
-<h3>Unified Full-Stack Application Architecture</h3>
+<h2>Unified Full-Stack Application Architecture</h2>
 
 <img src="https://img.shields.io/badge/Next.js-16-000000?style=for-the-badge&logo=nextdotjs"/>
 <img src="https://img.shields.io/badge/App%20Router-000000?style=for-the-badge&logo=nextdotjs"/>
 <img src="https://img.shields.io/badge/Server%20Actions-059669?style=for-the-badge"/>
 
+<br/><br/>
+
+<sub>MODERN ROUTING • HYBRID RENDERING • SERVER-SIDE ENGINEERING</sub>
+
 </div>
 
-Next.js integrates application routing, frontend rendering,
-backend APIs, authentication, server-side operations, and
-database management into a unified framework.
+<br/>
 
-### Rendering Strategies
+Next.js provides a unified application framework integrating frontend
+rendering, file-system routing, backend APIs, authentication,
+server-side operations, and database access.
 
-<div align="center">
+### Hybrid Rendering Strategies
 
 <table>
 <tr>
-
 <td align="center" width="25%">
+
+<br/>
 
 <img src="https://img.shields.io/badge/SSR-000000?style=for-the-badge&logo=nextdotjs"/>
 
-<br/><br/>
+<h3>SSR</h3>
 
 <b>Server-Side Rendering</b>
 
-<br/>
+<br/><br/>
 
-<sub>Dynamic server pages</sub>
+<sub>Dynamic server-generated pages</sub>
+
+<br/><br/>
 
 </td>
-
 <td align="center" width="25%">
+
+<br/>
 
 <img src="https://img.shields.io/badge/CSR-20232A?style=for-the-badge&logo=react&logoColor=61DAFB"/>
 
-<br/><br/>
+<h3>CSR</h3>
 
 <b>Client-Side Rendering</b>
 
-<br/>
+<br/><br/>
 
-<sub>Interactive interfaces</sub>
+<sub>Interactive browser interfaces</sub>
+
+<br/><br/>
 
 </td>
-
 <td align="center" width="25%">
+
+<br/>
 
 <img src="https://img.shields.io/badge/SSG-059669?style=for-the-badge"/>
 
+<h3>SSG</h3>
+
+<b>Static Site Generation</b>
+
 <br/><br/>
 
-<b>Static Generation</b>
+<sub>Pre-generated public pages</sub>
 
-<br/>
-
-<sub>Public-facing pages</sub>
+<br/><br/>
 
 </td>
-
 <td align="center" width="25%">
+
+<br/>
 
 <img src="https://img.shields.io/badge/ISR-0F766E?style=for-the-badge"/>
 
+<h3>ISR</h3>
+
+<b>Incremental Static Regeneration</b>
+
 <br/><br/>
 
-<b>Static Regeneration</b>
+<sub>Periodically refreshed content</sub>
 
-<br/>
-
-<sub>Revalidated content</sub>
+<br/><br/>
 
 </td>
-
 </tr>
 </table>
 
-</div>
-
-| Strategy | Application |
+| Rendering Strategy | Application |
 | :--- | :--- |
-| SSR | Customer and administrator pages |
-| CSR | Interactive planner and delivery calendar |
-| SSG | Landing and informational pages |
+| SSR | Customer dashboard and administrator pages |
+| CSR | Subscription planner and delivery calendar |
+| SSG | Landing page and informational content |
 | ISR | Product plans with 60-second revalidation |
 
-### Next.js Concepts
+### Next.js Concepts & Implementation
 
-| Concept | Implementation |
+| Concept | Practical Implementation |
 | :--- | :--- |
-| App Router | File-system-based routing |
-| Nested Layouts | Shared dashboard layouts |
+| App Router | File-system-based application routing |
+| Nested Layouts | Shared dashboard and administrative layouts |
 | Server Components | Server-side rendering and data access |
 | Client Components | Interactive browser-side functionality |
 | Route Handlers | REST API development |
-| Server Actions | Server-side mutations |
+| Server Actions | Server-side business operations |
 | Proxy | JWT verification and route protection |
 | Role-Based Authorization | Customer and administrator access |
 | Dynamic Imports | Lazy-loaded calendar modal |
-| Loading Boundaries | Loading-state interfaces |
-| Error Boundaries | Application error handling |
+| Loading Boundaries | Application loading states |
+| Error Boundaries | Structured error handling |
 | Not Found UI | Invalid route handling |
-| Revalidation | Cached content updates |
+| Revalidation | Refreshing cached content |
 | Metadata API | Search engine metadata |
 | Sitemap | Search engine discoverability |
 | Robots Configuration | Search crawler instructions |
 | File Upload | Delivery proof image management |
 
-### Implementation References
+<details>
+<summary><b>Explore Next.js implementation references</b></summary>
+
+<br/>
 
 | Feature | Source File |
 | :--- | :--- |
@@ -614,36 +735,44 @@ database management into a unified framework.
 | Sitemap | `app/sitemap.js` |
 | Robots | `app/robots.js` |
 
+</details>
+
 ---
 
-<!-- ==================== SYSTEM ARCHITECTURE ==================== -->
+<!-- ==================== 07 ARCHITECTURE ==================== -->
 
-## System Architecture
+## 07 / System Architecture
 
 <div align="center">
 
-<img src="https://img.shields.io/badge/Architecture-Modular%20Full%20Stack-059669?style=for-the-badge"/>
+<img src="https://img.shields.io/badge/DESIGN-MODULAR%20FULL%20STACK-059669?style=for-the-badge"/>
+<img src="https://img.shields.io/badge/PATTERN-SEPARATION%20OF%20CONCERNS-0F172A?style=for-the-badge"/>
+
+<p>
+A layered application architecture separating presentation,
+application logic, authentication, business workflows, and data persistence.
+</p>
 
 </div>
 
 ```mermaid
 flowchart TD
 
-    U["Customer"] --> UI
-    A["Administrator"] --> UI
+    CUSTOMER["Customer"] --> UI
+    ADMIN["Administrator"] --> UI
 
-    subgraph FRONTEND["Presentation Layer"]
+    subgraph FRONTEND["01 — Presentation Layer"]
         UI["React.js 19"]
-        UI --> CC["Client Components"]
-        UI --> SC["Server Components"]
-        CC --> STATE["Zustand / Context API"]
-        CC --> QUERY["TanStack React Query"]
+        UI --> CLIENT["Client Components"]
+        UI --> SERVER["Server Components"]
+        CLIENT --> STATE["Zustand and Context API"]
+        CLIENT --> QUERY["TanStack React Query"]
     end
 
-    CC --> NEXT
-    SC --> NEXT
+    CLIENT --> NEXT
+    SERVER --> NEXT
 
-    subgraph APPLICATION["Application Layer"]
+    subgraph APPLICATION["02 — Application Layer"]
         NEXT["Next.js 16 App Router"]
         NEXT --> AUTH["JWT Authentication"]
         AUTH --> PROXY["Proxy and RBAC"]
@@ -654,51 +783,51 @@ flowchart TD
     API --> LOGIC
     ACTION --> LOGIC
 
-    subgraph BUSINESS["Business Logic Layer"]
-        LOGIC["Application Logic"]
+    subgraph BUSINESS["03 — Business Logic Layer"]
+        LOGIC["Application Services"]
         LOGIC --> SUB["Subscription"]
         LOGIC --> WALLET["Wallet"]
         LOGIC --> DELIVERY["Delivery"]
-        LOGIC --> ADMIN["Administration"]
+        LOGIC --> MANAGEMENT["Administration"]
     end
 
     SUB --> ORM
     WALLET --> ORM
     DELIVERY --> ORM
-    ADMIN --> ORM
+    MANAGEMENT --> ORM
 
-    subgraph DATA["Persistence Layer"]
+    subgraph DATABASE["04 — Persistence Layer"]
         ORM["Prisma ORM"] --> DB[("SQLite Database")]
     end
 
     classDef react fill:#20232a,stroke:#61dafb,color:#61dafb
     classDef next fill:#000000,stroke:#64748b,color:#ffffff
-    classDef green fill:#065f46,stroke:#10b981,color:#ffffff
+    classDef green fill:#064e3b,stroke:#10b981,color:#ffffff
     classDef data fill:#334155,stroke:#94a3b8,color:#ffffff
 
-    class UI,CC,SC,STATE,QUERY react
+    class UI,CLIENT,SERVER,STATE,QUERY react
     class NEXT,API,ACTION,AUTH,PROXY next
-    class LOGIC,SUB,WALLET,DELIVERY,ADMIN green
+    class LOGIC,SUB,WALLET,DELIVERY,MANAGEMENT green
     class ORM,DB data
 ```
 
-### Architectural Layers
+### Architectural Responsibilities
 
 | Layer | Responsibility |
 | :--- | :--- |
-| Presentation | React components and responsive interfaces |
+| Presentation | Interactive React components and responsive interfaces |
 | Application | Next.js routing and rendering |
-| State Management | Client state and server data synchronization |
+| State Management | Client state and server-data synchronization |
 | Authorization | JWT sessions and role-based access |
 | API | Server Actions and REST endpoints |
 | Business Logic | Subscription, billing and delivery workflows |
-| Persistence | Relational data and database transactions |
+| Persistence | Relational models and database transactions |
 
 ---
 
-<!-- ==================== APPLICATION WORKFLOW ==================== -->
+<!-- ==================== 08 WORKFLOW ==================== -->
 
-## Application Workflow
+## 08 / Application Workflow
 
 ### Customer Subscription Lifecycle
 
@@ -752,25 +881,31 @@ flowchart TD
 
 | Status | Description |
 | :--- | :--- |
-| `SCHEDULED` | Upcoming delivery |
-| `DELIVERED` | Successfully processed delivery |
-| `PAUSED` | Temporarily suspended subscription |
-| `SKIPPED` | Customer-skipped delivery |
-| `MISSED` | Delivery not fulfilled |
+| ![Scheduled](https://img.shields.io/badge/SCHEDULED-2563EB?style=flat-square) | Upcoming delivery |
+| ![Delivered](https://img.shields.io/badge/DELIVERED-059669?style=flat-square) | Successfully processed delivery |
+| ![Paused](https://img.shields.io/badge/PAUSED-D97706?style=flat-square) | Temporarily suspended subscription |
+| ![Skipped](https://img.shields.io/badge/SKIPPED-64748B?style=flat-square) | Customer-skipped delivery |
+| ![Missed](https://img.shields.io/badge/MISSED-DC2626?style=flat-square) | Delivery not fulfilled |
 
 ---
 
-<!-- ==================== AUTHENTICATION ==================== -->
+<!-- ==================== 09 SECURITY ==================== -->
 
-## Authentication & Authorization
+## 09 / Authentication & Authorization
 
 <div align="center">
 
-<img src="https://img.shields.io/badge/JWT-Authentication-000000?style=for-the-badge&logo=jsonwebtokens"/>
-<img src="https://img.shields.io/badge/RBAC-Authorization-059669?style=for-the-badge"/>
-<img src="https://img.shields.io/badge/Zod-Validation-3068B7?style=for-the-badge&logo=zod"/>
+<img src="https://img.shields.io/badge/JWT-AUTHENTICATION-000000?style=for-the-badge&logo=jsonwebtokens"/>
+<img src="https://img.shields.io/badge/RBAC-AUTHORIZATION-059669?style=for-the-badge"/>
+<img src="https://img.shields.io/badge/ZOD-VALIDATION-3068B7?style=for-the-badge&logo=zod"/>
 
 </div>
+
+<br/>
+
+The application separates customer and administrator permissions
+through JWT-based authentication, protected routes, and
+role-based authorization.
 
 ```mermaid
 flowchart LR
@@ -792,32 +927,40 @@ flowchart LR
 
 ### Security Mechanisms
 
-- JWT-based session authentication
-- Cookie-based session management
-- Role-based access control
-- Protected application routes
-- Client-side and server-side validation
-- Environment-based secret configuration
-- Separation of public and protected resources
+| Mechanism | Responsibility |
+| :--- | :--- |
+| JWT Authentication | Token-based user authentication |
+| Session Cookies | Maintaining authenticated sessions |
+| Role-Based Access Control | Separating customer and administrator permissions |
+| Protected Routes | Restricting unauthorized application access |
+| Zod Validation | Validating application inputs |
+| Environment Variables | Managing sensitive configuration |
+| Server-Side Validation | Enforcing application-level data rules |
 
 ---
 
-<!-- ==================== DATABASE ENGINEERING ==================== -->
+<!-- ==================== 10 DATABASE ==================== -->
 
-## Database Engineering
+## 10 / Database Engineering
 
 <div align="center">
 
-<img src="https://skillicons.dev/icons?i=prisma,sqlite&theme=dark" width="135"/>
+<img src="https://skillicons.dev/icons?i=prisma,sqlite&theme=dark" width="150" alt="Prisma and SQLite"/>
 
 <h3>Structured Persistence & Transaction Integrity</h3>
 
+<img src="https://img.shields.io/badge/ORM-PRISMA-2D3748?style=for-the-badge&logo=prisma"/>
+<img src="https://img.shields.io/badge/DATABASE-SQLITE-003B57?style=for-the-badge&logo=sqlite"/>
+
 </div>
 
-Prisma ORM provides structured relational database access,
-supporting data modeling, queries, and atomic transactions.
+<br/>
 
-### Logical Data Model
+Prisma ORM provides structured access to the relational database,
+supporting data modeling, relationships, queries, and coordinated
+business transactions.
+
+### Conceptual Entity Relationship Diagram
 
 ```mermaid
 erDiagram
@@ -830,7 +973,7 @@ erDiagram
     SUBSCRIPTION ||--o{ DELIVERY : generates
 ```
 
-> Conceptual entity relationships representing the application domain.
+> Conceptual representation of the application's business entities.
 
 ### Database Responsibilities
 
@@ -840,34 +983,64 @@ erDiagram
 | Products | Milk varieties and pricing |
 | Subscriptions | Weekly quantity configurations |
 | Deliveries | Scheduling and fulfillment |
-| Wallet Transactions | Credits, deductions and history |
+| Wallet Transactions | Credits, deductions and transaction history |
 | Subscription Pauses | Temporary delivery suspensions |
 
 ### Transaction Integrity
 
-The application uses `prisma.$transaction` for coordinated business operations.
+The application uses `prisma.$transaction` for coordinated
+database operations.
+
+```mermaid
+flowchart LR
+
+    A["Delivery Request"] --> B["Prisma Transaction"]
+    B --> C["Wallet Deduction"]
+    B --> D["Transaction Record"]
+    B --> E["Delivery Update"]
+
+    C --> F["Commit"]
+    D --> F
+    E --> F
+
+    B -. Failure .-> G["Rollback"]
+
+    style B fill:#064e3b,color:#ffffff
+    style F fill:#059669,color:#ffffff
+    style G fill:#991b1b,color:#ffffff
+```
+
+Key considerations include:
 
 - Maintaining consistent wallet balances
 - Recording financial transactions
 - Preventing negative wallet balances
 - Updating delivery statuses
 - Maintaining consistent billing records
-- Preventing overlapping subscription pauses
+- Preventing conflicting subscription pause ranges
 
 ---
 
-<!-- ==================== REST APIs ==================== -->
+<!-- ==================== 11 API ==================== -->
 
-## REST API Architecture
+## 11 / REST API Architecture
 
 <div align="center">
 
-<img src="https://img.shields.io/badge/REST-API%20Architecture-00897B?style=for-the-badge"/>
-<img src="https://img.shields.io/badge/Next.js-Route%20Handlers-000000?style=for-the-badge&logo=nextdotjs"/>
+<img src="https://img.shields.io/badge/REST-API%20ARCHITECTURE-00897B?style=for-the-badge"/>
+<img src="https://img.shields.io/badge/NEXT.JS-ROUTE%20HANDLERS-000000?style=for-the-badge&logo=nextdotjs"/>
 
 </div>
 
-| API Endpoint | Responsibility |
+<br/>
+
+The application integrates REST Route Handlers and Server Actions
+for communication between frontend interfaces, server-side business
+logic, and database operations.
+
+### API Endpoints
+
+| Endpoint | Responsibility |
 | :--- | :--- |
 | `/api/plan` | Subscription plan management |
 | `/api/wallet` | Wallet and ledger operations |
@@ -881,21 +1054,45 @@ The application uses `prisma.$transaction` for coordinated business operations.
 | Source File | Responsibility |
 | :--- | :--- |
 | `features/auth/actions.js` | Authentication operations |
-| `features/wallet/actions.js` | Wallet operations |
+| `features/wallet/actions.js` | Wallet-related operations |
 | `features/planner/actions.js` | Subscription management |
 | `features/pause/actions.js` | Subscription pause operations |
 
+### Client-Server Communication
+
+```mermaid
+sequenceDiagram
+
+    participant U as User
+    participant R as React Interface
+    participant N as Next.js Server
+    participant P as Prisma ORM
+    participant D as Database
+
+    U->>R: Perform action
+    R->>N: Submit request
+    N->>N: Authenticate and validate
+    N->>P: Execute business operation
+    P->>D: Database query or transaction
+    D-->>P: Return result
+    P-->>N: Processed data
+    N-->>R: Return response
+    R-->>U: Update interface
+```
+
 ---
 
-<!-- ==================== PERFORMANCE ==================== -->
+<!-- ==================== 12 PERFORMANCE ==================== -->
 
-## Performance & Engineering Practices
+## 12 / Performance & Engineering Practices
 
 <table>
 <tr>
 <td width="50%" valign="top">
 
-<h3>Frontend Optimization</h3>
+<img src="https://img.shields.io/badge/FRONTEND-OPTIMIZATION-20232A?style=flat-square&logo=react&logoColor=61DAFB"/>
+
+<h3>Frontend Performance</h3>
 
 <ul>
 <li>Component memoization</li>
@@ -909,7 +1106,9 @@ The application uses `prisma.$transaction` for coordinated business operations.
 </td>
 <td width="50%" valign="top">
 
-<h3>Backend Engineering</h3>
+<img src="https://img.shields.io/badge/BACKEND-ENGINEERING-059669?style=flat-square"/>
+
+<h3>Backend Architecture</h3>
 
 <ul>
 <li>Modular business logic</li>
@@ -926,6 +1125,8 @@ The application uses `prisma.$transaction` for coordinated business operations.
 <tr>
 <td width="50%" valign="top">
 
+<img src="https://img.shields.io/badge/UI%2FUX-ACCESSIBILITY-0F766E?style=flat-square"/>
+
 <h3>Accessibility & Experience</h3>
 
 <ul>
@@ -939,6 +1140,8 @@ The application uses `prisma.$transaction` for coordinated business operations.
 
 </td>
 <td width="50%" valign="top">
+
+<img src="https://img.shields.io/badge/NEXT.JS-RENDERING%20%26%20SEO-000000?style=flat-square&logo=nextdotjs"/>
 
 <h3>SEO & Rendering</h3>
 
@@ -957,112 +1160,135 @@ The application uses `prisma.$transaction` for coordinated business operations.
 
 ---
 
-<!-- ==================== PROJECT STRUCTURE ==================== -->
+<!-- ==================== 13 STRUCTURE ==================== -->
 
-## Project Structure
+## 13 / Project Structure
+
+<div align="center">
+
+<img src="https://img.shields.io/badge/ARCHITECTURE-FEATURE%20ORIENTED-059669?style=for-the-badge"/>
+<img src="https://img.shields.io/badge/STRUCTURE-MODULAR-0F172A?style=for-the-badge"/>
+
+</div>
+
+<br/>
 
 ```text
 DoodhWala/
 │
-├── app/
-│   ├── admin/
-│   ├── api/
-│   ├── dashboard/
-│   ├── login/
-│   ├── register/
-│   ├── plans/
-│   ├── how-it-works/
-│   ├── layout.js
-│   ├── page.js
-│   ├── globals.css
-│   ├── loading.js
-│   ├── error.js
-│   ├── not-found.js
-│   ├── sitemap.js
-│   └── robots.js
+├── app/                       # Next.js App Router
+│   ├── admin/                 # Administrative pages
+│   ├── api/                   # REST Route Handlers
+│   ├── dashboard/             # Customer dashboard
+│   ├── login/                 # Authentication
+│   ├── register/              # Customer registration
+│   ├── plans/                 # Subscription plans
+│   ├── how-it-works/          # Informational pages
+│   ├── layout.js              # Root layout
+│   ├── page.js                # Landing page
+│   ├── globals.css            # Global styling
+│   ├── loading.js             # Loading interface
+│   ├── error.js               # Error handling
+│   ├── not-found.js           # 404 interface
+│   ├── sitemap.js             # SEO sitemap
+│   └── robots.js              # Crawler configuration
 │
 ├── components/
-│   └── ui/
+│   └── ui/                    # Reusable UI components
 │
-├── features/
-│   ├── admin/
-│   ├── auth/
-│   ├── calendar/
-│   ├── pause/
-│   ├── planner/
-│   └── wallet/
+├── features/                  # Feature-oriented modules
+│   ├── admin/                 # Administrative operations
+│   ├── auth/                  # Authentication and sessions
+│   ├── calendar/              # Delivery calendar
+│   ├── pause/                 # Subscription pause
+│   ├── planner/               # Subscription planner
+│   └── wallet/                # Wallet management
 │
-├── lib/
+├── lib/                       # Shared utilities
 │   ├── dates.js
 │   ├── money.js
 │   ├── schemas.js
 │   └── i18n.js
 │
-├── prisma/
+├── prisma/                    # Database configuration
 │   └── schema.prisma
 │
-├── public/
+├── public/                    # Static assets
 │
-├── stores/
+├── stores/                    # Zustand state management
 │   └── uiStore.js
 │
-├── tests/
+├── tests/                     # Unit tests
 │   └── utils.test.js
 │
-├── .env.example
-├── proxy.js
-├── next.config.mjs
-├── eslint.config.mjs
-├── package.json
-└── README.md
+├── .env.example               # Environment template
+├── .gitignore                 # Git exclusions
+├── proxy.js                   # Route protection
+├── next.config.mjs            # Next.js configuration
+├── eslint.config.mjs          # Code quality configuration
+├── jsconfig.json              # JavaScript configuration
+├── postcss.config.mjs         # CSS processing configuration
+├── package.json               # Dependencies and scripts
+├── package-lock.json          # Dependency lock file
+└── README.md                  # Project documentation
 ```
 
 ---
 
-<!-- ==================== GETTING STARTED ==================== -->
+<!-- ==================== 14 INSTALLATION ==================== -->
 
-## Getting Started
-
-### Prerequisites
+## 14 / Getting Started
 
 <div align="center">
 
-<img src="https://skillicons.dev/icons?i=nodejs,npm,git&theme=dark"/>
+<img src="https://skillicons.dev/icons?i=nodejs,npm,git&theme=dark" alt="Prerequisites"/>
+
+<h3>Build. Configure. Launch.</h3>
+
+<sub>LOCAL DEVELOPMENT SETUP</sub>
 
 </div>
 
-Ensure Node.js, npm, and Git are installed on your system.
+### Prerequisites
 
-### 01 — Clone the Repository
+Ensure the following tools are installed:
+
+- Node.js
+- npm
+- Git
+
+### Step 01 — Clone the Repository
 
 ```bash
-git clone https://github.com/abhi21042005/DoodhWala.git
+git clone https://github.com/Rudrapratap0005/DoodhWala.git
 cd DoodhWala
 ```
 
-### 02 — Install Dependencies
+### Step 02 — Install Dependencies
 
 ```bash
 npm install
 ```
 
-### 03 — Configure Environment Variables
+### Step 03 — Configure Environment Variables
 
 ```bash
 cp .env.example .env
 ```
 
-Configure the required environment variables using the provided template.
+Configure the required variables using the provided environment template.
 
-| Variable | Description |
+| Environment Variable | Description |
 | :--- | :--- |
 | `DATABASE_URL` | Database connection configuration |
 | `JWT_SECRET` | JWT signing secret |
 | `NEXT_PUBLIC_APP_NAME` | Public application name |
 
-> Never commit sensitive environment variables to GitHub.
+> [!IMPORTANT]
+> Never commit sensitive environment variables or production credentials
+> to a public GitHub repository.
 
-### 04 — Initialize the Database
+### Step 04 — Initialize Prisma Database
 
 ```bash
 npx prisma generate
@@ -1070,21 +1296,28 @@ npx prisma db push
 npx prisma db seed
 ```
 
-### 05 — Start Development Server
+### Step 05 — Launch Development Server
 
 ```bash
 npm run dev
 ```
 
-Open **http://localhost:3000** in your browser.
+<div align="center">
 
----
+<a href="http://localhost:3000">
+<img src="https://img.shields.io/badge/LOCALHOST-3000-059669?style=for-the-badge&logo=googlechrome&logoColor=white"/>
+</a>
 
-<!-- ==================== DEMO ACCOUNTS ==================== -->
+<br/><br/>
 
-## Local Demo Accounts
+The application is available at **http://localhost:3000**
 
-Seeded accounts are available for local testing and project evaluation.
+</div>
+
+<details>
+<summary><b>Local demonstration accounts</b></summary>
+
+<br/>
 
 | Role | Phone Number | Password |
 | :--- | :--- | :--- |
@@ -1092,26 +1325,48 @@ Seeded accounts are available for local testing and project evaluation.
 | Customer | `9876500002` | `demo1234` |
 | Administrator | `9876500000` | `admin1234` |
 
-> These credentials are intended for the local demonstration environment only.
+These accounts are intended exclusively for the seeded local
+demonstration environment. Do not use default credentials in production.
+
+</details>
 
 ---
 
-<!-- ==================== TESTING ==================== -->
+<!-- ==================== 15 TESTING ==================== -->
 
-## Testing
+## 15 / Testing & Code Quality
 
 <div align="center">
 
-<img src="https://img.shields.io/badge/Testing-Node.js%20Test%20Runner-339933?style=for-the-badge&logo=nodedotjs&logoColor=white"/>
-<img src="https://img.shields.io/badge/Code%20Quality-ESLint-4B32C3?style=for-the-badge&logo=eslint&logoColor=white"/>
+<img src="https://img.shields.io/badge/TESTING-NODE.JS%20TEST%20RUNNER-339933?style=for-the-badge&logo=nodedotjs&logoColor=white"/>
+<img src="https://img.shields.io/badge/CODE%20QUALITY-ESLINT-4B32C3?style=for-the-badge&logo=eslint&logoColor=white"/>
 
 </div>
 
-The application includes utility-level unit tests for essential business logic.
+<br/>
+
+The project includes utility-level unit tests focused on deterministic
+business logic, calculation accuracy, and date-related operations.
+
+### Run Tests
 
 ```bash
 npm test
 ```
+
+### Run Code Analysis
+
+```bash
+npm run lint
+```
+
+### Create Production Build
+
+```bash
+npm run build
+```
+
+### Testing Scope
 
 | Test Area | Responsibility |
 | :--- | :--- |
@@ -1120,33 +1375,55 @@ npm test
 | Wallet Utilities | Remaining delivery-day estimation |
 | Date Utilities | Date-related business calculations |
 
-Test file: `tests/utils.test.js`
+### Test Location
+
+```text
+tests/utils.test.js
+```
 
 ---
 
-<!-- ==================== DEPLOYMENT ==================== -->
+<!-- ==================== 16 DEPLOYMENT ==================== -->
 
-## Deployment
+## 16 / Deployment
 
 <div align="center">
 
-<img src="https://skillicons.dev/icons?i=vercel&theme=dark" width="90"/>
+<img src="https://skillicons.dev/icons?i=vercel&theme=dark" width="100" alt="Vercel"/>
 
-<h3>Cloud Deployment with Vercel</h3>
+<h2>Cloud Deployment with Vercel</h2>
+
+<p>
+From local development to a publicly accessible application.
+</p>
 
 <a href="https://doodh-wala-six.vercel.app">
-<img src="https://img.shields.io/badge/Launch%20Live%20Application-000000?style=for-the-badge&logo=vercel&logoColor=white"/>
+<img src="https://img.shields.io/badge/DOODHWALA-LIVE%20APPLICATION-000000?style=for-the-badge&logo=vercel&logoColor=white"/>
 </a>
 
 <br/><br/>
 
-<a href="https://vercel.com/new/clone?repository-url=https://github.com/abhi21042005/DoodhWala">
+<a href="https://vercel.com/new/clone?repository-url=https://github.com/Rudrapratap0005/DoodhWala">
 <img src="https://vercel.com/button" alt="Deploy with Vercel"/>
 </a>
 
 </div>
 
-### Production Considerations
+### Deployment Workflow
+
+```mermaid
+flowchart LR
+
+    A["Local Development"] --> B["Git Commit"]
+    B --> C["GitHub Repository"]
+    C --> D["Vercel Build"]
+    D --> E["Cloud Deployment"]
+
+    classDef primary fill:#064e3b,color:#ffffff,stroke:#10b981
+    class A,B,C,D,E primary
+```
+
+### Production Deployment Considerations
 
 - Persistent hosted relational database
 - Secure environment variable configuration
@@ -1155,89 +1432,175 @@ Test file: `tests/utils.test.js`
 - Removal of default demonstration credentials
 - Verified payment gateway integration
 
-SQLite is used for local development. Persistent production
-deployments should use an appropriate hosted database.
+> [!NOTE]
+> SQLite is used for local development. A persistent production
+> deployment requires an appropriate hosted database and storage configuration.
 
 ---
 
-<!-- ==================== FUTURE ROADMAP ==================== -->
+<!-- ==================== 17 ROADMAP ==================== -->
 
-## Future Roadmap
-
-- [ ] Real payment gateway integration
-- [ ] Persistent cloud database
-- [ ] WhatsApp delivery notifications
-- [ ] Automated low-balance reminders
-- [ ] GPS-based delivery route optimization
-- [ ] Advanced administrative analytics
-- [ ] Persistent cloud object storage
-- [ ] QR / NFC delivery verification
-- [ ] Progressive Web App support
-- [ ] End-to-end automated testing
-- [ ] CI/CD pipeline integration
-
----
-
-<!-- ==================== PROJECT TEAM ==================== -->
-
-## Project Team
+## 17 / Future Roadmap
 
 <div align="center">
 
-<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&duration=3000&pause=1000&color=10B981&center=true&vCenter=true&width=650&lines=Collaborative+Software+Engineering;Building+Solutions+Together" alt="Team Animation"/>
-
-<p>
-A collaborative development team focused on modern web engineering,
-maintainable architecture, and real-world problem-solving.
-</p>
+<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=21&pause=1500&color=10B981&center=true&vCenter=true&width=750&lines=Continuous+Improvement.;Building+Beyond+the+Prototype.;The+Journey+Continues." alt="Future Roadmap"/>
 
 </div>
 
-| Collaborator | GitHub |
+The following enhancements represent potential future development.
+
+| Planned Enhancement | Objective |
 | :--- | :--- |
-| **Rudra Pratap Shukla** | [![GitHub](https://img.shields.io/badge/Rudrapratap0005-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Rudrapratap0005) |
-| **Abhi** | [![GitHub](https://img.shields.io/badge/abhi21042005-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/abhi21042005) |
-| **Sumit** | [![GitHub](https://img.shields.io/badge/View%20Contributors-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/abhi21042005/DoodhWala/graphs/contributors) |
+| Payment Gateway Integration | Real wallet recharge transactions |
+| Persistent Cloud Database | Production-ready data persistence |
+| WhatsApp Integration | Automated delivery notifications |
+| Low-Balance Notifications | Proactive wallet reminders |
+| GPS Route Optimization | Efficient delivery scheduling |
+| Advanced Analytics | Revenue and subscriber insights |
+| Cloud Object Storage | Persistent delivery proof images |
+| QR / NFC Verification | Digital delivery confirmation |
+| Progressive Web App | Improved mobile accessibility |
+| End-to-End Testing | Broader application test coverage |
+| CI/CD Pipeline | Automated development workflows |
+
+---
+
+<!-- ==================== 18 PROJECT TEAM ==================== -->
+
+## 18 / Project Team
 
 <div align="center">
+
+<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=23&duration=3000&pause=1200&color=10B981&center=true&vCenter=true&width=750&lines=Great+Projects+Are+Built+Together.;Collaborative+Software+Engineering.;Meet+the+Development+Team." alt="Project Team"/>
+
+<h3>People Behind the Project</h3>
+
+<p>
+A collaborative development team focused on modern web engineering,
+maintainable software architecture, and real-world problem-solving.
+</p>
+
+<br/>
+
+<table>
+<tr>
+<td align="center" width="33%">
+
+<br/>
+
+<h3>Rudra Pratap Shukla</h3>
+
+<sub>PROJECT COLLABORATOR</sub>
+
+<br/><br/>
+
+<a href="https://github.com/Rudrapratap0005">
+<img src="https://img.shields.io/badge/GitHub-Rudrapratap0005-181717?style=for-the-badge&logo=github&logoColor=white"/>
+</a>
+
+<br/><br/>
+
+</td>
+<td align="center" width="33%">
+
+<br/>
+
+<h3>Abhi</h3>
+
+<sub>PROJECT COLLABORATOR</sub>
+
+<br/><br/>
+
+<a href="https://github.com/abhi21042005">
+<img src="https://img.shields.io/badge/GitHub-abhi21042005-181717?style=for-the-badge&logo=github&logoColor=white"/>
+</a>
+
+<br/><br/>
+
+</td>
+<td align="center" width="33%">
+
+<br/>
+
+<h3>Sumit</h3>
+
+<sub>PROJECT COLLABORATOR</sub>
+
+<br/><br/>
+
+<a href="https://github.com/abhi21042005/DoodhWala/graphs/contributors">
+<img src="https://img.shields.io/badge/GitHub-Contributors-181717?style=for-the-badge&logo=github&logoColor=white"/>
+</a>
+
+<br/><br/>
+
+</td>
+</tr>
+</table>
 
 <br/>
 
 <a href="https://github.com/abhi21042005/DoodhWala/graphs/contributors">
-<img src="https://img.shields.io/badge/View%20All%20Collaborators-059669?style=for-the-badge&logo=github&logoColor=white"/>
+<img src="https://img.shields.io/badge/VIEW%20ALL-PROJECT%20CONTRIBUTORS-059669?style=for-the-badge&logo=github&logoColor=white"/>
 </a>
+
+<br/><br/>
+
+<img src="https://img.shields.io/badge/TEAM-COLLABORATIVE%20DEVELOPMENT-059669?style=flat-square"/>
+<img src="https://img.shields.io/badge/FOCUS-FULL%20STACK%20ENGINEERING-0F172A?style=flat-square"/>
+<img src="https://img.shields.io/badge/BUILT%20WITH-REACT%20%26%20NEXT.JS-000000?style=flat-square&logo=nextdotjs"/>
 
 </div>
 
 ---
 
-<!-- ==================== ANIMATED FOOTER ==================== -->
+<!-- ==================== PREMIUM FOOTER ==================== -->
 
 <div align="center">
 
-<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=20&duration=3000&pause=1200&color=10B981&center=true&vCenter=true&width=750&lines=Engineering+Solutions+for+Real-World+Problems;Built+with+React.js+and+Next.js;Designed+with+Purpose;Built+Through+Collaboration" alt="Footer Animation"/>
-
 <br/>
 
-<img src="https://skillicons.dev/icons?i=react,nextjs,js,tailwind,nodejs,prisma,sqlite,vercel&theme=dark"/>
+<img src="https://readme-typing-svg.demolab.com?font=Montserrat&weight=800&size=35&duration=3000&pause=2500&color=10B981&center=true&vCenter=true&width=750&height=65&lines=DoodhWala." alt="DoodhWala Footer"/>
 
-<br/><br/>
-
-<h3>Transforming Ideas into Digital Experiences</h3>
+<h3>Where Technology Meets Tradition.</h3>
 
 <p>
 Designed with purpose. Engineered with precision.
+<br/>
 Built through collaboration.
 </p>
 
-<a href="https://github.com/abhi21042005/DoodhWala">
-<img src="https://img.shields.io/badge/Support%20the%20Project-Give%20a%20Star-059669?style=for-the-badge&logo=github&logoColor=white"/>
+<br/>
+
+<img src="https://skillicons.dev/icons?i=react,nextjs,js,tailwind,nodejs,prisma,sqlite,vercel&theme=dark" alt="Technology Stack"/>
+
+<br/><br/>
+
+<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=18&duration=3000&pause=1200&color=10B981&center=true&vCenter=true&width=750&lines=Engineering+Solutions+for+Real-World+Problems.;Built+with+React.js+and+Next.js.;From+Farm+to+Doorstep." alt="Footer Animation"/>
+
+<br/><br/>
+
+<a href="https://github.com/Rudrapratap0005/DoodhWala">
+<img src="https://img.shields.io/badge/SUPPORT%20THE%20PROJECT-GIVE%20A%20STAR-059669?style=for-the-badge&logo=github&logoColor=white"/>
 </a>
 
 <br/><br/>
 
 <sub>
-DoodhWala — A React.js & Next.js Full-Stack Engineering Project
+D O O D H W A L A &nbsp; • &nbsp; C O W &nbsp; M I L K &nbsp; S U B S C R I P T I O N &nbsp; S Y S T E M
 </sub>
 
+<br/><br/>
+
+<sub>
+A Full-Stack Software Engineering Project
+</sub>
+
+<br/><br/>
+
+<b>React.js &nbsp; × &nbsp; Next.js &nbsp; × &nbsp; Modern Web Engineering</b>
+
 </div>
+
+<!-- ==================== END README ==================== -->
