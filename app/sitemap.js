@@ -1,6 +1,6 @@
 // Next.js App Router metadata route: sitemap.xml
 export default function sitemap() {
-  const baseUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://doodhwala.in';
+  const baseUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://doodhwala-eight.vercel.app';
 
   return [
     {

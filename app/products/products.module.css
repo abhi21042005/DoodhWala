@@ -46,7 +46,7 @@
 .bottleBody { display: grid; width: 5.5rem; height: 12rem; place-items: center; border: 2px solid color-mix(in srgb, var(--dw-line) 68%, white); border-radius: 1.3rem 1.3rem 1.7rem 1.7rem; background: linear-gradient(90deg, #fffef8, #f5f4ea 55%, #e4ebdd); color: #fff; }
 .bottleBody::before { position: absolute; width: 5.2rem; height: 3.4rem; background: var(--dw-green); content: ""; }
 .bottleBody b { z-index: 1; font-size: .69rem; letter-spacing: .1em; line-height: 1.5; text-align: center; }
-.artNote { position: absolute; z-index: 3; right: 8%; bottom: 11%; color: var(--dw-ink); font-family: Georgia, serif; font-size: 1rem; font-style: italic; line-height: 1.25; text-align: right; }
+.artNote { position: absolute; z-index: 3; right: 8%; bottom: 11%; padding: .45rem .6rem; border: 1px solid var(--dw-line); border-radius: .6rem; background: rgba(250, 248, 240, .94); color: #182b20; box-shadow: 0 5px 18px rgba(24, 43, 32, .12); font-family: Georgia, serif; font-size: 1rem; font-style: italic; line-height: 1.25; text-align: right; }
 .heroFoot { position: absolute; z-index: 4; right: 1.2rem; bottom: 1rem; left: 1.2rem; display: flex; justify-content: center; gap: .8rem; color: color-mix(in srgb, var(--dw-ink) 65%, transparent); font-size: .68rem; }
 .categoryNav { display: flex; flex-wrap: wrap; gap: .6rem; padding: 1.2rem 0 3rem; }
 .categoryNav a { display: inline-flex; align-items: center; gap: .5rem; padding: .65rem .85rem; border: 1px solid var(--dw-line); border-radius: 999px; background: color-mix(in srgb, var(--dw-paper) 75%, transparent); color: var(--dw-ink); font-size: .8rem; font-weight: 650; text-decoration: none; transition: border-color 180ms ease, transform 180ms ease; }
@@ -112,6 +112,7 @@
 
 :global([data-theme="dark"]) .bottleBody::before { background: #294333; }
 :global([data-theme="dark"]) .bottleBody b { color: #f4f1e8; }
+:global([data-theme="dark"]) .artNote { border-color: #294333; background: rgba(24, 40, 32, .94); color: #f4f1e8; }
 :global([data-theme="dark"]) .waterIcon { background: #294333; color: #f4f1e8; }
 
 @media (max-width: 800px) {
