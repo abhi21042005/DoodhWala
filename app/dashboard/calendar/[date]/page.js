@@ -7,7 +7,7 @@ import Button from '@/components/ui/Button';
 import prisma from '@/lib/prisma';
 import { getSession } from '@/lib/session';
 import { formatRupees, calcDayAmount } from '@/lib/money';
-import { formatDateFull, startOfDay, parseISO, canEditDay, isPaused, jsToAppWeekday } from '@/lib/dates';
+import { formatDateFull, startOfDay, parseISO, canEditDay, isPaused, getWeekdayForDate } from '@/lib/dates';
 import { redirect } from 'next/navigation';
 
 export async function generateMetadata({ params }) {
@@ -46,7 +46,7 @@ export default async function CalendarDateDirectPage({ params }) {
     },
   });
 
-  const appWeekday = jsToAppWeekday(targetDate.getDay());
+  const appWeekday = getWeekdayForDate(targetDate);
   const planDay = sub.days.find((d) => d.weekday === appWeekday);
   const paused = isPaused(targetDate, sub.pauses);
   const editable = canEditDay(targetDate);

@@ -10,7 +10,7 @@ import Card from '@/components/ui/Card';
 import { formatRupees } from '@/lib/money';
 
 export default function WalletPage() {
-  const { balance, daysLeft, transactions, product, isLoading, refetch } =
+  const { balance, daysLeft, transactions, product, isLoading } =
     useWalletBalance();
 
   return (
@@ -66,7 +66,7 @@ export default function WalletPage() {
       {/* Top up form & Ledger */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         <div className="lg:col-span-5">
-          <TopUpForm onSuccess={() => refetch()} />
+          <TopUpForm />
         </div>
 
         <div className="lg:col-span-7">

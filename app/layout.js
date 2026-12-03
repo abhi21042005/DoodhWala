@@ -1,22 +1,11 @@
 // root layout - wraps everything, sets up fonts, navbar, and global providers
-import { Lora, Inter } from 'next/font/google';
 import './globals.css';
 import Navbar from '@/components/Navbar';
 import ClientProviders from '@/components/ClientProviders';
 import { getSession } from '@/lib/session';
 import prisma from '@/lib/prisma';
 
-const lora = Lora({
-  variable: '--font-lora',
-  subsets: ['latin'],
-  display: 'swap',
-});
-
-const inter = Inter({
-  variable: '--font-inter',
-  subsets: ['latin'],
-  display: 'swap',
-});
+const themeBootstrap = `(function(){try{var p=localStorage.getItem('doodhwala-theme')||'system';var d=p==='dark'||(p==='system'&&matchMedia('(prefers-color-scheme: dark)').matches);var t=d?'dark':'light';document.documentElement.dataset.theme=t;document.documentElement.style.colorScheme=t}catch(e){document.documentElement.dataset.theme='light'}})()`;
 
 export const metadata = {
   title: {
@@ -25,6 +14,8 @@ export const metadata = {
   },
   description:
     'Fresh desi cow milk delivered to your doorstep every morning in Fatehgarh Sahib, Mandi Gobindgarh and Amloh.',
+  manifest: '/manifest.webmanifest',
+  themeColor: '#234D35',
 };
 
 export default async function RootLayout({ children }) {
@@ -52,7 +43,10 @@ export default async function RootLayout({ children }) {
   }
 
   return (
-    <html lang="en" className={`${lora.variable} ${inter.variable} h-full`}>
+    <html lang="en" className="h-full" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeBootstrap }} />
+      </head>
       <body className="min-h-full flex flex-col bg-cream text-foreground antialiased font-sans">
         <ClientProviders initialUser={initialUser}>
           <Navbar />

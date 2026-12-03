@@ -67,7 +67,8 @@ export default function RegisterPage() {
 
   return (
     <div className="min-h-[85vh] flex flex-col justify-center py-10 px-4 sm:px-6 lg:px-8">
-      <div className="sm:mx-auto sm:w-full sm:max-w-md">
+      <div className="dw-auth-intro sm:mx-auto sm:w-full sm:max-w-md">
+        <span className="dw-eyebrow">Join the morning round</span>
         <h1 className="text-center text-3xl font-bold font-serif text-gray-900 tracking-tight">
           Start your milk subscription
         </h1>
@@ -149,7 +150,7 @@ export default function RegisterPage() {
                 name="area"
                 value={form.area}
                 onChange={handleChange}
-                className="w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm focus:border-green-mid focus:ring-green-mid"
+                className="dw-input w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm focus:border-green-mid focus:ring-green-mid"
               >
                 {DELIVERY_AREAS.map((area) => (
                   <option key={area} value={area}>
@@ -176,7 +177,7 @@ export default function RegisterPage() {
                 placeholder="House number, street, landmark..."
                 value={form.address}
                 onChange={handleChange}
-                className={`w-full rounded-lg border px-3 py-2 text-sm transition-colors ${
+                className={`dw-input w-full rounded-lg border px-3 py-2 text-sm transition-colors ${
                   errors.address
                     ? 'border-red-soft bg-red-light'
                     : 'border-gray-300 bg-white'

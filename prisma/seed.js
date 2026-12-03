@@ -7,6 +7,8 @@ async function main() {
   console.log('seeding database...');
 
   // clear existing data
+  await prisma.waterOrder.deleteMany();
+  await prisma.waterOption.deleteMany();
   await prisma.walletTransaction.deleteMany();
   await prisma.delivery.deleteMany();
   await prisma.pause.deleteMany();

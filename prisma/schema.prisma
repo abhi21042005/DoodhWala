@@ -8,28 +8,34 @@ datasource db {
 }
 
 model User {
-  id           String   @id @default(cuid())
-  name         String
-  phone        String   @unique
-  email        String   @unique
-  passwordHash String
-  role         String   @default("CUSTOMER") // CUSTOMER | ADMIN
-  area         String   @default("")
-  address      String   @default("")
-  photoUrl     String?
-  walletBalance Float   @default(0)
-  createdAt    DateTime @default(now())
+  id            String   @id @default(cuid())
+  name          String
+  phone         String   @unique
+  email         String   @unique
+  passwordHash  String
+  role          String   @default("CUSTOMER") // CUSTOMER | ADMIN | DELIVERY_PARTNER
+  area          String   @default("")
+  address       String   @default("")
+  photoUrl      String?
+  walletBalance Float    @default(0)
+  createdAt     DateTime @default(now())
 
-  subscriptions     Subscription[]
-  walletTransactions WalletTransaction[]
+  subscriptions       Subscription[]
+  walletTransactions  WalletTransaction[]
+  waterOrders         WaterOrder[]
+  dairyProductOrders  DairyProductOrder[]
+  notifications       Notification[]
+  supportTickets      SupportTicket[]
+  bottleReturns       BottleReturn[]
+  deliveryAssignments DeliveryAssignment[] @relation("AssignedDeliveries")
 }
 
 model MilkProduct {
-  id           String   @id @default(cuid())
-  name         String
+  id            String   @id @default(cuid())
+  name          String
   pricePerLitre Float
-  active       Boolean  @default(true)
-  createdAt    DateTime @default(now())
+  active        Boolean  @default(true)
+  createdAt     DateTime @default(now())
 
   subscriptions Subscription[]
 }
@@ -41,10 +47,10 @@ model Subscription {
   status    String   @default("ACTIVE") // ACTIVE | PAUSED | CANCELLED
   startDate DateTime @default(now())
 
-  user    User        @relation(fields: [userId], references: [id])
-  product MilkProduct @relation(fields: [productId], references: [id])
-  days    PlanDay[]
-  pauses  Pause[]
+  user       User        @relation(fields: [userId], references: [id])
+  product    MilkProduct @relation(fields: [productId], references: [id])
+  days       PlanDay[]
+  pauses     Pause[]
   deliveries Delivery[]
 
   @@unique([userId, productId])
@@ -53,7 +59,7 @@ model Subscription {
 model PlanDay {
   id             String @id @default(cuid())
   subscriptionId String
-  weekday        Int    // 0 = monday, 6 = sunday
+  weekday        Int // 0 = monday, 6 = sunday
   litres         Float  @default(0)
 
   subscription Subscription @relation(fields: [subscriptionId], references: [id])
@@ -81,20 +87,181 @@ model Delivery {
   status         String   @default("SCHEDULED") // SCHEDULED | DELIVERED | SKIPPED | PAUSED | MISSED | FAILED
   proofUrl       String?
   note           String   @default("")
+  billedAt       DateTime?
+  milkBatchId    String?
 
-  subscription Subscription @relation(fields: [subscriptionId], references: [id])
+  subscription Subscription        @relation(fields: [subscriptionId], references: [id])
+  milkBatch    MilkBatch?          @relation(fields: [milkBatchId], references: [id])
+  assignment   DeliveryAssignment?
 
   @@unique([subscriptionId, date])
+  @@index([date, status])
 }
 
 model WalletTransaction {
   id           String   @id @default(cuid())
   userId       String
-  type         String   // CREDIT | DEBIT
+  type         String // CREDIT | DEBIT
   amount       Float
   balanceAfter Float
   description  String
   createdAt    DateTime @default(now())
 
   user User @relation(fields: [userId], references: [id])
+}
+
+model WaterOption {
+  id        String   @id @default(cuid())
+  sizeLabel String   @unique
+  price     Float
+  active    Boolean  @default(true)
+  createdAt DateTime @default(now())
+
+  orders WaterOrder[]
+}
+
+model WaterOrder {
+  id            String   @id @default(cuid())
+  userId        String
+  waterOptionId String
+  optionLabel   String
+  deliveryDate  DateTime
+  quantity      Int
+  unitPrice     Float
+  total         Float
+  address       String
+  note          String   @default("")
+  status        String   @default("PENDING") // PENDING | CONFIRMED | OUT_FOR_DELIVERY | DELIVERED | CANCELLED
+  createdAt     DateTime @default(now())
+
+  user        User        @relation(fields: [userId], references: [id])
+  waterOption WaterOption @relation(fields: [waterOptionId], references: [id])
+
+  @@index([deliveryDate, status])
+  @@index([userId, createdAt])
+}
+
+model DairyProductOption {
+  id        String   @id @default(cuid())
+  category  String // GHEE | PANEER
+  packLabel String
+  price     Float
+  active    Boolean  @default(true)
+  createdAt DateTime @default(now())
+
+  orders DairyProductOrder[]
+
+  @@unique([category, packLabel])
+}
+
+model DairyProductOrder {
+  id           String   @id @default(cuid())
+  userId       String
+  optionId     String
+  productName  String
+  packLabel    String
+  deliveryDate DateTime
+  quantity     Int
+  unitPrice    Float
+  total        Float
+  address      String
+  note         String   @default("")
+  status       String   @default("PENDING") // PENDING | CONFIRMED | OUT_FOR_DELIVERY | DELIVERED | CANCELLED
+  createdAt    DateTime @default(now())
+
+  user   User               @relation(fields: [userId], references: [id])
+  option DairyProductOption @relation(fields: [optionId], references: [id])
+
+  @@index([deliveryDate, status])
+  @@index([userId, createdAt])
+}
+
+model MilkBatch {
+  id              String   @id @default(cuid())
+  sourceFarm      String
+  milkVariety     String
+  collectionDate  DateTime
+  packagingDate   DateTime
+  temperatureC    Float?
+  qualityInfo     String   @default("")
+  status          String   @default("AVAILABLE") // AVAILABLE | IN_DELIVERY | DELIVERED | RECALLED
+  isDemonstration Boolean  @default(false)
+  createdAt       DateTime @default(now())
+
+  deliveries Delivery[]
+
+  @@index([collectionDate, status])
+}
+
+model DeliveryAssignment {
+  id            String    @id @default(cuid())
+  driverId      String
+  deliveryId    String    @unique
+  status        String    @default("ASSIGNED") // ASSIGNED | DELIVERED | FAILED
+  failureReason String    @default("")
+  assignedAt    DateTime  @default(now())
+  completedAt   DateTime?
+
+  driver   User     @relation("AssignedDeliveries", fields: [driverId], references: [id])
+  delivery Delivery @relation(fields: [deliveryId], references: [id])
+
+  @@index([driverId, status])
+}
+
+model Notification {
+  id        String    @id @default(cuid())
+  userId    String
+  title     String
+  message   String
+  readAt    DateTime?
+  createdAt DateTime  @default(now())
+
+  user User @relation(fields: [userId], references: [id])
+
+  @@index([userId, readAt, createdAt])
+}
+
+model SupportTicket {
+  id        String   @id @default(cuid())
+  userId    String
+  subject   String
+  message   String
+  status    String   @default("OPEN") // OPEN | IN_PROGRESS | RESOLVED
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id])
+
+  @@index([userId, createdAt])
+  @@index([status, createdAt])
+}
+
+model BottleReturn {
+  id          String    @id @default(cuid())
+  userId      String
+  bottleCount Int
+  note        String    @default("")
+  status      String    @default("REQUESTED") // REQUESTED | COLLECTED | RECEIVED
+  requestedAt DateTime  @default(now())
+  receivedAt  DateTime?
+
+  user User @relation(fields: [userId], references: [id])
+
+  @@index([userId, requestedAt])
+  @@index([status, requestedAt])
+}
+
+model ServiceArea {
+  pinCode   String   @id
+  areaName  String
+  active    Boolean  @default(true)
+  createdAt DateTime @default(now())
+}
+
+model VivaDemoRecord {
+  id        String   @id @default(cuid())
+  title     String
+  details   String   @default("")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 }

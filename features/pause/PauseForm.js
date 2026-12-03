@@ -5,14 +5,15 @@ import { useState, useTransition } from 'react';
 import Card from '@/components/ui/Card';
 import Button from '@/components/ui/Button';
 import Input from '@/components/ui/Input';
-import { format, addDays, nextSaturday, nextSunday } from 'date-fns';
+import { addDays, format, getWeekdayForDate, startOfDay } from '@/lib/dates';
 import { pauseSchema } from '@/lib/schemas';
 import { createPauseAction } from './actions';
 import { useUiStore } from '@/stores/uiStore';
 
 export default function PauseForm({ onCreated }) {
-  const tomorrow = addDays(new Date(), 1);
-  const dayAfterTomorrow = addDays(new Date(), 3);
+  const today = startOfDay(new Date());
+  const tomorrow = addDays(today, 1);
+  const dayAfterTomorrow = addDays(today, 3);
 
   const [fromDate, setFromDate] = useState(format(tomorrow, 'yyyy-MM-dd'));
   const [toDate, setToDate] = useState(format(dayAfterTomorrow, 'yyyy-MM-dd'));
@@ -24,22 +25,23 @@ export default function PauseForm({ onCreated }) {
 
   const applyPreset = (presetType) => {
     setError('');
-    const now = new Date();
     if (presetType === 'weekend') {
-      const sat = nextSaturday(now);
-      const sun = nextSunday(sat);
+      const weekday = getWeekdayForDate(today);
+      const daysUntilSaturday = ((5 - weekday + 7) % 7) || 7;
+      const sat = addDays(today, daysUntilSaturday);
+      const sun = addDays(sat, 1);
       setFromDate(format(sat, 'yyyy-MM-dd'));
       setToDate(format(sun, 'yyyy-MM-dd'));
       setReason('Weekend trip');
     } else if (presetType === '3days') {
-      const start = addDays(now, 1);
-      const end = addDays(now, 3);
+      const start = addDays(today, 1);
+      const end = addDays(today, 3);
       setFromDate(format(start, 'yyyy-MM-dd'));
       setToDate(format(end, 'yyyy-MM-dd'));
       setReason('Out of town for 3 days');
     } else if (presetType === '1week') {
-      const start = addDays(now, 1);
-      const end = addDays(now, 7);
+      const start = addDays(today, 1);
+      const end = addDays(today, 7);
       setFromDate(format(start, 'yyyy-MM-dd'));
       setToDate(format(end, 'yyyy-MM-dd'));
       setReason('Family vacation (1 week)');
@@ -123,7 +125,7 @@ export default function PauseForm({ onCreated }) {
             label="Pause From Date"
             id="fromDate"
             type="date"
-            min={format(new Date(), 'yyyy-MM-dd')}
+            min={format(today, 'yyyy-MM-dd')}
             value={fromDate}
             onChange={(e) => setFromDate(e.target.value)}
             required

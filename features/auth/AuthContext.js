@@ -27,10 +27,26 @@ export function AuthProvider({ initialUser, children }) {
   }, []);
 
   useEffect(() => {
-    if (!initialUser) {
-      refreshUser();
-    }
-  }, [initialUser, refreshUser]);
+    if (initialUser) return;
+
+    let active = true;
+    const loadUser = async () => {
+      try {
+        const res = await fetch('/api/auth/me');
+        const data = await res.json();
+        if (active) setUser(res.ok ? data.user : null);
+      } catch {
+        if (active) setUser(null);
+      } finally {
+        if (active) setLoading(false);
+      }
+    };
+
+    void loadUser();
+    return () => {
+      active = false;
+    };
+  }, [initialUser]);
 
   const logout = async () => {
     setUser(null);

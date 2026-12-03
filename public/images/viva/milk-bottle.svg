@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" role="img" aria-label="Illustration of a glass milk bottle on a green farm background">
+  <rect width="480" height="360" rx="32" fill="#f2f5ed"/>
+  <circle cx="375" cy="84" r="38" fill="#d8a64d"/>
+  <path d="M0 260c82-44 157-24 237-2s148 16 243-35v137H0z" fill="#789a65"/>
+  <path d="M0 300c102-33 174-16 267 6s143 12 213-11v65H0z" fill="#234d35"/>
+  <path d="M195 77h90l-7 36 31 36v145c0 18-14 32-32 32h-74c-18 0-32-14-32-32V149l31-36z" fill="#fff" stroke="#dce4d8" stroke-width="7"/>
+  <path d="M203 151h74v143h-74z" fill="#e4ebdd"/>
+  <path d="M201 77h78v25h-78z" rx="6" fill="#234d35"/>
+  <path d="M221 190c12-15 31-15 43 0-1 24-21 41-22 41s-20-17-21-41z" fill="#789a65"/>
+  <text x="240" y="270" text-anchor="middle" font-family="Georgia,serif" font-size="17" fill="#234d35">DOODHWALA</text>
+</svg>

@@ -11,11 +11,11 @@ export default function Button({
   ...props
 }) {
   const base =
-    'inline-flex items-center justify-center font-medium rounded-lg transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-mid disabled:opacity-50 disabled:cursor-not-allowed';
+    'dw-button inline-flex items-center justify-center font-medium rounded-lg transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-mid disabled:opacity-50 disabled:cursor-not-allowed';
 
   const variants = {
-    primary: 'bg-green-deep text-white hover:bg-green-mid active:bg-green-deep',
-    secondary: 'bg-cream-dark text-gray-700 hover:bg-gray-200 active:bg-gray-300 border border-gray-300',
+    primary: 'dw-button-primary bg-green-deep text-white hover:bg-green-mid active:bg-green-deep',
+    secondary: 'dw-button-secondary bg-cream-dark text-gray-700 hover:bg-gray-200 active:bg-gray-300 border border-gray-300',
     danger: 'bg-red-soft text-white hover:bg-red-500 active:bg-red-600',
     ghost: 'text-green-deep hover:bg-green-light active:bg-cream-dark',
   };

@@ -3,6 +3,7 @@
 // custom hook: useCutoffTimer
 // INT252 Requirement: useEffect with real setInterval cleanup calculating remaining time to 10:00 PM IST cutoff
 import { useState, useEffect } from 'react';
+import { addDays, getTimeUntilCutoff, startOfDay } from '@/lib/dates';
 
 export function useCutoffTimer() {
   const [timeLeft, setTimeLeft] = useState({
@@ -15,12 +16,8 @@ export function useCutoffTimer() {
 
   useEffect(() => {
     function calculateCutoff() {
-      const now = new Date();
-      // 10:00 PM today
-      const cutoff = new Date(now);
-      cutoff.setHours(22, 0, 0, 0);
-
-      let diff = cutoff.getTime() - now.getTime();
+      const tomorrow = addDays(startOfDay(new Date()), 1);
+      let diff = getTimeUntilCutoff(tomorrow);
       if (diff <= 0) {
         setTimeLeft({
           hours: 0,

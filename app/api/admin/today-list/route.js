@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 import { getSession } from '@/lib/session';
 import prisma from '@/lib/prisma';
-import { jsToAppWeekday, startOfDay, isPaused, formatDate } from '@/lib/dates';
+import { startOfDay, isPaused, formatDate, getWeekdayForDate } from '@/lib/dates';
 
 // GET /api/admin/today-list
 // fetches all customer drops for today, grouped by area
@@ -12,7 +12,7 @@ export async function GET() {
   }
 
   const today = startOfDay(new Date());
-  const appWeekday = jsToAppWeekday(today.getDay());
+  const appWeekday = getWeekdayForDate(today);
 
   try {
     const subscriptions = await prisma.subscription.findMany({
@@ -31,6 +31,8 @@ export async function GET() {
     const areas = {};
     let totalLitres = 0;
     let deliveredCount = 0;
+    let scheduledCount = 0;
+    let outForDeliveryCount = 0;
     let missedCount = 0;
     let pausedCount = 0;
 
@@ -46,6 +48,8 @@ export async function GET() {
       let status = explicit ? explicit.status : (paused ? 'PAUSED' : litres > 0 ? 'SCHEDULED' : 'OFF');
 
       if (status === 'DELIVERED') deliveredCount++;
+      if (status === 'SCHEDULED') scheduledCount++;
+      if (status === 'OUT_FOR_DELIVERY') outForDeliveryCount++;
       if (status === 'MISSED' || status === 'FAILED') missedCount++;
       if (status === 'PAUSED') pausedCount++;
       totalLitres += litres;
@@ -71,6 +75,8 @@ export async function GET() {
       totals: {
         totalLitres: Math.round(totalLitres * 10) / 10,
         deliveredCount,
+        scheduledCount,
+        outForDeliveryCount,
         missedCount,
         pausedCount,
         formattedDate: formatDate(today),

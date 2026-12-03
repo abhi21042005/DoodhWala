@@ -31,7 +31,7 @@ export default function Modal({ isOpen, onClose, title, children }) {
       ref={dialogRef}
       onClose={onClose}
       onClick={handleBackdropClick}
-      className="backdrop:bg-black/40 rounded-xl border border-gray-200 shadow-lg p-0 max-w-lg w-full mx-auto"
+      className="dw-modal backdrop:bg-black/40 rounded-xl border border-gray-200 shadow-lg p-0 max-w-lg w-full mx-auto"
     >
       <div className="p-4 sm:p-6">
         <div className="flex items-center justify-between mb-4">

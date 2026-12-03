@@ -4,6 +4,7 @@
 import Link from 'next/link';
 import Button from '@/components/ui/Button';
 import Card from '@/components/ui/Card';
+import Reveal from '@/components/Reveal';
 import prisma from '@/lib/prisma';
 import { formatRupees } from '@/lib/money';
 
@@ -22,18 +23,16 @@ export default async function PlansPage() {
   });
 
   return (
-    <div className="max-w-5xl mx-auto px-4 sm:px-6 py-10 space-y-12">
-      <div className="text-center max-w-2xl mx-auto space-y-3">
-        <span className="text-xs font-mono uppercase tracking-wider text-green-deep font-semibold">
-          Daily Pricing & Plans
-        </span>
-        <h1 className="text-3xl sm:text-4xl font-bold font-serif text-gray-900">
+    <div className="dw-public-page dw-page-wrap py-10 sm:py-14 space-y-12">
+      <Reveal className="text-center max-w-2xl mx-auto space-y-3">
+        <span className="dw-eyebrow">Daily Pricing & Plans</span>
+        <h1 className="dw-display-title text-4xl sm:text-5xl text-gray-900">
           Pure Cow Milk Varieties
         </h1>
         <p className="text-sm sm:text-base text-gray-600">
           All our milk is 100% whole, unadulterated, raw milk chilled instantly at 4°C. Glass bottled and delivered before 7:00 AM.
         </p>
-      </div>
+      </Reveal>
 
       {/* Product Cards */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
@@ -42,9 +41,7 @@ export default async function PlansPage() {
           return (
             <Card
               key={product.id}
-              className={`p-6 sm:p-8 flex flex-col justify-between relative ${
-                isA2 ? 'border-2 border-green-mid shadow-md' : 'border border-gray-200'
-              }`}
+              className="dw-card--hover p-6 sm:p-8 flex flex-col justify-between relative border-2 border-transparent shadow-sm transition-colors duration-200 hover:border-green-mid focus-within:border-green-mid"
             >
               {isA2 && (
                 <span className="absolute -top-3 right-6 bg-green-deep text-white text-[11px] font-semibold uppercase tracking-wider px-3 py-1 rounded-full">
@@ -126,7 +123,7 @@ export default async function PlansPage() {
       </div>
 
       {/* Comparison table */}
-      <div className="bg-white rounded-xl border border-gray-200 p-6 overflow-x-auto">
+      <Reveal className="dw-card dw-table-wrap p-4 sm:p-6 overflow-x-auto">
         <h3 className="font-serif font-bold text-lg text-gray-900 mb-4">
           Detailed Comparison
         </h3>
@@ -166,7 +163,7 @@ export default async function PlansPage() {
             </tr>
           </tbody>
         </table>
-      </div>
+      </Reveal>
     </div>
   );
 }

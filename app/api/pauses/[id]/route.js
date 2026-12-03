@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 import { getSession } from '@/lib/session';
 import prisma from '@/lib/prisma';
-import { startOfDay } from 'date-fns';
+import { addDays, startOfDay } from '@/lib/dates';
 
 // DELETE /api/pauses/[id] - cancel a pause
 export async function DELETE(request, { params }) {
@@ -59,8 +59,7 @@ export async function PATCH(request, { params }) {
       await prisma.pause.delete({ where: { id } });
     } else {
       // currently active pause: end it as of yesterday so deliveries resume tomorrow
-      const yesterday = new Date(today);
-      yesterday.setDate(yesterday.getDate() - 1);
+      const yesterday = addDays(today, -1);
 
       if (yesterday < pause.fromDate) {
         // pause was just created for today: delete it

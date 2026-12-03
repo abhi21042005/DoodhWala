@@ -1,24 +1,20 @@
 'use client';
 
 // modal / details panel for a selected calendar day
-import { useState, useEffect, useTransition } from 'react';
+import { useState, useTransition } from 'react';
 import Modal from '@/components/ui/Modal';
 import Button from '@/components/ui/Button';
 import { formatRupees, LITRE_STEP, MAX_LITRES, calcDayAmount } from '@/lib/money';
 import { formatDateFull } from '@/lib/dates';
 import { skipDayAction, updateDayQuantityAction } from './actions';
 import { useUiStore } from '@/stores/uiStore';
+import Link from 'next/link';
 
 export default function DayModal({ day, isOpen, onClose, onUpdated }) {
-  const [litres, setLitres] = useState(day?.litres ?? 1.0);
+  const [quantityDraft, setQuantityDraft] = useState(null);
+  const litres = quantityDraft?.date === day?.date ? quantityDraft.litres : (day?.litres ?? 1.0);
   const [isPending, startTransition] = useTransition();
   const addToast = useUiStore((s) => s.addToast);
-
-  useEffect(() => {
-    if (day) {
-      setLitres(day.litres);
-    }
-  }, [day]);
 
   if (!day) return null;
 
@@ -27,9 +23,18 @@ export default function DayModal({ day, isOpen, onClose, onUpdated }) {
   const projectedAmount = calcDayAmount(litres, day.pricePerLitre || 62);
 
   const handleStep = (delta) => {
-    setLitres((prev) =>
-      Math.max(0, Math.min(MAX_LITRES, Math.round((prev + delta) * 10) / 10))
-    );
+    setQuantityDraft((prev) => {
+      const current = prev?.date === day.date ? prev.litres : (day.litres ?? 1.0);
+      return {
+        date: day.date,
+        litres: Math.max(0, Math.min(MAX_LITRES, Math.round((current + delta) * 10) / 10)),
+      };
+    });
+  };
+
+  const handleClose = () => {
+    setQuantityDraft(null);
+    onClose();
   };
 
   const handleSaveQuantity = () => {
@@ -37,7 +42,7 @@ export default function DayModal({ day, isOpen, onClose, onUpdated }) {
       const res = await updateDayQuantityAction(day.date, litres);
       if (res.success) {
         addToast(`Updated ${formattedDate} to ${litres} L.`, 'success');
-        onClose();
+        handleClose();
         if (onUpdated) onUpdated();
       } else {
         addToast(res.error || 'Failed to update day', 'error');
@@ -50,7 +55,7 @@ export default function DayModal({ day, isOpen, onClose, onUpdated }) {
       const res = await skipDayAction(day.date);
       if (res.success) {
         addToast(`Delivery skipped for ${formattedDate}.`, 'success');
-        onClose();
+        handleClose();
         if (onUpdated) onUpdated();
       } else {
         addToast(res.error || 'Failed to skip day', 'error');
@@ -59,7 +64,7 @@ export default function DayModal({ day, isOpen, onClose, onUpdated }) {
   };
 
   return (
-    <Modal isOpen={isOpen} onClose={onClose} title={formattedDate}>
+    <Modal isOpen={isOpen} onClose={handleClose} title={formattedDate}>
       <div className="space-y-5">
         {/* Current status overview */}
         <div className="p-3 bg-cream-dark rounded-xl flex items-center justify-between">
@@ -80,6 +85,14 @@ export default function DayModal({ day, isOpen, onClose, onUpdated }) {
             </span>
           </div>
         </div>
+
+        {day.milkBatchId && (
+          <div className="rounded-xl border border-green-200 bg-green-50 p-3">
+            <p className="text-xs font-semibold uppercase tracking-wider text-green-deep">Milk Passport</p>
+            <p className="mt-1 text-sm text-gray-700">{day.milkBatchVariety || 'Recorded batch'} · {day.status}</p>
+            <Link className="mt-2 inline-flex text-sm font-semibold text-green-deep underline" href={`/milk-passport/${day.milkBatchId}`} target="_blank">View batch details</Link>
+          </div>
+        )}
 
         {day.canEdit ? (
           <div className="space-y-4 pt-2">

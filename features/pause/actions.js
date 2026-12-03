@@ -4,7 +4,7 @@
 import prisma from '@/lib/prisma';
 import { getSession } from '@/lib/session';
 import { pauseSchema } from '@/lib/schemas';
-import { pausesOverlap, startOfDay, parseISO, canEditDay } from '@/lib/dates';
+import { addDays, pausesOverlap, startOfDay, parseISO, canEditDay } from '@/lib/dates';
 import { revalidatePath } from 'next/cache';
 
 export async function createPauseAction(prevState, formData) {
@@ -102,8 +102,7 @@ export async function resumeEarlyAction(pauseId) {
     if (today < pause.fromDate) {
       await prisma.pause.delete({ where: { id: pauseId } });
     } else {
-      const yesterday = new Date(today);
-      yesterday.setDate(yesterday.getDate() - 1);
+      const yesterday = addDays(today, -1);
 
       if (yesterday < pause.fromDate) {
         await prisma.pause.delete({ where: { id: pauseId } });

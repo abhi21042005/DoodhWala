@@ -4,7 +4,7 @@ import Button from '@/components/ui/Button';
 
 export default function NotFound() {
   return (
-    <div className="min-h-[60vh] flex flex-col items-center justify-center p-6 text-center max-w-md mx-auto">
+    <div className="dw-state">
       <span className="text-6xl font-serif font-bold text-gray-300 mb-2">404</span>
       <h1 className="text-2xl font-bold font-serif text-gray-900 mb-2">
         Page Not Found

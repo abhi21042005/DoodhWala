@@ -7,11 +7,12 @@ import {
   endOfMonth,
   eachDayOfInterval,
   isPaused,
-  jsToAppWeekday,
+  getWeekdayForDate,
+  getDayNumber,
   startOfDay,
   canEditDay,
+  format,
 } from '@/lib/dates';
-import { format } from 'date-fns';
 
 // GET /api/deliveries?month=YYYY-MM
 // returns complete monthly delivery status grid combining:
@@ -59,6 +60,7 @@ export async function GET(request) {
           lte: monthEnd,
         },
       },
+      include: { milkBatch: { select: { id: true, milkVariety: true, status: true } } },
     });
 
     const deliveryMap = {};
@@ -79,7 +81,7 @@ export async function GET(request) {
 
     const resultDays = allDaysInMonth.map((dayDate) => {
       const dateStr = format(dayDate, 'yyyy-MM-dd');
-      const appWeekday = jsToAppWeekday(dayDate.getDay());
+      const appWeekday = getWeekdayForDate(dayDate);
       const plannedLitres = planDaysMap[appWeekday] ?? 0;
       const paused = isPaused(dayDate, sub.pauses);
       const explicit = deliveryMap[dateStr];
@@ -111,12 +113,14 @@ export async function GET(request) {
 
       return {
         date: dateStr,
-        dayNumber: dayDate.getDate(),
+        dayNumber: getDayNumber(dayDate),
         weekday: appWeekday,
         status,
         litres,
         amount,
         deliveryId,
+        milkBatchId: explicit?.milkBatch?.id || null,
+        milkBatchVariety: explicit?.milkBatch?.milkVariety || null,
         isToday,
         isPast,
         canEdit: editable,

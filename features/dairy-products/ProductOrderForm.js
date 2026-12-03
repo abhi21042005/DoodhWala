@@ -1,0 +1,95 @@
+'use client';
+
+import { useState, useTransition } from 'react';
+import { useRouter } from 'next/navigation';
+import Button from '@/components/ui/Button';
+import Card from '@/components/ui/Card';
+import Input from '@/components/ui/Input';
+import { formatRupees } from '@/lib/money';
+import { useUiStore } from '@/stores/uiStore';
+import { createDairyProductOrderAction } from './actions';
+
+const productName = (category) => category === 'GHEE' ? 'Ghee' : 'Paneer';
+
+export default function ProductOrderForm({ options, minDate, defaultAddress }) {
+  const router = useRouter();
+  const addToast = useUiStore((state) => state.addToast);
+  const [optionId, setOptionId] = useState(options[0]?.id || '');
+  const [quantity, setQuantity] = useState('1');
+  const [deliveryDate, setDeliveryDate] = useState(minDate);
+  const [address, setAddress] = useState(defaultAddress || '');
+  const [note, setNote] = useState('');
+  const [error, setError] = useState('');
+  const [isPending, startTransition] = useTransition();
+
+  const selectedOption = options.find((option) => option.id === optionId);
+  const total = (selectedOption?.price || 0) * Number(quantity || 0);
+
+  const handleSubmit = (event) => {
+    event.preventDefault();
+    setError('');
+    const formData = new FormData(event.currentTarget);
+
+    startTransition(async () => {
+      const result = await createDairyProductOrderAction(formData);
+      if (!result.success) {
+        setError(result.error || 'Could not place your order.');
+        addToast(result.error || 'Could not place your order.', 'error');
+        return;
+      }
+
+      setNote('');
+      addToast('Your order was placed. The dairy will confirm it.', 'success');
+      router.refresh();
+    });
+  };
+
+  return (
+    <Card className="p-5 sm:p-6">
+      <h2 className="text-lg font-bold font-serif text-gray-900">Place a ghee or paneer order</h2>
+      <p className="mt-1 mb-5 text-xs text-gray-600">
+        Choose a dairy-listed pack and delivery date. The dairy will confirm your order.
+      </p>
+
+      {error && <div role="alert" className="mb-4 rounded-lg border border-red-soft bg-red-light p-3 text-sm text-red-soft">{error}</div>}
+
+      <form onSubmit={handleSubmit} className="space-y-4">
+        <div className="space-y-1">
+          <label htmlFor="dairyOptionId" className="block text-sm font-medium text-gray-700">Product and pack</label>
+          <select
+            id="dairyOptionId"
+            name="optionId"
+            value={optionId}
+            onChange={(event) => setOptionId(event.target.value)}
+            className="dw-input w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm"
+            required
+          >
+            {options.map((option) => (
+              <option key={option.id} value={option.id}>
+                {productName(option.category)} · {option.packLabel} — {formatRupees(option.price)} each
+              </option>
+            ))}
+          </select>
+        </div>
+
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <Input label="Number of packs" id="quantity" name="quantity" type="number" min="1" max="20" step="1" value={quantity} onChange={(event) => setQuantity(event.target.value)} required />
+          <Input label="Delivery date" id="deliveryDate" name="deliveryDate" type="date" min={minDate} value={deliveryDate} onChange={(event) => setDeliveryDate(event.target.value)} required />
+        </div>
+
+        <Input label="Delivery address" id="dairyAddress" name="address" value={address} onChange={(event) => setAddress(event.target.value)} required maxLength={250} />
+        <Input label="Delivery note (optional)" id="dairyNote" name="note" value={note} onChange={(event) => setNote(event.target.value)} placeholder="Gate code or delivery instructions" maxLength={300} />
+
+        <div className="flex flex-col justify-between gap-3 rounded-lg bg-cream-dark p-3 sm:flex-row sm:items-center">
+          <span className="text-xs text-gray-600">{selectedOption ? `${productName(selectedOption.category)} · ${selectedOption.packLabel}` : 'Select a product'} × {quantity || 0}</span>
+          <span className="font-mono font-bold text-green-deep">Estimated total: {formatRupees(total)}</span>
+        </div>
+
+        <p className="text-[11px] text-gray-500">Book at least one day ahead. Changes are available before 10:00 PM IST on the previous day.</p>
+        <Button type="submit" size="lg" className="w-full" disabled={isPending}>
+          {isPending ? 'Submitting order…' : 'Place order'}
+        </Button>
+      </form>
+    </Card>
+  );
+}

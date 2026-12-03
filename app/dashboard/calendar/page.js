@@ -12,8 +12,7 @@ import Card from '@/components/ui/Card';
 import Button from '@/components/ui/Button';
 import { useCutoffTimer } from '@/features/calendar/useCutoffTimer';
 import { useUiStore } from '@/stores/uiStore';
-import { formatMonth, addMonths, subMonths, formatMonthParam, parseISO } from '@/lib/dates';
-import { format } from 'date-fns';
+import { format, formatMonth, addMonths, subMonths, formatMonthParam, parseISO } from '@/lib/dates';
 
 // INT257 Requirement: dynamic import / lazy loading for the calendar modal
 const DayModal = dynamic(() => import('@/features/calendar/DayModal'), {

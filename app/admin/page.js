@@ -30,11 +30,29 @@ export default function AdminTodayDeliveriesPage() {
   };
 
   useEffect(() => {
-    fetchTodayList();
+    let active = true;
+
+    const loadTodayList = async () => {
+      try {
+        const res = await fetch('/api/admin/today-list');
+        if (!res.ok) throw new Error('Failed to load today’s deliveries.');
+        const json = await res.json();
+        if (active) setData(json);
+      } catch (err) {
+        if (active) console.error(err);
+      } finally {
+        if (active) setLoading(false);
+      }
+    };
+
+    void loadTodayList();
+    return () => {
+      active = false;
+    };
   }, []);
 
   const handleProcessToday = async () => {
-    if (!confirm("Run batch processing for today? This will verify balances and debit customer wallets.")) {
+    if (!confirm("Prepare today's route? This will create scheduled delivery records and check wallet balances. Customers are charged only after a successful delivery is recorded.")) {
       return;
     }
     setProcessing(true);
@@ -55,11 +73,17 @@ export default function AdminTodayDeliveriesPage() {
   };
 
   const handleMarkStatus = async (deliveryId, status, proofFile) => {
+    const note = status === 'FAILED' ? window.prompt('Why could this delivery not be completed?')?.trim() : '';
+    if (status === 'FAILED' && (!note || note.length < 3)) {
+      addToast('Enter a short reason for the failed delivery.', 'error');
+      return;
+    }
     setUploadingId(deliveryId);
     try {
       const formData = new FormData();
       formData.append('deliveryId', deliveryId);
       formData.append('status', status);
+      if (note) formData.append('note', note);
       if (proofFile) {
         formData.append('proof', proofFile);
       }
@@ -87,7 +111,7 @@ export default function AdminTodayDeliveriesPage() {
     return (
       <div className="py-20 text-center">
         <div className="w-8 h-8 rounded-full border-2 border-gray-200 border-t-green-deep animate-spin mx-auto mb-2" />
-        <p className="text-xs text-gray-500">Loading today's delivery lists...</p>
+        <p className="text-xs text-gray-500">Loading today&apos;s delivery lists...</p>
       </div>
     );
   }
@@ -100,10 +124,10 @@ export default function AdminTodayDeliveriesPage() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-5 rounded-xl border border-gray-200">
         <div>
           <h2 className="text-xl font-bold font-serif text-gray-900">
-            Today's Dispatch Rounds ({totals.formattedDate || 'Today'})
+            Today&apos;s Dispatch Rounds ({totals.formattedDate || 'Today'})
           </h2>
           <p className="text-xs text-gray-600 mt-1">
-            Grouped by Punjab delivery areas. Review drops and run daily wallet deductions.
+            Grouped by delivery areas. Prepare the route, assign eligible stops, and complete deliveries as they happen.
           </p>
         </div>
 
@@ -113,15 +137,19 @@ export default function AdminTodayDeliveriesPage() {
           disabled={processing}
           onClick={handleProcessToday}
         >
-          {processing ? 'Processing Batch...' : "⚡ Process Today's Deliveries"}
+          {processing ? 'Preparing route…' : "⚡ Prepare Today's Route"}
         </Button>
       </div>
 
       {/* Summary KPI Counters */}
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+      <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-5 gap-3">
         <Card className="p-4 text-center">
           <span className="text-[10px] font-mono uppercase text-gray-400 block">Total Litres</span>
           <span className="text-2xl font-bold font-mono text-gray-900">{totals.totalLitres ?? 0} L</span>
+        </Card>
+        <Card className="p-4 text-center border-l-4 border-l-green-deep">
+          <span className="text-[10px] font-mono uppercase text-gray-400 block">Scheduled</span>
+          <span className="text-2xl font-bold font-mono text-green-deep">{totals.scheduledCount ?? 0}</span>
         </Card>
         <Card className="p-4 text-center border-l-4 border-l-green-deep">
           <span className="text-[10px] font-mono uppercase text-gray-400 block">Delivered</span>

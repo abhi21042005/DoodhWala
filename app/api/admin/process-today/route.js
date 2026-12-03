@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 import { getSession } from '@/lib/session';
 import prisma from '@/lib/prisma';
-import { jsToAppWeekday, startOfDay, isPaused } from '@/lib/dates';
+import { startOfDay, isPaused, getWeekdayForDate } from '@/lib/dates';
 import { calcDayAmount } from '@/lib/money';
 
 // POST /api/admin/process-today
@@ -13,7 +13,7 @@ export async function POST() {
   }
 
   const today = startOfDay(new Date());
-  const appWeekday = jsToAppWeekday(today.getDay());
+  const appWeekday = getWeekdayForDate(today);
 
   try {
     const summary = await prisma.$transaction(async (tx) => {
@@ -28,11 +28,11 @@ export async function POST() {
         },
       });
 
-      let deliveredCount = 0;
+      let scheduledCount = 0;
       let missedCount = 0;
       let pausedCount = 0;
       let skippedCount = 0;
-      let alreadyDeliveredCount = 0;
+      let alreadyPreparedCount = 0;
 
       for (const sub of activeSubscriptions) {
         // check if delivery record already exists for today
@@ -45,9 +45,9 @@ export async function POST() {
           },
         });
 
-        // if already processed as DELIVERED, do not double-debit
-        if (existingDelivery && existingDelivery.status === 'DELIVERED') {
-          alreadyDeliveredCount++;
+        // Keep completed and assigned route records stable when the admin retries.
+        if (existingDelivery && ['DELIVERED', 'FAILED', 'OUT_FOR_DELIVERY'].includes(existingDelivery.status)) {
+          alreadyPreparedCount++;
           continue;
         }
 
@@ -113,13 +113,12 @@ export async function POST() {
 
         const amount = calcDayAmount(litres, sub.product.pricePerLitre);
 
-        // check subscriber's wallet balance
-        const currentUser = await tx.user.findUnique({
-          where: { id: sub.user.id },
-        });
+        // Check available funds before dispatch. The actual debit happens only
+        // after a driver or admin records a successful delivery.
+        const currentUser = await tx.user.findUnique({ where: { id: sub.user.id }, select: { walletBalance: true } });
 
         if (!currentUser || currentUser.walletBalance < amount) {
-          // insufficient balance: mark MISSED, do not deduct wallet, never allow negative balance!
+          // Do not dispatch or bill if the customer cannot cover the planned delivery.
           await tx.delivery.upsert({
             where: {
               subscriptionId_date: {
@@ -144,24 +143,6 @@ export async function POST() {
           });
           missedCount++;
         } else {
-          // sufficient balance: deduct wallet and record transaction
-          const newBalance = Math.round((currentUser.walletBalance - amount) * 100) / 100;
-
-          await tx.user.update({
-            where: { id: currentUser.id },
-            data: { walletBalance: newBalance },
-          });
-
-          await tx.walletTransaction.create({
-            data: {
-              userId: currentUser.id,
-              type: 'DEBIT',
-              amount,
-              balanceAfter: newBalance,
-              description: `Milk delivery: ${litres} L ${sub.product.name}`,
-            },
-          });
-
           await tx.delivery.upsert({
             where: {
               subscriptionId_date: {
@@ -170,38 +151,38 @@ export async function POST() {
               },
             },
             update: {
-              status: 'DELIVERED',
+              status: 'SCHEDULED',
               litres,
               amount,
-              note: 'Delivered and debited in daily batch',
+              billedAt: null,
+              note: 'Prepared for delivery; wallet is charged after completion',
             },
             create: {
               subscriptionId: sub.id,
               date: today,
-              status: 'DELIVERED',
+              status: 'SCHEDULED',
               litres,
               amount,
-              note: 'Delivered and debited in daily batch',
+              note: 'Prepared for delivery; wallet is charged after completion',
             },
           });
-
-          deliveredCount++;
+          scheduledCount++;
         }
       }
 
       return {
         total: activeSubscriptions.length,
-        delivered: deliveredCount,
+        scheduled: scheduledCount,
         missed: missedCount,
         paused: pausedCount,
         skipped: skippedCount,
-        alreadyDelivered: alreadyDeliveredCount,
+        alreadyPrepared: alreadyPreparedCount,
       };
     });
 
     return NextResponse.json({
       success: true,
-      message: `Processed today's batch: ${summary.delivered} delivered, ${summary.missed} missed (low balance), ${summary.paused} paused.`,
+      message: `Prepared today's route: ${summary.scheduled} scheduled, ${summary.missed} missed (low balance), ${summary.paused} paused. Wallets are charged only after successful delivery.`,
       summary,
     });
   } catch (error) {

@@ -4,6 +4,7 @@
 import Link from 'next/link';
 import Button from '@/components/ui/Button';
 import Card from '@/components/ui/Card';
+import Reveal from '@/components/Reveal';
 
 export const metadata = {
   title: 'How It Works - Daily Delivery & Billing Guide',
@@ -13,18 +14,16 @@ export const metadata = {
 
 export default function HowItWorksPage() {
   return (
-    <div className="max-w-4xl mx-auto px-4 sm:px-6 py-10 space-y-12">
-      <div className="border-b border-gray-200 pb-6">
-        <span className="text-xs font-mono uppercase tracking-wider text-green-deep font-semibold">
-          Customer Handbook
-        </span>
-        <h1 className="text-3xl sm:text-4xl font-bold font-serif text-gray-900 mt-1">
+    <div className="dw-public-page dw-narrow-wrap py-10 sm:py-14 space-y-12">
+      <Reveal className="dw-page-heading border-b border-gray-200 pb-6">
+        <span className="dw-eyebrow">Customer Handbook</span>
+        <h1 className="dw-display-title text-4xl sm:text-5xl text-gray-900 mt-3">
           How DoodhWala Works
         </h1>
         <p className="mt-2 text-base text-gray-600">
           Everything you need to know about our daily milk rounds, 10 PM order cutoff, and wallet deductions.
         </p>
-      </div>
+      </Reveal>
 
       {/* 4 Steps */}
       <div className="space-y-6">
@@ -76,7 +75,7 @@ export default function HowItWorksPage() {
       </div>
 
       {/* Business rules & Cutoff policy */}
-      <div className="bg-cream-dark border border-gray-300 rounded-xl p-6 space-y-4">
+      <Reveal className="dw-inset p-5 sm:p-7 space-y-4">
         <h2 className="text-lg font-bold font-serif text-gray-900">
           The 10:00 PM Nightly Cutoff Rule
         </h2>
@@ -88,7 +87,7 @@ export default function HowItWorksPage() {
           <li><strong>Changing quantity:</strong> Need an extra litre tomorrow for visiting guests? Update your tomorrow date in the Calendar before 10:00 PM.</li>
           <li><strong>Pausing for vacation:</strong> Pauses starting tomorrow must be created before 10:00 PM. Any paused day is never billed.</li>
         </ul>
-      </div>
+      </Reveal>
 
       {/* Wallet policy */}
       <div className="space-y-4">

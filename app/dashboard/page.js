@@ -7,8 +7,7 @@ import Button from '@/components/ui/Button';
 import prisma from '@/lib/prisma';
 import { getSession } from '@/lib/session';
 import { formatRupees, calcDayAmount, estimateDaysLeft } from '@/lib/money';
-import { jsToAppWeekday, isPaused, formatDate, canEditDay } from '@/lib/dates';
-import { addDays, startOfDay } from 'date-fns';
+import { addDays, startOfDay, isPaused, formatDate, canEditDay, getWeekdayForDate } from '@/lib/dates';
 
 export const metadata = {
   title: 'Dashboard Overview',
@@ -50,7 +49,7 @@ export default async function DashboardOverviewPage() {
   }
 
   // today's scheduled litres from plan if no explicit delivery record yet
-  const todayAppWeekday = jsToAppWeekday(today.getDay());
+  const todayAppWeekday = getWeekdayForDate(today);
   const todayPlanDay = activeSub?.days.find((d) => d.weekday === todayAppWeekday);
   const isTodayPaused = activeSub ? isPaused(today, activeSub.pauses) : false;
 
@@ -67,7 +66,7 @@ export default async function DashboardOverviewPage() {
   const next7Days = [];
   for (let i = 0; i < 7; i++) {
     const targetDate = addDays(today, i);
-    const appWeekday = jsToAppWeekday(targetDate.getDay());
+    const appWeekday = getWeekdayForDate(targetDate);
     const dayPlan = activeSub?.days.find((d) => d.weekday === appWeekday);
     const paused = activeSub ? isPaused(targetDate, activeSub.pauses) : false;
 

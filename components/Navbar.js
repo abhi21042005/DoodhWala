@@ -4,8 +4,9 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useAuth } from '@/features/auth/AuthContext';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { labels } from '@/lib/i18n';
+import ThemeToggle from '@/components/ThemeToggle';
 
 export default function Navbar() {
   const pathname = usePathname();
@@ -15,21 +16,32 @@ export default function Navbar() {
 
   const t = labels[lang];
 
-  const toggleLang = () => {
-    setLang((prev) => (prev === 'en' ? 'hi' : 'en'));
+  useEffect(() => {
+    const saved = window.localStorage.getItem('doodhwala-language');
+    if (['en', 'hi', 'pa'].includes(saved)) setLang(saved);
+  }, []);
+
+  const changeLanguage = (event) => {
+    const nextLanguage = event.target.value;
+    setLang(nextLanguage);
+    window.localStorage.setItem('doodhwala-language', nextLanguage);
   };
+
+  const dashboardHref = user?.role === 'ADMIN' ? '/admin' : user?.role === 'DELIVERY_PARTNER' ? '/delivery-partner' : '/dashboard';
+  const dashboardLabel = user?.role === 'ADMIN' ? t.admin : user?.role === 'DELIVERY_PARTNER' ? 'Delivery route' : t.dashboard;
 
   const navLinks = [
     { href: '/plans', label: t.plans },
+    { href: '/products', label: t.products },
     { href: '/how-it-works', label: t.howItWorks },
   ];
 
   return (
-    <header className="sticky top-0 z-40 bg-cream/95 backdrop-blur border-b border-gray-200">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+    <header className="dw-navbar">
+      <div className="dw-navbar-inner flex items-center justify-between">
         {/* Brand */}
-        <Link href="/" className="flex items-center gap-2">
-          <div className="w-9 h-9 rounded-full bg-green-deep flex items-center justify-center text-cream font-serif font-bold text-lg">
+        <Link href="/" className="flex items-center gap-2" aria-label="DoodhWala home">
+          <div className="dw-brand-mark">
             D
           </div>
           <div className="flex flex-col">
@@ -48,7 +60,8 @@ export default function Navbar() {
             <Link
               key={link.href}
               href={link.href}
-              className={`text-sm font-medium transition-colors ${
+              aria-current={pathname === link.href ? 'page' : undefined}
+              className={`dw-nav-link text-sm font-medium transition-colors ${
                 pathname === link.href ? 'text-green-deep font-semibold' : 'text-gray-600 hover:text-green-deep'
               }`}
             >
@@ -60,40 +73,46 @@ export default function Navbar() {
         {/* Right side controls */}
         <div className="flex items-center gap-3">
           {/* Language toggle */}
-          <button
-            onClick={toggleLang}
-            className="text-xs px-2.5 py-1 rounded-full border border-gray-300 bg-white hover:bg-cream-dark transition-colors font-medium text-gray-700"
-            title="Toggle English / Hindi"
+          <label className="sr-only" htmlFor="doodhwala-language">Language</label>
+          <select
+            id="doodhwala-language"
+            value={lang}
+            onChange={changeLanguage}
+            className="dw-button-secondary text-xs px-3 py-2 rounded-full border border-gray-300 bg-white font-medium text-gray-700"
           >
-            {t.language}
-          </button>
+            <option value="en">English</option>
+            <option value="hi">हिन्दी</option>
+            <option value="pa">ਪੰਜਾਬੀ</option>
+          </select>
+
+          <ThemeToggle />
 
           {user ? (
-            <div className="flex items-center gap-2">
+            <div className="dw-navbar-auth flex items-center gap-2">
               <Link
-                href={isAdmin ? '/admin' : '/dashboard'}
-                className="text-xs sm:text-sm font-medium px-3 py-1.5 rounded-lg bg-green-deep text-white hover:bg-green-mid transition-colors"
+                href={dashboardHref}
+                className="dw-button dw-button-primary text-xs sm:text-sm font-medium px-4 py-2 rounded-full bg-green-deep text-white hover:bg-green-mid transition-colors"
               >
-                {isAdmin ? t.admin : t.dashboard}
+                {dashboardLabel}
               </Link>
               <button
                 onClick={logout}
-                className="text-xs sm:text-sm font-medium px-3 py-1.5 rounded-lg border border-gray-300 text-gray-700 hover:bg-gray-100 transition-colors"
+                className="dw-button dw-button-secondary text-xs sm:text-sm font-medium px-4 py-2 rounded-full border border-gray-300 text-gray-700 hover:bg-gray-100 transition-colors"
               >
                 {t.logout}
               </button>
             </div>
           ) : (
-            <div className="flex items-center gap-2">
+            <div className="dw-navbar-auth flex items-center gap-2">
               <Link
                 href="/login"
-                className="text-xs sm:text-sm font-medium px-3 py-1.5 rounded-lg border border-gray-300 text-gray-700 hover:bg-gray-100 transition-colors"
+                className="dw-button dw-button-secondary text-xs sm:text-sm font-medium px-4 py-2 rounded-full border border-gray-300 text-gray-700 hover:bg-gray-100 transition-colors"
               >
                 {t.login}
               </Link>
               <Link
                 href="/register"
-                className="text-xs sm:text-sm font-medium px-3 py-1.5 rounded-lg bg-green-deep text-white hover:bg-green-mid transition-colors"
+                className="dw-button dw-button-primary text-xs sm:text-sm font-medium px-4 py-2 rounded-full bg-green-deep text-white hover:bg-green-mid transition-colors"
               >
                 {t.register}
               </Link>
@@ -105,6 +124,7 @@ export default function Navbar() {
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             className="md:hidden p-2 rounded-lg text-gray-600 hover:bg-gray-100"
             aria-label="Toggle menu"
+            aria-expanded={mobileMenuOpen}
           >
             <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
@@ -115,17 +135,35 @@ export default function Navbar() {
 
       {/* Mobile nav dropdown */}
       {mobileMenuOpen && (
-        <div className="md:hidden border-t border-gray-200 bg-cream px-4 py-3 space-y-2">
+        <div className="dw-mobile-nav md:hidden border-t border-gray-200 bg-cream px-4 py-3 space-y-2">
           {navLinks.map((link) => (
             <Link
               key={link.href}
               href={link.href}
               onClick={() => setMobileMenuOpen(false)}
+              aria-current={pathname === link.href ? 'page' : undefined}
               className="block py-2 text-sm font-medium text-gray-700 hover:text-green-deep"
             >
               {link.label}
             </Link>
           ))}
+          <div className="dw-mobile-auth">
+            {user ? (
+              <>
+                <Link href={dashboardHref} onClick={() => setMobileMenuOpen(false)} className="dw-mobile-primary">
+                  {dashboardLabel}
+                </Link>
+                <button onClick={() => { logout(); setMobileMenuOpen(false); }} className="dw-mobile-secondary">
+                  {t.logout}
+                </button>
+              </>
+            ) : (
+              <>
+                <Link href="/login" onClick={() => setMobileMenuOpen(false)} className="dw-mobile-secondary">{t.login}</Link>
+                <Link href="/register" onClick={() => setMobileMenuOpen(false)} className="dw-mobile-primary">{t.register}</Link>
+              </>
+            )}
+          </div>
         </div>
       )}
     </header>
