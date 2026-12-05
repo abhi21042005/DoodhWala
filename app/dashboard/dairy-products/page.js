@@ -8,7 +8,7 @@ import ProductOrderHistory from '@/features/dairy-products/ProductOrderHistory';
 
 export const metadata = {
   title: 'Ghee & Paneer Orders',
-  description: 'Order dairy-listed ghee and paneer packs for delivery.',
+  description: 'Choose ghee and paneer for everyday cooking, with pack sizes and prices set by your dairy.',
 };
 
 export default async function DairyProductsPage() {
@@ -34,7 +34,27 @@ export default async function DairyProductsPage() {
     <div className="space-y-6">
       <div>
         <h1 className="text-2xl font-bold font-serif text-gray-900">Ghee & paneer</h1>
-        <p className="mt-1 text-sm text-gray-600">Order the packs currently offered by your dairy and choose a delivery date.</p>
+        <p className="mt-1 text-sm text-gray-600">Everyday dairy favourites for cooking, sharing, and quick family meals.</p>
+      </div>
+
+      <div className="grid gap-4 sm:grid-cols-2">
+        <Card className="border-l-4 border-l-amber-500 p-5">
+          <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-green-deep">Ghee · everyday cooking</span>
+          <h2 className="mt-2 font-serif text-xl font-bold text-gray-900">A classic finish for your table</h2>
+          <p className="mt-2 text-sm leading-6 text-gray-600">
+            Stir a spoon into dal and tadka, spread it over warm rotis, or use it to bring a rich finish to traditional sweets.
+          </p>
+          <p className="mt-3 text-xs font-medium text-gray-500">Try it with: dal · parathas · sweets</p>
+        </Card>
+
+        <Card className="border-l-4 border-l-green-mid p-5">
+          <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-green-deep">Paneer · easy meals</span>
+          <h2 className="mt-2 font-serif text-xl font-bold text-gray-900">From curries to the grill</h2>
+          <p className="mt-2 text-sm leading-6 text-gray-600">
+            Cube paneer into curries, grill it for tikka, or add it to wraps and quick lunches. Choose an available pack and delivery date below.
+          </p>
+          <p className="mt-3 text-xs font-medium text-gray-500">Try it in: curries · tikka · wraps</p>
+        </Card>
       </div>
 
       {options.length > 0 ? (

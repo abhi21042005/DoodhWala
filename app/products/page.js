@@ -12,8 +12,8 @@ export const metadata = {
 };
 
 const groups = [
-  { key: 'GHEE', title: 'Ghee', detail: 'Dairy-listed ghee packs', mark: '✳' },
-  { key: 'PANEER', title: 'Paneer', detail: 'Dairy-listed paneer packs', mark: '▦' },
+  { key: 'GHEE', title: 'Ghee', detail: 'A classic finish for dal, warm rotis, and traditional sweets.', mark: '✳' },
+  { key: 'PANEER', title: 'Paneer', detail: 'A versatile choice for curries, tikka, wraps, and quick meals.', mark: '▦' },
 ];
 
 function EmptyCatalog({ children }) {
