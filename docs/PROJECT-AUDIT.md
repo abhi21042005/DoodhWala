@@ -2,11 +2,11 @@
 
 ## Preserved project and existing data
 
-Work was done inside the existing DoodhWala checkout. Existing authentication, weekly quantity plans, pauses, wallet records, delivery calendar, admin dispatch and user data were retained. The SQLite schema changes in this upgrade are additive: new service, traceability and delivery-assignment models/relations plus optional delivery fields. No database table or user record was intentionally deleted. `prisma/dev.db` already contained local project changes before this audit; keep a backup before applying schema changes.
+Work was done inside the existing DoodhWala checkout. Existing authentication, weekly quantity plans, pauses, wallet records, delivery calendar, admin dispatch and user data were retained. The PostgreSQL baseline migration defines the existing application models without dropping or rewriting records. `prisma/dev.db` is kept as a source snapshot until the authoritative dataset has been reviewed and copied to Neon.
 
 ## Existing system and added modules
 
-- Existing stack: Next.js App Router, React, Prisma/SQLite, Zod, `jose`, bcryptjs.
+- Existing stack: Next.js App Router, React, Prisma/PostgreSQL, Zod, `jose`, bcryptjs.
 - Existing modules retained: authentication, planner, pause/resume, wallet, calendar, admin product pricing, dispatch, water orders, milk plans, theme refresh.
 - Added: separately managed dairy-product orders, theme provider and toggle, milk calculator, invoices/statements, batch passports, partner assignments and portal, analytics/forecast, serviceability, support tickets, bottle returns, persisted notifications, three-language navigation labels, PWA offline fallback, and Viva Lab.
 - Added production session secret enforcement: production sign-in requires `JWT_SECRET`; local development keeps a fixed development-only fallback.

@@ -62,4 +62,4 @@ Use this table to jump from a teacher’s question to the implementation. `Sourc
 - GPS tracking, real payment processing, email/SMS, production-grade rate limiting, and certified batch lab results are not implemented.
 - Monthly statements use the browser print dialog to save as PDF; no dedicated PDF renderer is installed.
 - Batch QR images currently use QRServer. QR URLs contain a public batch route only.
-- Money is stored in SQLite `Float`, not integer paise/Decimal.
+- Money is stored in PostgreSQL `Float`, not integer paise/Decimal.

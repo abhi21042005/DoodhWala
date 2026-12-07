@@ -42,12 +42,6 @@ export default function LoginPage() {
     });
   };
 
-  const fillDemo = (demoPhone, demoPassword) => {
-    setPhone(demoPhone);
-    setPassword(demoPassword);
-    setErrors({});
-  };
-
   return (
     <div className="min-h-[80vh] flex flex-col justify-center py-12 px-4 sm:px-6 lg:px-8">
       <div className="dw-auth-intro sm:mx-auto sm:w-full sm:max-w-md">
@@ -76,7 +70,7 @@ export default function LoginPage() {
               label="Phone Number"
               id="phone"
               type="tel"
-              placeholder="10-digit mobile (e.g. 9876500001)"
+              placeholder="Enter your 10-digit mobile number"
               value={phone}
               onChange={(e) => setPhone(e.target.value)}
               error={errors.phone}
@@ -105,34 +99,6 @@ export default function LoginPage() {
               {isPending ? 'Signing in...' : 'Sign In'}
             </Button>
           </form>
-
-          {/* Quick Demo Credentials */}
-          <div className="mt-6 pt-5 border-t border-gray-200">
-            <p className="text-xs font-semibold uppercase tracking-wider text-gray-500 mb-2">
-              Demo Test Accounts
-            </p>
-            <div className="grid grid-cols-2 gap-2">
-              <button
-                type="button"
-                onClick={() => fillDemo('9876500001', 'demo1234')}
-                className="text-left p-2.5 rounded-lg border border-gray-200 bg-gray-50 hover:bg-cream-dark transition-colors text-xs"
-              >
-                <span className="font-semibold block text-gray-800">Customer</span>
-                <span className="text-gray-500 block">Gurpreet Singh</span>
-                <span className="text-[11px] text-green-deep font-mono">9876500001</span>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => fillDemo('9876500000', 'admin1234')}
-                className="text-left p-2.5 rounded-lg border border-gray-200 bg-gray-50 hover:bg-cream-dark transition-colors text-xs"
-              >
-                <span className="font-semibold block text-gray-800">Admin</span>
-                <span className="text-gray-500 block">Harjit Sandhu</span>
-                <span className="text-[11px] text-green-deep font-mono">9876500000</span>
-              </button>
-            </div>
-          </div>
 
           <div className="mt-6 text-center text-sm text-gray-600">
             Don&apos;t have an account yet?{' '}

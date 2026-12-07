@@ -242,7 +242,7 @@ SSR • CSR • SSG • ISR
 
 <h3>Backend & Database Engineering</h3>
 
-<img src="https://skillicons.dev/icons?i=nodejs,nextjs,prisma,sqlite&theme=dark" alt="Backend Stack"/>
+<img src="https://skillicons.dev/icons?i=nodejs,nextjs,prisma,postgres&theme=dark" alt="Backend Stack"/>
 
 <br/><br/>
 
@@ -289,7 +289,7 @@ SSR • CSR • SSG • ISR
 | Authentication | JWT, jose, Cookies | Signed sessions and authorization |
 | Password Security | bcryptjs | Password hashing and verification |
 | Validation | Zod | Schema-based input validation |
-| Database | SQLite | Relational data persistence |
+| Database | Neon PostgreSQL | Persistent relational data storage |
 | ORM | Prisma | Database queries and transactions |
 | Date Management | date-fns | Calendar and date calculations |
 | PWA | Service Worker, Web Manifest | Installation and offline fallback |
@@ -980,7 +980,7 @@ flowchart TD
     MANAGEMENT --> ORM
 
     subgraph DATABASE["04 — Persistence Layer"]
-        ORM["Prisma ORM"] --> DB[("SQLite Database")]
+        ORM["Prisma ORM"] --> DB[("Neon PostgreSQL")]
     end
 
     classDef react fill:#20232a,stroke:#61dafb,color:#61dafb
@@ -1137,16 +1137,21 @@ flowchart LR
 
 <div align="center">
 
-<img src="https://skillicons.dev/icons?i=prisma,sqlite&theme=dark" width="150" alt="Prisma and SQLite"/>
+<img src="https://skillicons.dev/icons?i=prisma,postgres&theme=dark" width="150" alt="Prisma and PostgreSQL"/>
 
 <h3>Structured Persistence & Transaction Integrity</h3>
 
 <img src="https://img.shields.io/badge/ORM-PRISMA-2D3748?style=for-the-badge&logo=prisma"/>
-<img src="https://img.shields.io/badge/DATABASE-SQLITE-003B57?style=for-the-badge&logo=sqlite"/>
+<img src="https://img.shields.io/badge/DATABASE-POSTGRESQL-4169E1?style=for-the-badge&logo=postgresql"/>
 
 </div>
 
 <br/>
+
+The production schema is managed with Prisma migrations on Neon PostgreSQL.
+Vercel application requests use Neon’s pooled connection; schema migrations
+use the direct connection. The original SQLite file is retained only as a
+source snapshot until its records have been reviewed and transferred.
 
 Prisma ORM provides structured access to the relational database,
 supporting data modeling, relationships, queries, and coordinated
@@ -1526,10 +1531,16 @@ Configure the required variables using the provided environment template.
 
 | Environment Variable | Description |
 | :--- | :--- |
-| `DATABASE_URL` | Database connection configuration |
+| `DATABASE_URL` | Pooled Neon PostgreSQL connection for application queries |
+| `DIRECT_URL` | Direct Neon PostgreSQL connection for schema migrations |
 | `JWT_SECRET` | JWT signing secret |
 | `NEXT_PUBLIC_APP_URL` | Application URL |
 | `NEXT_PUBLIC_APP_NAME` | Public application name |
+
+Copy both database URLs from the Neon project connection details. Use the
+pooled URL for `DATABASE_URL` and the unpooled URL for `DIRECT_URL`; keep
+`sslmode=require` enabled. Replace the JWT placeholder with a unique random
+secret. See [Neon and Vercel deployment](docs/deployment-neon.md) for setup.
 
 > [!IMPORTANT]
 > Never commit sensitive environment variables or production credentials
@@ -1539,10 +1550,19 @@ Configure the required variables using the provided environment template.
 
 ```bash
 npx prisma generate
-npx prisma db push
+npx prisma migrate deploy
 ```
 
-For a fresh local demonstration database only:
+This applies the migrations committed with the project to the configured
+PostgreSQL database. Do not use `prisma db push`, `prisma migrate reset`, or
+the seed command against a production database. Seed data only into a fresh,
+isolated development database after reviewing `prisma/seed.js`.
+
+For Neon setup, safe migration and data-copy instructions, see
+[docs/deployment-neon.md](docs/deployment-neon.md).
+
+For a fresh, isolated development database only, seed after checking its
+contents:
 
 ```bash
 npx prisma db seed
@@ -1671,8 +1691,9 @@ flowchart LR
 - Verified payment gateway integration.
 
 > [!NOTE]
-> The current deployment is a demonstration environment.
-> SQLite writes on Vercel may not persist between executions.
+> Production data requires a configured Neon PostgreSQL database and the
+> committed Prisma migrations. Configure the pooled and direct database URLs
+> in Vercel before deploying database-backed features.
 > Wallet payments are simulated, and external SMS, email and GPS
 > integrations are not configured. DevLab is intended for local development.
 
@@ -1813,7 +1834,7 @@ Built through collaboration.
 
 <br/>
 
-<img src="https://skillicons.dev/icons?i=react,nextjs,js,tailwind,nodejs,prisma,sqlite,vercel&theme=dark" alt="Technology Stack"/>
+<img src="https://skillicons.dev/icons?i=react,nextjs,js,tailwind,nodejs,prisma,postgres,vercel&theme=dark" alt="Technology Stack"/>
 
 <br/><br/>
 
