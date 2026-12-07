@@ -2,6 +2,7 @@ import Link from 'next/link';
 import Button from '@/components/ui/Button';
 import Reveal from '@/components/Reveal';
 import ServiceabilityChecker from '@/components/ServiceabilityChecker';
+import CatalogProductImage from '@/components/CatalogProductImage';
 
 export const metadata = {
   title: 'DoodhWala - Fresh Cow Milk Delivery in Punjab',
@@ -131,12 +132,13 @@ export default function HomePage() {
           </Reveal>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 lg:gap-5">
             {[
-              { number: '01', title: 'Milk subscriptions', copy: 'Compare active milk varieties and their current per-litre rates.', href: '/plans', action: 'Explore milk plans' },
-              { number: '02', title: 'Ghee & paneer', copy: 'See the pack sizes and prices published by the dairy.', href: '/products#ghee-paneer', action: 'Browse dairy products' },
-              { number: '03', title: 'Drinking water', copy: 'Check available container sizes and delivery rates.', href: '/products#water', action: 'View water options' },
+              { number: '01', title: 'Milk subscriptions', copy: 'Compare active milk varieties and their current per-litre rates.', href: '/plans', action: 'Explore milk plans', image: 'milk-desi' },
+              { number: '02', title: 'Ghee & paneer', copy: 'See the pack sizes and prices published by the dairy.', href: '/products#ghee-paneer', action: 'Browse dairy products', image: 'ghee' },
+              { number: '03', title: 'Drinking water', copy: 'Check available container sizes and delivery rates.', href: '/products#water', action: 'View water options', image: 'water' },
             ].map((item) => (
               <Reveal key={item.number}>
-                <article className="dw-feature-card">
+                <article className="dw-feature-card dw-catalog-feature">
+                  <CatalogProductImage kind={item.image} alt={item.title} className="dw-catalog-card-image" aspectRatio="16 / 10" />
                   <span className="dw-feature-number">{item.number} <i>—</i> DAIRY CATALOG</span>
                   <h3>{item.title}</h3>
                   <p>{item.copy}</p>
@@ -196,3 +198,4 @@ export default function HomePage() {
     </div>
   );
 }
+

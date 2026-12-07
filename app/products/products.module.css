@@ -61,6 +61,7 @@
 .milkCard { padding: clamp(1.2rem, 3vw, 2rem); transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease; }
 .milkCard:hover, .categoryCard:hover { transform: translateY(-4px); border-color: var(--dw-green-bright); box-shadow: var(--dw-shadow); }
 .milkCard::after { position: absolute; top: -3.5rem; right: -3rem; width: 9rem; height: 9rem; border: 1px solid var(--dw-line); border-radius: 50%; content: ""; }
+.milkPhoto { margin-bottom: 1.25rem; border-radius: 1rem; }
 .cardTopline { position: relative; z-index: 1; display: flex; align-items: center; gap: .55rem; color: color-mix(in srgb, var(--dw-ink) 64%, transparent); font-size: .72rem; }
 .productMark { display: grid; width: 1.8rem; height: 1.8rem; place-items: center; border-radius: 50%; background: color-mix(in srgb, var(--dw-green-bright) 22%, var(--dw-cream)); color: var(--dw-green); font-family: Georgia, serif; font-weight: 700; }
 .milkCard h3 { position: relative; z-index: 1; margin: 1.4rem 0 .2rem; color: var(--dw-ink); font-family: Georgia, "Times New Roman", serif; font-size: clamp(1.45rem, 2.3vw, 2rem); font-weight: 600; }
@@ -72,6 +73,7 @@
 .cardLinkAlt { border-color: var(--dw-line); background: var(--dw-cream); color: var(--dw-green); }
 .cardLinkAlt:hover { transform: translateY(-2px); border-color: var(--dw-green-bright); background: var(--dw-cream-deep); }
 .categoryCard { padding: 1.4rem; transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease; }
+.categoryPhoto { margin-bottom: 1.2rem; border-radius: 1rem; }
 .categoryHead { display: flex; align-items: center; gap: .9rem; }
 .categoryIcon { display: grid; width: 3.1rem; height: 3.1rem; place-items: center; border: 1px solid var(--dw-line); border-radius: 1rem; background: color-mix(in srgb, var(--dw-green-bright) 18%, var(--dw-cream)); color: var(--dw-green); font-family: Georgia, serif; font-size: 1.25rem; }
 .categoryHead h3 { margin: 0; color: var(--dw-ink); font-family: Georgia, "Times New Roman", serif; font-size: 1.55rem; }
@@ -82,6 +84,7 @@
 .empty { margin: 1rem 0; padding: .8rem .9rem; border: 1px dashed var(--dw-line); border-radius: .8rem; background: color-mix(in srgb, var(--dw-cream) 70%, transparent); color: color-mix(in srgb, var(--dw-ink) 70%, transparent); font-size: .78rem; line-height: 1.55; }
 .textLink { margin-top: .3rem; color: var(--dw-green); font-size: .82rem; font-weight: 750; }
 .waterSection { display: grid; grid-template-columns: auto minmax(13rem, 1fr) minmax(15rem, 1.1fr) auto; align-items: center; gap: 1.25rem; padding: 1.5rem; border: 1px solid var(--dw-line); border-radius: 1.35rem; background: color-mix(in srgb, var(--dw-cream-deep) 60%, var(--dw-paper)); }
+.waterPhoto { width: 6.4rem; border-radius: 1.1rem; }
 .waterIcon { display: grid; width: 3.5rem; height: 3.5rem; place-items: center; border-radius: 1.1rem; background: var(--dw-green); color: #fff; font-size: 1.5rem; }
 .waterCopy h2 { font-size: 1.7rem; }
 .waterCopy > p { margin: .3rem 0 0; color: color-mix(in srgb, var(--dw-ink) 68%, transparent); font-size: .78rem; line-height: 1.55; }
@@ -138,6 +141,7 @@
   .milkGrid, .productGrid { grid-template-columns: minmax(0, 1fr); }
   .catalogSection { margin-bottom: 3.2rem; }
   .waterSection { grid-template-columns: auto minmax(0, 1fr); padding: 1.1rem; }
+  .waterPhoto { width: 5.25rem; }
   .waterCopy h2 { font-size: 1.45rem; }
   .waterLink { white-space: normal; }
   .orderNote { align-items: flex-start; flex-wrap: wrap; padding: 1.2rem; }
@@ -147,3 +151,4 @@
 @media (prefers-reduced-motion: reduce) {
   .primaryLink, .secondaryLink, .cardLink, .cardLinkAlt, .textLink, .waterLink, .orderNoteLink, .categoryNav a, .milkCard, .categoryCard { transition: none; }
 }
+
