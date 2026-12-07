@@ -5,6 +5,7 @@ import { addDays, format, startOfDay } from '@/lib/dates';
 import Card from '@/components/ui/Card';
 import ProductOrderForm from '@/features/dairy-products/ProductOrderForm';
 import ProductOrderHistory from '@/features/dairy-products/ProductOrderHistory';
+import CatalogProductImage from '@/components/CatalogProductImage';
 
 export const metadata = {
   title: 'Ghee & Paneer Orders',
@@ -39,6 +40,7 @@ export default async function DairyProductsPage() {
 
       <div className="grid gap-4 sm:grid-cols-2">
         <Card className="border-l-4 border-l-amber-500 p-5">
+          <CatalogProductImage kind="ghee" alt="Golden ghee jar for everyday cooking" className="mb-4" aspectRatio="16 / 9" />
           <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-green-deep">Ghee · everyday cooking</span>
           <h2 className="mt-2 font-serif text-xl font-bold text-gray-900">A classic finish for your table</h2>
           <p className="mt-2 text-sm leading-6 text-gray-600">
@@ -48,6 +50,7 @@ export default async function DairyProductsPage() {
         </Card>
 
         <Card className="border-l-4 border-l-green-mid p-5">
+          <CatalogProductImage kind="paneer" alt="Fresh paneer cubes ready for cooking" className="mb-4" aspectRatio="16 / 9" />
           <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-green-deep">Paneer · easy meals</span>
           <h2 className="mt-2 font-serif text-xl font-bold text-gray-900">From curries to the grill</h2>
           <p className="mt-2 text-sm leading-6 text-gray-600">
@@ -67,3 +70,4 @@ export default async function DairyProductsPage() {
     </div>
   );
 }
+

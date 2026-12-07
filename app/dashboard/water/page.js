@@ -5,6 +5,7 @@ import { addDays, format, startOfDay } from '@/lib/dates';
 import Card from '@/components/ui/Card';
 import WaterBookingForm from '@/features/water/WaterBookingForm';
 import WaterOrderHistory from '@/features/water/WaterOrderHistory';
+import CatalogProductImage from '@/components/CatalogProductImage';
 
 export const metadata = {
   title: 'Water Delivery',
@@ -42,6 +43,15 @@ export default async function WaterDeliveryPage() {
         </p>
       </div>
 
+      <Card className="grid items-center gap-4 p-4 sm:grid-cols-[12rem_1fr] sm:gap-6 sm:p-5">
+        <CatalogProductImage kind="water" alt="Clear reusable drinking-water container and glass" aspectRatio="16 / 10" />
+        <div>
+          <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-green-deep">Household essentials</span>
+          <h2 className="mt-2 font-serif text-xl font-bold text-gray-900">Fresh water, planned for home</h2>
+          <p className="mt-2 text-sm leading-6 text-gray-600">Choose an available container size and schedule a delivery with your other dairy orders.</p>
+        </div>
+      </Card>
+
       {options.length > 0 ? (
         <WaterBookingForm options={options} minDate={minDate} defaultAddress={user?.address || ''} />
       ) : (
@@ -54,3 +64,4 @@ export default async function WaterDeliveryPage() {
     </div>
   );
 }
+

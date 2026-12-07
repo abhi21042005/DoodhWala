@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import prisma from '@/lib/prisma';
 import { formatRupees } from '@/lib/money';
+import CatalogProductImage from '@/components/CatalogProductImage';
 import styles from './products.module.css';
 
 export const revalidate = 60;
@@ -12,8 +13,8 @@ export const metadata = {
 };
 
 const groups = [
-  { key: 'GHEE', title: 'Ghee', detail: 'A classic finish for dal, warm rotis, and traditional sweets.', mark: '✳' },
-  { key: 'PANEER', title: 'Paneer', detail: 'A versatile choice for curries, tikka, wraps, and quick meals.', mark: '▦' },
+  { key: 'GHEE', title: 'Ghee', detail: 'A classic finish for dal, warm rotis, and traditional sweets.', image: 'ghee' },
+  { key: 'PANEER', title: 'Paneer', detail: 'A versatile choice for curries, tikka, wraps, and quick meals.', image: 'paneer' },
 ];
 
 function EmptyCatalog({ children }) {
@@ -84,6 +85,12 @@ export default async function ProductsPage() {
             <div className={styles.milkGrid}>
               {milk.map((product, index) => (
                 <article className={styles.milkCard} key={product.id}>
+                  <CatalogProductImage
+                    kind={product.name.toLowerCase().includes('a2') ? 'milk-a2' : 'milk-desi'}
+                    alt={`${product.name} in a reusable glass bottle`}
+                    className={styles.milkPhoto}
+                    aspectRatio="16 / 10"
+                  />
                   <div className={styles.cardTopline}><span className={styles.productMark}>M</span><span>Milk subscription</span></div>
                   <h3>{product.name}</h3>
                   <p className={styles.productDesc}>Current dairy-listed rate</p>
@@ -107,8 +114,13 @@ export default async function ProductsPage() {
               const options = dairyProducts.filter((option) => option.category === group.key);
               return (
                 <article className={styles.categoryCard} key={group.key}>
+                  <CatalogProductImage
+                    kind={group.image}
+                    alt={`${group.title} from the DoodhWala dairy`}
+                    className={styles.categoryPhoto}
+                    aspectRatio="16 / 10"
+                  />
                   <div className={styles.categoryHead}>
-                    <span className={styles.categoryIcon} aria-hidden="true">{group.mark}</span>
                     <div><h3>{group.title}</h3><p>{group.detail}</p></div>
                   </div>
                   {options.length ? (
@@ -126,7 +138,12 @@ export default async function ProductsPage() {
         </section>
 
         <section className={styles.waterSection} id="water" aria-labelledby="water-title">
-          <div className={styles.waterIcon} aria-hidden="true">◒</div>
+          <CatalogProductImage
+            kind="water"
+            alt="Reusable drinking-water container and glass"
+            className={styles.waterPhoto}
+            aspectRatio="1"
+          />
           <div className={styles.waterCopy}>
             <span className={styles.sectionKicker}>03 · Household add-on</span>
             <h2 id="water-title">Drinking water</h2>
@@ -149,3 +166,4 @@ export default async function ProductsPage() {
     </div>
   );
 }
+

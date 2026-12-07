@@ -5,6 +5,7 @@ import { useState, useMemo, useTransition } from 'react';
 import WeeklyGrid from './WeeklyGrid';
 import Button from '@/components/ui/Button';
 import Card from '@/components/ui/Card';
+import CatalogProductImage from '@/components/CatalogProductImage';
 import { formatRupees, calcDayAmount, calcMonthlyEstimate } from '@/lib/money';
 import { savePlanAction } from './actions';
 import { useUiStore } from '@/stores/uiStore';
@@ -107,6 +108,12 @@ export default function PlannerForm({ initialData, onSaved }) {
                     : 'border-gray-200 bg-white hover:border-gray-300'
                 }`}
               >
+                <CatalogProductImage
+                  kind={prod.name.toLowerCase().includes('a2') ? 'milk-a2' : 'milk-desi'}
+                  alt={`${prod.name} bottle`}
+                  className="h-20 w-20 shrink-0 rounded-xl"
+                  aspectRatio="1"
+                />
                 <div>
                   <p className="font-serif font-bold text-gray-900">{prod.name}</p>
                   <p className="text-xs text-gray-500">Pure unboiled cow milk</p>
@@ -158,3 +165,4 @@ export default function PlannerForm({ initialData, onSaved }) {
     </form>
   );
 }
+

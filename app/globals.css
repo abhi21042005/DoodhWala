@@ -654,7 +654,10 @@ svg {
 .dw-section-heading > p { max-width: 24rem; margin-bottom: .35rem; color: #686559; font-size: .9rem; line-height: 1.75; }
 .dw-feature-section { border-block: 1px solid var(--dw-line); padding-block: clamp(3.5rem, 7vw, 6.2rem); background: rgba(255,255,255,.52); }
 .dw-feature-card { position: relative; overflow: hidden; min-height: 17rem; }
+.dw-catalog-feature { min-height: 0; }
+.dw-catalog-card-image { margin-bottom: 1rem; border-radius: 1rem; }
 .dw-feature-card h3 { max-width: 12ch; margin-top: 2rem; color: var(--dw-ink); font-family: Georgia, "Times New Roman", serif; font-size: 1.55rem; font-weight: 500; letter-spacing: -.04em; line-height: 1.1; }
+.dw-catalog-feature h3 { margin-top: .9rem; }
 .dw-feature-card p { max-width: 31ch; margin-top: .75rem; color: #686559; font-size: .83rem; line-height: 1.7; }
 .dw-feature-number i { color: #c8c1b1; font-style: normal; }
 .dw-feature-mark { position: absolute; right: 1.2rem; bottom: .6rem; color: rgba(66,106,59,.11); font-size: 5rem; line-height: 1; }
@@ -1120,3 +1123,4 @@ textarea.dw-input {
     font-size: 1rem;
   }
 }
+

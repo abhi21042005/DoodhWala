@@ -5,6 +5,7 @@ import Link from 'next/link';
 import Button from '@/components/ui/Button';
 import Card from '@/components/ui/Card';
 import Reveal from '@/components/Reveal';
+import CatalogProductImage from '@/components/CatalogProductImage';
 import prisma from '@/lib/prisma';
 import { formatRupees } from '@/lib/money';
 
@@ -50,6 +51,11 @@ export default async function PlansPage() {
               )}
 
               <div className="space-y-4">
+                <CatalogProductImage
+                  kind={isA2 ? 'milk-a2' : 'milk-desi'}
+                  alt={`${product.name} in a chilled reusable glass bottle`}
+                  aspectRatio="16 / 8"
+                />
                 <div>
                   <h2 className="text-2xl font-bold font-serif text-gray-900">
                     {product.name}
@@ -167,3 +173,4 @@ export default async function PlansPage() {
     </div>
   );
 }
+
