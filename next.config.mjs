@@ -1,7 +1,10 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   images: {
-    localPatterns: [{ pathname: '/uploads/**' }],
+    localPatterns: [
+      { pathname: '/uploads/**' },
+      { pathname: '/images/products/**' },
+    ],
   },
 };
 
