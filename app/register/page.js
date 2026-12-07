@@ -58,9 +58,11 @@ export default function RegisterPage() {
         formData.append(key, val);
       });
 
-      const res = await registerAction(null, formData);
-      if (res && !res.success) {
-        setErrors(res.errors || {});
+      try {
+        const res = await registerAction(null, formData);
+        if (res && !res.success) setErrors(res.errors || {});
+      } catch {
+        setErrors({ form: 'Registration could not be completed. Please try again.' });
       }
     });
   };
@@ -214,3 +216,4 @@ export default function RegisterPage() {
     </div>
   );
 }
+

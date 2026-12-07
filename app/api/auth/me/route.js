@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { getSession } from '@/lib/session';
+import { destroySession, getSession } from '@/lib/session';
 import prisma from '@/lib/prisma';
 
 // route handler: GET /api/auth/me
@@ -27,11 +27,14 @@ export async function GET() {
     });
 
     if (!user) {
-      return NextResponse.json({ user: null }, { status: 404 });
+      await destroySession();
+      return NextResponse.json({ user: null }, { status: 401 });
     }
 
     return NextResponse.json({ user });
   } catch (error) {
+    console.error('Failed to load authenticated user:', error);
     return NextResponse.json({ error: 'Failed to fetch user' }, { status: 500 });
   }
 }
+

@@ -7,8 +7,18 @@ import { logoutAction } from './actions';
 const AuthContext = createContext(null);
 
 export function AuthProvider({ initialUser, children }) {
-  const [user, setUser] = useState(initialUser || null);
+  const [clientAuth, setClientAuth] = useState(() => ({
+    source: initialUser,
+    user: initialUser || null,
+  }));
   const [loading, setLoading] = useState(!initialUser);
+
+  // Prefer fresh server data when the session cookie changes. Client updates
+  // remain authoritative until the server sends a new user snapshot.
+  const user = clientAuth.source === initialUser ? clientAuth.user : initialUser || null;
+  const setUser = useCallback((nextUser) => {
+    setClientAuth({ source: initialUser, user: nextUser });
+  }, [initialUser]);
 
   const refreshUser = useCallback(async () => {
     try {
@@ -24,12 +34,12 @@ export function AuthProvider({ initialUser, children }) {
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [setUser]);
 
   useEffect(() => {
-    if (initialUser) return;
-
     let active = true;
+
+    if (initialUser) return undefined;
     const loadUser = async () => {
       try {
         const res = await fetch('/api/auth/me');
@@ -46,7 +56,7 @@ export function AuthProvider({ initialUser, children }) {
     return () => {
       active = false;
     };
-  }, [initialUser]);
+  }, [initialUser, setUser]);
 
   const logout = async () => {
     setUser(null);
@@ -55,7 +65,7 @@ export function AuthProvider({ initialUser, children }) {
 
   const value = {
     user,
-    loading,
+    loading: initialUser ? false : loading,
     refreshUser,
     logout,
     isAdmin: user?.role === 'ADMIN',
@@ -72,3 +82,4 @@ export function useAuth() {
   }
   return context;
 }
+

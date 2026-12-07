@@ -2,7 +2,7 @@
 
 // server action to update customer milk subscription and 7-day quantity plan
 import prisma from '@/lib/prisma';
-import { getSession } from '@/lib/session';
+import { destroySession, getSession } from '@/lib/session';
 import { planSchema } from '@/lib/schemas';
 import { revalidatePath } from 'next/cache';
 
@@ -23,6 +23,15 @@ export async function savePlanAction(payload) {
   const { productId, days } = parsed.data;
 
   try {
+    const user = await prisma.user.findUnique({
+      where: { id: session.userId },
+      select: { id: true },
+    });
+    if (!user) {
+      await destroySession();
+      return { success: false, error: 'Your session has expired. Please log in again.' };
+    }
+
     // verify product exists and is active
     const product = await prisma.milkProduct.findUnique({
       where: { id: productId },
@@ -82,7 +91,12 @@ export async function savePlanAction(payload) {
     revalidatePath('/dashboard/calendar');
     return { success: true };
   } catch (error) {
-    console.error('Failed to save plan:', error);
+    if (error?.code === 'P2003') {
+      await destroySession();
+      return { success: false, error: 'Your session has expired. Please log in again.' };
+    }
+    console.error('Failed to save plan:', error?.code || error?.name || 'Unknown error');
     return { success: false, error: 'Database error occurred while saving your plan.' };
   }
 }
+

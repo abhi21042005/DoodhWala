@@ -14,7 +14,9 @@ export const metadata = {
   description: 'View your milk delivery status, upcoming 7 days, and wallet balance.',
 };
 
-export default async function DashboardOverviewPage() {
+export default async function DashboardOverviewPage({ searchParams }) {
+  const params = await searchParams;
+  const registered = params?.registered === '1';
   const session = await getSession();
   if (!session) return null;
 
@@ -107,6 +109,11 @@ export default async function DashboardOverviewPage() {
 
   return (
     <div className="space-y-6">
+      {registered && (
+        <div role="status" className="rounded-xl border border-green-mid bg-green-light/50 px-4 py-3 text-sm font-medium text-green-deep">
+          Registration successful! Your account is ready, and you are signed in.
+        </div>
+      )}
       {/* Welcome header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
@@ -267,3 +274,4 @@ export default async function DashboardOverviewPage() {
     </div>
   );
 }
+
