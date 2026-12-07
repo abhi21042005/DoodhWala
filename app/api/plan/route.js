@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { getSession } from '@/lib/session';
+import { destroySession, getSession } from '@/lib/session';
 import prisma from '@/lib/prisma';
 
 // route handler: GET /api/plan
@@ -11,6 +11,15 @@ export async function GET() {
   }
 
   try {
+    const user = await prisma.user.findUnique({
+      where: { id: session.userId },
+      select: { id: true },
+    });
+    if (!user) {
+      await destroySession();
+      return NextResponse.json({ error: 'Your session has expired. Please log in again.' }, { status: 401 });
+    }
+
     const products = await prisma.milkProduct.findMany({
       where: { active: true },
       orderBy: { pricePerLitre: 'asc' },
@@ -56,3 +65,4 @@ export async function GET() {
     return NextResponse.json({ error: 'Failed to fetch plan' }, { status: 500 });
   }
 }
+

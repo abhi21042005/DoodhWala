@@ -1,8 +1,6 @@
 'use server';
 
-// server actions for user registration, login, and logout
-// using zod validation, bcryptjs password hashing, and jose jwt cookie session
-
+// Server actions for registration, login, and logout.
 import bcrypt from 'bcryptjs';
 import prisma from '@/lib/prisma';
 import { createSession, destroySession } from '@/lib/session';
@@ -10,7 +8,16 @@ import { registerSchema, loginSchema } from '@/lib/schemas';
 import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
 
-export async function registerAction(prevState, formData) {
+function toFieldErrors(parsed) {
+  const errors = {};
+  parsed.error.issues.forEach((issue) => {
+    const field = issue.path[0];
+    if (field && !errors[field]) errors[field] = issue.message;
+  });
+  return errors;
+}
+
+export async function registerAction(_prevState, formData) {
   const raw = {
     name: formData.get('name'),
     phone: formData.get('phone'),
@@ -22,75 +29,85 @@ export async function registerAction(prevState, formData) {
 
   const parsed = registerSchema.safeParse(raw);
   if (!parsed.success) {
-    const errors = {};
-    parsed.error.errors.forEach((err) => {
-      const field = err.path[0];
-      if (!errors[field]) errors[field] = err.message;
-    });
-    return { success: false, errors, values: raw };
+    return { success: false, errors: toFieldErrors(parsed), values: raw };
   }
 
   const { name, phone, email, password, area, address } = parsed.data;
 
-  // check if phone or email is already taken
-  const existing = await prisma.user.findFirst({
-    where: {
-      OR: [{ phone }, { email }],
-    },
-  });
+  try {
+    const existing = await prisma.user.findFirst({
+      where: { OR: [{ phone }, { email }] },
+      select: { phone: true, email: true },
+    });
 
-  if (existing) {
-    const errorMsg =
-      existing.phone === phone
+    if (existing) {
+      return {
+        success: false,
+        errors: {
+          form: existing.phone === phone
+            ? 'This phone number is already registered. Try logging in.'
+            : 'This email is already in use.',
+        },
+        values: raw,
+      };
+    }
+
+    const passwordHash = await bcrypt.hash(password, 10);
+    const defaultProduct = await prisma.milkProduct.findFirst({
+      where: { active: true },
+      orderBy: { pricePerLitre: 'asc' },
+      select: { id: true },
+    });
+
+    const user = await prisma.user.create({
+      data: {
+        name,
+        phone,
+        email,
+        passwordHash,
+        role: 'CUSTOMER',
+        area,
+        address,
+        walletBalance: 0,
+        subscriptions: defaultProduct
+          ? {
+              create: {
+                productId: defaultProduct.id,
+                status: 'ACTIVE',
+                days: {
+                  create: [0, 1, 2, 3, 4, 5, 6].map((weekday) => ({
+                    weekday,
+                    litres: 1,
+                  })),
+                },
+              },
+            }
+          : undefined,
+      },
+    });
+
+    await createSession(user);
+  } catch (error) {
+    if (error?.code === 'P2002') {
+      const fields = error.meta?.target;
+      const message = Array.isArray(fields) && fields.includes('phone')
         ? 'This phone number is already registered. Try logging in.'
         : 'This email is already in use.';
+      return { success: false, errors: { form: message }, values: raw };
+    }
+    console.error('Registration failed:', error?.code || error?.name || 'Unknown error');
     return {
       success: false,
-      errors: { form: errorMsg },
+      errors: { form: 'We could not complete registration right now. Please try again.' },
       values: raw,
     };
   }
 
-  const passwordHash = await bcrypt.hash(password, 10);
-
-  // default milk product for quick start (Desi Cow)
-  const defaultProduct = await prisma.milkProduct.findFirst({
-    where: { active: true },
-  });
-
-  const user = await prisma.user.create({
-    data: {
-      name,
-      phone,
-      email,
-      passwordHash,
-      role: 'CUSTOMER',
-      area,
-      address,
-      walletBalance: 0,
-      subscriptions: defaultProduct
-        ? {
-            create: {
-              productId: defaultProduct.id,
-              status: 'ACTIVE',
-              days: {
-                create: [0, 1, 2, 3, 4, 5, 6].map((day) => ({
-                  weekday: day,
-                  litres: 1.0, // default 1L every day
-                })),
-              },
-            },
-          }
-        : undefined,
-    },
-  });
-
-  await createSession(user);
   revalidatePath('/', 'layout');
-  redirect('/dashboard');
+  redirect('/dashboard?registered=1');
 }
 
-export async function loginAction(prevState, formData) {
+export async function loginAction(_prevState, formData) {
   const raw = {
     phone: formData.get('phone'),
     password: formData.get('password'),
@@ -98,45 +115,44 @@ export async function loginAction(prevState, formData) {
 
   const parsed = loginSchema.safeParse(raw);
   if (!parsed.success) {
-    const errors = {};
-    parsed.error.errors.forEach((err) => {
-      const field = err.path[0];
-      if (!errors[field]) errors[field] = err.message;
-    });
-    return { success: false, errors, values: raw };
+    return { success: false, errors: toFieldErrors(parsed), values: raw };
   }
 
   const { phone, password } = parsed.data;
+  let role;
 
-  const user = await prisma.user.findUnique({
-    where: { phone },
-  });
+  try {
+    const user = await prisma.user.findUnique({ where: { phone } });
+    if (!user) {
+      return {
+        success: false,
+        errors: { form: 'No account found with this phone number.' },
+        values: raw,
+      };
+    }
 
-  if (!user) {
+    const match = await bcrypt.compare(password, user.passwordHash);
+    if (!match) {
+      return {
+        success: false,
+        errors: { form: 'Incorrect password. Please try again.' },
+        values: raw,
+      };
+    }
+
+    await createSession(user);
+    role = user.role;
+  } catch (error) {
+    console.error('Login failed:', error?.code || error?.name || 'Unknown error');
     return {
       success: false,
-      errors: { form: 'No account found with this phone number.' },
+      errors: { form: 'We could not sign you in right now. Please try again.' },
       values: raw,
     };
   }
 
-  const match = await bcrypt.compare(password, user.passwordHash);
-  if (!match) {
-    return {
-      success: false,
-      errors: { form: 'Incorrect password. Please try again.' },
-      values: raw,
-    };
-  }
-
-  await createSession(user);
   revalidatePath('/', 'layout');
-
-  if (user.role === 'ADMIN') {
-    redirect('/admin');
-  } else {
-    redirect('/dashboard');
-  }
+  redirect(role === 'ADMIN' ? '/admin' : role === 'DELIVERY_PARTNER' ? '/delivery-partner' : '/dashboard');
 }
 
 export async function logoutAction() {
@@ -144,3 +160,4 @@ export async function logoutAction() {
   revalidatePath('/', 'layout');
   redirect('/login');
 }
+

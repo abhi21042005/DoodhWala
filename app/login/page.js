@@ -35,9 +35,11 @@ export default function LoginPage() {
       formData.append('phone', phone);
       formData.append('password', password);
 
-      const res = await loginAction(null, formData);
-      if (res && !res.success) {
-        setErrors(res.errors || {});
+      try {
+        const res = await loginAction(null, formData);
+        if (res && !res.success) setErrors(res.errors || {});
+      } catch {
+        setErrors({ form: 'Sign-in could not be completed. Please try again.' });
       }
     });
   };
@@ -114,3 +116,4 @@ export default function LoginPage() {
     </div>
   );
 }
+
