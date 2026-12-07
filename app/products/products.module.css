@@ -124,6 +124,7 @@
   .heroArt { min-height: 21rem; }
   .waterSection { grid-template-columns: auto 1fr; }
   .waterList { grid-column: 1 / -1; padding-left: .25rem; }
+  .waterSection > .empty { grid-column: 1 / -1; }
   .waterLink { grid-column: 2; justify-self: start; }
 }
 
