@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { lazy, memo, Suspense, useCallback, useEffect, useMemo, useReducer, useRef, useState } from 'react';
 import VivaErrorBoundary from './VivaErrorBoundary';
 import { useDemoMilkCost } from './useDemoMilkCost';
@@ -35,8 +36,7 @@ export default function ConceptPlayground({ slug, group }) {
   const [litres, setLitres] = useState(1);
   const [theme, setTheme] = useState('Morning Pasture');
   const [status, setStatus] = useState('Active');
-  const [apiData, setApiData] = useState(null);
-  const [apiState, setApiState] = useState('Not requested yet');
+  const [apiResult, setApiResult] = useState({ slug: null, status: 'Not requested yet', records: null });
   const [contextName, setContextName] = useState('Farm green');
   const [formName, setFormName] = useState('');
   const [formNote, setFormNote] = useState('');
@@ -46,30 +46,32 @@ export default function ConceptPlayground({ slug, group }) {
   const cost = useDemoMilkCost(litres);
   const memoCost = useMemo(() => Number((litres * 62 * 30).toFixed(2)), [litres]);
   const addHalfLitre = useCallback(() => setLitres((value) => Math.min(5, value + 0.5)), []);
+  const shouldAutoLoadApi = ['05-useeffect', '17-api-fetching'].includes(slug);
+  const currentApiResult = apiResult.slug === slug ? apiResult : null;
+  const apiData = currentApiResult?.records ?? null;
+  const apiState = currentApiResult?.status ?? (shouldAutoLoadApi ? 'Loading demonstration records…' : 'Not requested yet');
 
   useEffect(() => {
     if (!['05-useeffect', '17-api-fetching'].includes(slug)) return;
     let active = true;
-    setApiState('Loading demonstration records…');
     fetch('/api/viva/demo')
       .then(async (response) => {
         const json = await response.json();
         if (!response.ok) throw new Error(json.error || 'Request failed');
         return json;
       })
-      .then((json) => { if (active) { setApiData(json.records); setApiState('HTTP 200 · Loaded from the isolated demo table'); } })
-      .catch((error) => { if (active) setApiState(error.message); });
+      .then((json) => { if (active) setApiResult({ slug, records: json.records, status: 'HTTP 200 · Loaded from the isolated demo table' }); })
+      .catch((error) => { if (active) setApiResult({ slug, records: null, status: error.message }); });
     return () => { active = false; };
   }, [slug]);
 
   async function reloadDemoApi() {
-    setApiState('Loading…');
+    setApiResult({ slug, records: null, status: 'Loading…' });
     try {
       const response = await fetch('/api/viva/demo');
       const json = await response.json();
-      setApiData(json.records || []);
-      setApiState(`HTTP ${response.status} · ${json.records?.length ?? 0} safe demo records`);
-    } catch { setApiState('The demo API is unavailable.'); }
+      setApiResult({ slug, records: json.records || [], status: `HTTP ${response.status} · ${json.records?.length ?? 0} safe demo records` });
+    } catch { setApiResult({ slug, records: null, status: 'The demo API is unavailable.' }); }
   }
 
   function submitDemoForm(event) {
@@ -113,14 +115,14 @@ function NextDemo({ slug, onReload, apiState, apiData }) {
     const json = await result.json();
     if (result.ok) setCookieValue(json.value || (json.saved ? value : ''));
   }
-  if (slug === '02-nested-routing') return <div className="space-y-3"><p>This is a child view under a nested App Router segment.</p><a className="dw-button dw-button-primary inline-flex" href="/viva/nextjs/02-nested-routing/details">Open nested details</a></div>;
-  if (slug === '03-dynamic-routing') return <p>Dynamic product ID from the URL is rendered by the route segment. Try <a className="underline" href="/viva/nextjs/03-dynamic-routing/A2-GIR">A2-GIR</a>.</p>;
+  if (slug === '02-nested-routing') return <div className="space-y-3"><p>This is a child view under a nested App Router segment.</p><Link className="dw-button dw-button-primary inline-flex" href="/viva/nextjs/02-nested-routing/details">Open nested details</Link></div>;
+  if (slug === '03-dynamic-routing') return <p>Dynamic product ID from the URL is rendered by the route segment. Try <Link className="underline" href="/viva/nextjs/03-dynamic-routing/A2-GIR">A2-GIR</Link>.</p>;
   if (slug === '05-client-component' || slug === '07-csr') return <div className="space-y-3"><p>Browser state: <strong>{counter}</strong></p><button className="dw-button dw-button-primary" onClick={() => setCounter((value) => value + 1)}>Update in browser</button>{slug === '07-csr' && <><button className="dw-button dw-button-secondary ml-2" onClick={onReload}>Fetch API</button><p>{apiState}</p><pre className="max-h-40 overflow-auto rounded-xl bg-gray-950 p-3 text-xs text-green-100">{JSON.stringify(apiData || [], null, 2)}</pre></>}</div>;
   if (slug === '12-cookies') return <div className="space-y-3"><p>Preference: <strong>{cookieValue || 'not read yet'}</strong></p><div className="flex flex-wrap gap-2"><button className="dw-button dw-button-primary" onClick={() => cookieAction('POST', 'milk-green')}>Set demo cookie</button><button className="dw-button dw-button-secondary" onClick={async () => { const result = await fetch('/api/viva/cookie'); const json = await result.json(); setCookieValue(json.value || 'not set'); }}>Read cookie</button><button className="dw-button dw-button-secondary" onClick={() => cookieAction('DELETE')}>Delete cookie</button></div><p className="text-xs text-gray-500">The server sets an HttpOnly preference cookie. It contains no authentication or customer data.</p></div>;
   if (slug === '17-loading') return <div className="space-y-3"><button className="dw-button dw-button-primary" onClick={() => { setLoading(true); setTimeout(() => setLoading(false), 800); }}>{loading ? 'Loading…' : 'Show loading state'}</button>{loading && <div className="animate-pulse rounded-xl bg-cream-dark p-5">Loading route data…</div>}</div>;
   if (slug === '23-internationalization') return <div className="space-y-3"><label className="dw-field">Locale<select className="dw-input max-w-48" value={locale} onChange={(event) => setLocale(event.target.value)}><option value="en">English</option><option value="hi">हिन्दी</option><option value="pa">ਪੰਜਾਬੀ</option></select></label><p>{locale === 'hi' ? 'ताज़ा दूध हर सुबह' : locale === 'pa' ? 'ਹਰ ਸਵੇਰ ਤਾਜ਼ਾ ਦੁੱਧ' : 'Fresh milk each morning'}</p></div>;
   if (slug === '21-edge-runtime') return <div className="space-y-3"><button className="dw-button dw-button-primary" onClick={async () => { const response = await fetch('/api/viva/edge'); setEdgeData({ status: response.status, ...(await response.json()) }); }}>Call Edge route</button><pre className="overflow-auto rounded-xl bg-gray-950 p-3 text-xs text-green-100">{JSON.stringify(edgeData || { endpoint: '/api/viva/edge', method: 'GET' }, null, 2)}</pre><p className="text-xs text-gray-500">This handler uses web-standard Response APIs and no Node-only modules.</p></div>;
   if (slug === '25-environment-variables') return <p>Safe public label: <code>{process.env.NEXT_PUBLIC_DEMO_LABEL || 'Local DevLab'}</code>. Private values are only read by server code and are never displayed.</p>;
-  if (slug === '10-api-routes' || slug === '22-prisma-crud') return <div className="space-y-3"><p>GET /api/viva/demo · {apiState}</p><button className="dw-button dw-button-primary" onClick={onReload}>Read safe demo records</button><pre className="max-h-44 overflow-auto rounded-xl bg-gray-950 p-3 text-xs text-green-100">{JSON.stringify(apiData || [], null, 2)}</pre><a className="text-sm font-semibold underline" href="/viva/api-playground">Open CRUD playground</a></div>;
+  if (slug === '10-api-routes' || slug === '22-prisma-crud') return <div className="space-y-3"><p>GET /api/viva/demo · {apiState}</p><button className="dw-button dw-button-primary" onClick={onReload}>Read safe demo records</button><pre className="max-h-44 overflow-auto rounded-xl bg-gray-950 p-3 text-xs text-green-100">{JSON.stringify(apiData || [], null, 2)}</pre><Link className="text-sm font-semibold underline" href="/viva/api-playground">Open CRUD playground</Link></div>;
   return <div className="rounded-xl bg-cream-dark p-4"><p className="font-semibold">{slug === '14-protected-routes' ? 'Server authorization' : slug === '15-proxy-middleware' ? 'Next.js 16 Proxy' : 'Next.js App Router'}</p><p className="mt-2 text-sm">This practical is tied to the installed application’s actual route and server behavior. Its source path and related production module are listed above.</p></div>;
 }

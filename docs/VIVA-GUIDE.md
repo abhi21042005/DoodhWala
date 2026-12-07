@@ -7,7 +7,7 @@ Answers are short enough to speak aloud. URLs assume the development server at `
 1. **What is DoodhWala?** It manages dairy subscriptions, delivery planning and related customer services. _Source: `README.md` · Demo: `/`._
 2. **What problem does it solve?** It gives customers a way to plan milk and lets the dairy organize deliveries and wallet records. _Source: `app/dashboard/page.js` · Demo: `/dashboard`._
 3. **What are the project objectives?** A usable dairy workflow plus clear React and Next.js examples for examination. _Source: `README.md` · Demo: `/viva`._
-4. **Which technologies are used?** React 19, Next.js App Router, Prisma, SQLite, Zod, `jose` and bcryptjs. _Source: `package.json` · Demo: `/viva`._
+4. **Which technologies are used?** React 19, Next.js App Router, Prisma, PostgreSQL, Zod, `jose` and bcryptjs. _Source: `package.json` · Demo: `/viva`._
 5. **Why use Next.js?** It provides routing, server rendering, route handlers and server actions in one React application. _Source: `app/` · Demo: `/viva/nextjs/01-file-based-routing`._
 6. **What is the folder structure?** Pages live in `app`, reusable business modules in `features`, shared helpers in `lib`, and schema in `prisma`. _Source: `README.md` · Demo: `/viva`._
 7. **What is the difference between UI and business logic?** UI collects or displays data; feature actions validate and perform the operation on the server. _Source: `features/` · Demo: `/dashboard/planner`._
@@ -102,7 +102,7 @@ Answers are short enough to speak aloud. URLs assume the development server at `
 87. **How are secrets configured?** Private values belong in ignored environment files; production requires `JWT_SECRET`. _Source: `lib/session.js`, `.env.example` · Demo: `/viva/nextjs/25-environment-variables`._
 88. **Does the demo cookie hold authentication data?** No; it stores one harmless preference and is separate from the session cookie. _Source: `app/api/viva/cookie/route.js` · Demo: `/viva/nextjs/12-cookies`._
 89. **How are image uploads restricted?** The delivery endpoint checks allowed MIME types, random names and a 5 MB limit. _Source: `app/api/admin/delivery-status/route.js` · Demo: `/admin`._
-90. **Is this ready for serverless deployment as-is?** No; SQLite and local upload storage need persistent production replacements. _Source: `README.md` · Demo: `/`._
+90. **How is production data stored?** The app uses a persistent PostgreSQL database on Neon, while Vercel serves the Next.js application. _Source: `prisma/schema.prisma`, `docs/deployment-neon.md` · Demo: `/`._
 
 ## Dairy workflows, quality and testing
 
@@ -130,7 +130,7 @@ Answers are short enough to speak aloud. URLs assume the development server at `
 109. **Why not show all page translations?** Only shared navigation labels currently have English, Hindi and Punjabi entries. _Source: `lib/i18n.js` · Demo: any page’s language selector._
 110. **What does the service worker cache?** Only the offline fallback shell; it deliberately skips dashboard, admin and API requests. _Source: `public/sw.js` · Demo: `/offline`._
 111. **How do I run production rendering examples?** Run `npm run build`, then `npm run start`; compare SSR, static and ISR timestamps. _Source: `app/viva/nextjs/06-ssr/page.js`, `08-ssg/page.js`, `09-isr/page.js` · Demo: `/viva/nextjs/06-ssr`._
-112. **What should be backed up before database sync?** Copy `prisma/dev.db`; never seed an existing database you need to preserve. _Source: `prisma/schema.prisma`, `README.md` · Demo: `/`._
+112. **How are existing records copied to PostgreSQL?** Back up and review the authoritative SQLite source, run the read-only dry run, then use the transactional importer and compare its counts and checksums. _Source: `scripts/migrate-sqlite-to-postgres.cjs`, `docs/deployment-neon.md` · Demo: `/`._
 113. **What is the difference between route preparation and delivery completion?** Preparation creates an eligible stop; completion records the actual result and, on success, bills once. _Source: `app/api/admin/process-today/route.js`, `lib/delivery-completion.js` · Demo: `/admin`._
 114. **Why use Zod?** It gives explicit server-side shape and range checks before database writes. _Source: `lib/schemas.js` · Demo: `/viva/react/18-form-validation`._
 115. **How are errors exposed safely?** Mutations return short user-facing messages while detailed failures are logged server-side. _Source: `app/api/admin/delivery-status/route.js` · Demo: `/admin`._

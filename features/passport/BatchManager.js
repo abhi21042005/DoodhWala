@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useState, useSyncExternalStore } from 'react';
 import {
   createMilkBatchAction,
   linkDeliveryToBatchAction,
@@ -9,11 +9,22 @@ import {
 
 const STATUSES = ['AVAILABLE', 'IN_DELIVERY', 'DELIVERED', 'RECALLED'];
 
+function subscribeToOrigin() {
+  return () => {};
+}
+
+function getBrowserOrigin() {
+  return window.location.origin;
+}
+
+function getServerOrigin() {
+  return '';
+}
+
 function QRLink({ batchId }) {
   const [copied, setCopied] = useState(false);
-  const [origin, setOrigin] = useState('http://localhost:3000');
+  const origin = useSyncExternalStore(subscribeToOrigin, getBrowserOrigin, getServerOrigin);
   const path = `/milk-passport/${batchId}`;
-  useEffect(() => setOrigin(window.location.origin), []);
   const qrImage = `https://api.qrserver.com/v1/create-qr-code/?size=176x176&data=${encodeURIComponent(`${origin}${path}`)}`;
 
   async function copyLink() {
@@ -28,7 +39,7 @@ function QRLink({ batchId }) {
 
   return (
     <div className="flex items-center gap-3">
-      <img src={qrImage} alt={`QR code for milk batch ${batchId}`} width="72" height="72" loading="lazy" referrerPolicy="no-referrer" className="rounded-lg border border-gray-200 bg-white p-1" />
+      {origin && <img src={qrImage} alt={`QR code for milk batch ${batchId}`} width="72" height="72" loading="lazy" referrerPolicy="no-referrer" className="rounded-lg border border-gray-200 bg-white p-1" />}
       <div className="min-w-0">
         <a className="text-xs font-semibold text-green-deep underline" href={path} target="_blank" rel="noreferrer">Open passport</a>
         <button className="mt-1 block text-xs text-gray-600 underline" type="button" onClick={copyLink}>{copied ? 'Copied' : 'Copy passport link'}</button>

@@ -1,6 +1,6 @@
 # Database schema overview
 
-Prisma schema: `prisma/schema.prisma`. Local provider: SQLite. Existing user, subscription, wallet and delivery records are retained. New feature tables are additive. Back up `prisma/dev.db` before applying schema changes.
+Prisma schema: `prisma/schema.prisma`. The application uses PostgreSQL, with Neon as the production host. The baseline migration is in `prisma/migrations/`. `prisma/dev.db` is an SQLite source snapshot; verify its authority and back it up before any transfer. The migration creates the PostgreSQL schema but does not copy or delete records.
 
 | Model | Purpose and relationships |
 |---|---|
@@ -33,12 +33,12 @@ Prisma schema: `prisma/schema.prisma`. Local provider: SQLite. Existing user, su
 
 Route preparation checks current balance and creates a `SCHEDULED` delivery; it does not debit. `completeDelivery` claims the completion once and writes the wallet debit/ledger row and notification in a Prisma transaction. A repeated completion sees `billedAt` and cannot debit again. Failed deliveries are not charged. A low-balance stop is marked missed during preparation.
 
-The current schema stores rupee values in SQLite `Float`. This preserves the existing data model but has decimal precision risk. A future move to integer paise or Decimal needs a planned conversion and reconciliation of existing balances and ledger rows. No such conversion is attempted here.
+The current schema stores rupee values in PostgreSQL `Float`. This preserves the existing data model but has decimal precision risk. A future move to integer paise or Decimal needs a planned conversion and reconciliation of existing balances and ledger rows. No such conversion is attempted here.
 
-## Safe local schema sync
+## Safe migration and data transfer
 
-1. Stop the development server before changing Prisma files.
-2. Back up `prisma/dev.db`.
-3. Run `npx prisma validate`, `npx prisma generate`, then `npx prisma db push` without data-loss flags.
-4. Inspect the result and run app checks before restarting.
-5. Do not seed an existing database unless you intend to add/reset the seed records. Do not use SQLite file storage for serverless deployment.
+1. Use a separate development database and configure pooled `DATABASE_URL` plus direct `DIRECT_URL`.
+2. Apply committed migrations with `npx prisma migrate deploy`; do not use `db push` or `migrate reset` on production.
+3. Back up the authoritative SQLite file and review the copy scope before using `scripts/migrate-sqlite-to-postgres.cjs`.
+4. Run the script with `--dry-run` first. Its `--execute` mode inserts missing rows only and checks counts, checksums and foreign keys; it never overwrites or deletes target rows.
+5. Keep the SQLite source backup until production reads and persistence have been verified. Never run demo seed data against production.
