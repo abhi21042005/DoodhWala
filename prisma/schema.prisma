@@ -143,12 +143,18 @@ model WaterOrder {
 }
 
 model DairyProductOption {
-  id        String   @id @default(cuid())
-  category  String // GHEE | PANEER
-  packLabel String
-  price     Float
-  active    Boolean  @default(true)
-  createdAt DateTime @default(now())
+  id                String   @id @default(cuid())
+  category          String // GHEE | PANEER
+  displayName       String   @default("")
+  description       String   @default("")
+  imageUrl          String?
+  packLabel         String
+  price             Float
+  stockQuantity     Int?
+  deliveryAvailable Boolean  @default(true)
+  active            Boolean  @default(true)
+  archived          Boolean  @default(false)
+  createdAt         DateTime @default(now())
 
   orders DairyProductOrder[]
 
@@ -156,19 +162,22 @@ model DairyProductOption {
 }
 
 model DairyProductOrder {
-  id           String   @id @default(cuid())
-  userId       String
-  optionId     String
-  productName  String
-  packLabel    String
-  deliveryDate DateTime
-  quantity     Int
-  unitPrice    Float
-  total        Float
-  address      String
-  note         String   @default("")
-  status       String   @default("PENDING") // PENDING | CONFIRMED | OUT_FOR_DELIVERY | DELIVERED | CANCELLED
-  createdAt    DateTime @default(now())
+  id            String   @id @default(cuid())
+  userId        String
+  optionId      String
+  productName   String
+  packLabel     String
+  deliveryDate  DateTime
+  quantity      Int
+  unitPrice     Float
+  total         Float
+  address       String
+  pinCode       String   @default("")
+  note          String   @default("")
+  paymentMethod String?
+  paymentStatus String   @default("UNPAID") // UNPAID | SIMULATED
+  status        String   @default("PENDING") // PENDING | CONFIRMED | PACKED | OUT_FOR_DELIVERY | DELIVERED | CANCELLED
+  createdAt     DateTime @default(now())
 
   user   User               @relation(fields: [userId], references: [id])
   option DairyProductOption @relation(fields: [optionId], references: [id])
@@ -266,3 +275,4 @@ model VivaDemoRecord {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 }
+

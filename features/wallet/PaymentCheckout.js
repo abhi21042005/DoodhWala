@@ -10,17 +10,10 @@ import { useAuth } from '@/features/auth/AuthContext';
 import { useUiStore } from '@/stores/uiStore';
 import { formatRupees } from '@/lib/money';
 import { topupAction } from './actions';
+import { completeDairyProductPaymentAction } from '@/features/dairy-products/actions';
+import { PAYMENT_METHODS } from './paymentMethods';
 
-const PAYMENT_METHODS = [
-  { id: 'phonepe', name: 'PhonePe', detail: 'UPI app', mark: 'Pe', markClass: 'bg-purple-700 text-white' },
-  { id: 'google_pay', name: 'Google Pay', detail: 'UPI app', mark: 'G', markClass: 'bg-white text-blue-700' },
-  { id: 'paytm', name: 'Paytm', detail: 'UPI app', mark: 'paytm', markClass: 'bg-sky-100 text-sky-700' },
-  { id: 'bhim_upi', name: 'BHIM UPI', detail: 'Any UPI app', mark: 'UPI', markClass: 'bg-green-light text-green-deep' },
-  { id: 'card', name: 'Debit / credit card', detail: 'Visa, Mastercard, RuPay', mark: '•••', markClass: 'bg-cream-dark text-gray-700' },
-  { id: 'netbanking', name: 'Net banking', detail: 'Choose your bank', mark: '₹', markClass: 'bg-cream-dark text-green-deep' },
-];
-
-export default function PaymentCheckout({ amount }) {
+export default function PaymentCheckout({ amount, dairyOrder = null }) {
   const router = useRouter();
   const queryClient = useQueryClient();
   const { refreshUser } = useAuth();
@@ -40,12 +33,26 @@ export default function PaymentCheckout({ amount }) {
 
     startTransition(async () => {
       const formData = new FormData();
-      formData.set('amount', String(amount));
       formData.set('paymentMethod', selectedProvider.id);
-      const result = await topupAction(null, formData);
+      let result;
+
+      if (dairyOrder) {
+        formData.set('orderId', dairyOrder.id);
+        result = await completeDairyProductPaymentAction(formData);
+      } else {
+        formData.set('amount', String(amount));
+        result = await topupAction(null, formData);
+      }
 
       if (!result.success) {
         setError(result.error || 'The demo checkout could not be completed.');
+        return;
+      }
+
+      if (dairyOrder) {
+        addToast('Demo checkout recorded. No real payment was charged.', 'success');
+        router.replace('/dashboard/dairy-products?order=checkout-recorded');
+        router.refresh();
         return;
       }
 
@@ -67,7 +74,7 @@ export default function PaymentCheckout({ amount }) {
       <header className="dw-page-heading">
         <span className="dw-eyebrow">Wallet checkout</span>
         <h1>Choose how to pay</h1>
-        <p>Select a payment option for your wallet top-up of {formatRupees(amount)}.</p>
+        <p>{dairyOrder ? 'Choose a payment option to finish your ghee or paneer order.' : `Select a payment option for your wallet top-up of ${formatRupees(amount)}.`}</p>
       </header>
 
       <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1.5fr)_minmax(16rem,.8fr)]">
@@ -75,7 +82,7 @@ export default function PaymentCheckout({ amount }) {
           <Card className="p-5 sm:p-6">
             <fieldset>
               <legend className="font-serif text-xl font-semibold text-gray-900">Payment method</legend>
-              <p className="mt-1 text-sm text-gray-600">Pick an app or another demo payment option.</p>
+              <p className="mt-1 text-sm text-gray-600">Pick PhonePe, Google Pay, Paytm, BHIM UPI, card, or net banking.</p>
 
               <div className="mt-5 grid gap-3 sm:grid-cols-2">
                 {PAYMENT_METHODS.map((method) => {
@@ -123,7 +130,7 @@ export default function PaymentCheckout({ amount }) {
               disabled={isPending || !selectedProvider}
               className="mt-6 w-full"
             >
-              {isPending ? 'Completing demo checkout…' : selectedProvider ? `Complete demo top-up with ${selectedProvider.name}` : 'Choose a payment option'}
+              {isPending ? 'Completing demo checkout…' : selectedProvider ? (dairyOrder ? `Complete demo checkout with ${selectedProvider.name}` : `Complete demo top-up with ${selectedProvider.name}`) : 'Choose a payment option'}
             </Button>
           </Card>
         </form>
@@ -131,15 +138,18 @@ export default function PaymentCheckout({ amount }) {
         <Card className="p-5 sm:p-6">
           <span className="dw-eyebrow">Order summary</span>
           <div className="mt-5 flex items-center justify-between gap-3 border-b border-gray-200 pb-4 text-sm">
-            <span className="text-gray-600">Wallet top-up</span>
-            <span className="font-semibold text-gray-900">{formatRupees(amount)}</span>
+            <span className="text-gray-600">{dairyOrder ? `${dairyOrder.productName} · ${dairyOrder.packLabel} × ${dairyOrder.quantity}` : 'Wallet top-up'}</span>
+            <span className="font-semibold text-gray-900">{formatRupees(dairyOrder?.total ?? amount)}</span>
           </div>
           <div className="flex items-center justify-between gap-3 pt-4">
             <span className="font-semibold text-gray-900">Total</span>
-            <span className="font-serif text-2xl font-bold text-green-deep">{formatRupees(amount)}</span>
+            <span className="font-serif text-2xl font-bold text-green-deep">{formatRupees(dairyOrder?.total ?? amount)}</span>
           </div>
+          {dairyOrder && <p className="mt-3 text-xs leading-5 text-gray-600">Delivery: {new Date(dairyOrder.deliveryDate).toLocaleDateString()} · PIN {dairyOrder.pinCode} · {dairyOrder.address}</p>}
           <p className="mt-5 rounded-xl border border-gray-200 bg-cream-dark p-3 text-xs leading-5 text-gray-700">
-            Demo checkout only. No UPI app, bank, or card is contacted and no real payment is charged. Completing this demo adds the selected amount to the sample wallet balance.
+            {dairyOrder
+              ? 'Demo checkout only. No UPI app, bank, or card is contacted and no real payment is charged. The order will be marked as a demo checkout for the dairy to review.'
+              : 'Demo checkout only. No UPI app, bank, or card is contacted and no real payment is charged. Completing this demo adds the selected amount to the sample wallet balance.'}
           </p>
           <p className="mt-3 text-xs leading-5 text-gray-500">
             Live payments require a configured payment provider and verified payment confirmation.
@@ -149,3 +159,4 @@ export default function PaymentCheckout({ amount }) {
     </div>
   );
 }
+

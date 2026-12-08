@@ -33,7 +33,6 @@ export async function GET(request) {
       );
     }
 
-    // Postal-valid PINs are enabled by default. A saved inactive service area is an explicit pause.
     let area = null;
     try {
       area = await prisma.serviceArea.findFirst({
@@ -61,3 +60,4 @@ export async function GET(request) {
     );
   }
 }
+

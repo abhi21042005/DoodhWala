@@ -140,9 +140,9 @@ export default function PostalCodeLookup({ onLocationResolved, id = 'postal-code
           </p>
           {lookup.serviceabilityChecked ? (
             lookup.serviceable ? (
-              <p className="mt-2 text-green-deep">DoodhWala delivery is enabled for this postal PIN{lookup.serviceAreaName ? ` (${lookup.serviceAreaName})` : ''}.</p>
+              <p className="mt-2 text-green-deep">DoodhWala delivery is enabled for this valid PIN{lookup.serviceAreaName ? ` (${lookup.serviceAreaName})` : ''}.</p>
             ) : (
-              <p className="mt-2 text-amber-800">Delivery for this valid PIN has been temporarily paused by the dairy.</p>
+              <p className="mt-2 text-amber-800">Delivery is temporarily paused for this PIN by the dairy.</p>
             )
           ) : (
             <p className="mt-2 text-gray-600">Location found. Delivery coverage could not be checked right now.</p>
@@ -152,3 +152,4 @@ export default function PostalCodeLookup({ onLocationResolved, id = 'postal-code
     </div>
   );
 }
+

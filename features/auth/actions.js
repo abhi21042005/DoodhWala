@@ -155,6 +155,46 @@ export async function loginAction(_prevState, formData) {
   redirect(role === 'ADMIN' ? '/admin' : role === 'DELIVERY_PARTNER' ? '/delivery-partner' : '/dashboard');
 }
 
+export async function adminLoginAction(_prevState, formData) {
+  const raw = {
+    phone: formData.get('phone'),
+    password: formData.get('password'),
+  };
+  const parsed = loginSchema.safeParse(raw);
+  if (!parsed.success) {
+    return { success: false, errors: toFieldErrors(parsed), values: raw };
+  }
+
+  let admin;
+  try {
+    const user = await prisma.user.findUnique({ where: { phone: parsed.data.phone } });
+    if (!user || !(await bcrypt.compare(parsed.data.password, user.passwordHash))) {
+      return {
+        success: false,
+        errors: { form: 'Unable to sign in with those details. Check your phone number and password.' },
+      };
+    }
+    if (user.role !== 'ADMIN') {
+      return {
+        success: false,
+        errors: { form: 'This account does not have administrator access. Use the customer login instead.' },
+      };
+    }
+
+    await createSession(user);
+    admin = user;
+  } catch (error) {
+    console.error('Admin login failed:', error?.code || error?.name || 'Unknown error');
+    return {
+      success: false,
+      errors: { form: 'Admin sign-in could not be completed right now. Please try again.' },
+    };
+  }
+
+  revalidatePath('/', 'layout');
+  redirect(admin ? '/admin' : '/admin-login');
+}
+
 export async function logoutAction() {
   await destroySession();
   revalidatePath('/', 'layout');
