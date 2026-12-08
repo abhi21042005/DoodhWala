@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation';
 import Button from '@/components/ui/Button';
 import Card from '@/components/ui/Card';
 import Input from '@/components/ui/Input';
+import PostalCodeLookup from '@/components/PostalCodeLookup';
 import { formatRupees } from '@/lib/money';
 import { useUiStore } from '@/stores/uiStore';
 import { createWaterOrderAction } from './actions';
@@ -16,6 +17,7 @@ export default function WaterBookingForm({ options, minDate, defaultAddress }) {
   const [quantity, setQuantity] = useState('1');
   const [deliveryDate, setDeliveryDate] = useState(minDate);
   const [address, setAddress] = useState(defaultAddress || '');
+  const [postalLocation, setPostalLocation] = useState(null);
   const [note, setNote] = useState('');
   const [error, setError] = useState('');
   const [isPending, startTransition] = useTransition();
@@ -27,6 +29,15 @@ export default function WaterBookingForm({ options, minDate, defaultAddress }) {
     event.preventDefault();
     setError('');
     const formData = new FormData(event.currentTarget);
+    if (postalLocation) {
+      const locality = `${postalLocation.postOffice}, ${postalLocation.district}, ${postalLocation.state} · PIN ${postalLocation.pinCode}`;
+      const fullAddress = `${address.trim()}\n${locality}`.trim();
+      if (fullAddress.length > 250) {
+        setError('Please shorten the street address so it fits with the postal location.');
+        return;
+      }
+      formData.set('address', fullAddress);
+    }
 
     startTransition(async () => {
       const result = await createWaterOrderAction(formData);
@@ -101,8 +112,10 @@ export default function WaterBookingForm({ options, minDate, defaultAddress }) {
           />
         </div>
 
+        <PostalCodeLookup id="water-order-pin" onLocationResolved={setPostalLocation} />
+
         <Input
-          label="Delivery address"
+          label="House / flat, street, and landmark"
           id="waterAddress"
           name="address"
           value={address}
@@ -110,6 +123,7 @@ export default function WaterBookingForm({ options, minDate, defaultAddress }) {
           required
           maxLength={250}
         />
+        {postalLocation && <p className="-mt-2 text-xs text-gray-500">The post office, district, state, and PIN will be included with this delivery address.</p>}
 
         <Input
           label="Delivery note (optional)"
