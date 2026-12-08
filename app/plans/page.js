@@ -21,7 +21,7 @@ export default async function PlansPage() {
   const products = await prisma.milkProduct.findMany({
     where: { active: true },
     orderBy: { pricePerLitre: 'asc' },
-  }.catch(() => []);
+  }).catch(() => []);
 
   return (
     <div className="dw-public-page dw-page-wrap py-10 sm:py-14 space-y-12">
