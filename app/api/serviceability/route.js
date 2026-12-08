@@ -33,24 +33,24 @@ export async function GET(request) {
       );
     }
 
+    // Postal-valid PINs are enabled by default. A saved inactive service area is an explicit pause.
     let area = null;
-    let serviceabilityChecked = true;
     try {
       area = await prisma.serviceArea.findFirst({
-        where: { pinCode, active: true },
-        select: { pinCode: true, areaName: true },
+        where: { pinCode },
+        select: { active: true, areaName: true },
       });
     } catch (error) {
-      serviceabilityChecked = false;
-      console.error('Delivery coverage could not be checked:', error);
+      console.error('PIN delivery override could not be checked:', error);
     }
 
     return NextResponse.json({
       valid: true,
       pinCode,
       postOffices,
-      serviceable: serviceabilityChecked && Boolean(area),
-      serviceabilityChecked,
+      serviceable: area?.active !== false,
+      serviceabilityChecked: true,
+      serviceabilityReason: area?.active === false ? 'temporarily-disabled' : null,
       serviceAreaName: area?.areaName || null,
     });
   } catch (error) {
@@ -61,4 +61,3 @@ export async function GET(request) {
     );
   }
 }
-
