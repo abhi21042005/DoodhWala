@@ -34,21 +34,22 @@ export function ServiceAreasPanel({ areas }) {
     const form = event.currentTarget;
     setWorking(true);
     const result = await createServiceAreaAction(new FormData(form));
-    setMessage(result.success ? 'PIN code added to the service area list.' : result.error);
+    setMessage(result.success ? 'PIN rule added. Valid postal PINs are enabled automatically.' : result.error);
     if (result.success) form.reset();
     setWorking(false);
   }
   async function setActive(pinCode, active) {
     const result = await toggleServiceAreaAction(pinCode, active);
-    setMessage(result.success ? 'Serviceability settings saved.' : result.error);
+    setMessage(result.success ? 'PIN delivery override saved.' : result.error);
   }
   return <div className="space-y-5">
+    <p className="dw-empty-state">All valid postal PINs are enabled automatically. Use this list only to add a local area label or temporarily pause a PIN.</p>
     <form onSubmit={addArea} className="dw-workspace-panel grid grid-cols-1 gap-x-5 gap-y-4 p-5 sm:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)_auto] sm:items-end sm:p-6">
       <label className="dw-field">Six-digit PIN code<input className="dw-input" name="pinCode" required inputMode="numeric" pattern="[0-9]{6}" maxLength="6" placeholder="e.g. 140406" /></label>
       <label className="dw-field">Area name<input className="dw-input" name="areaName" required minLength="2" maxLength="120" placeholder="Neighbourhood or town" /></label>
-      <button className="dw-button dw-button-primary w-full whitespace-nowrap px-5 py-3 sm:w-auto" disabled={working}>{working ? 'Adding…' : 'Add area'}</button>
+      <button className="dw-button dw-button-primary w-full whitespace-nowrap px-5 py-3 sm:w-auto" disabled={working}>{working ? 'Adding…' : 'Add area rule'}</button>
       {message && <p className="text-sm text-gray-600 sm:col-span-3" role="status">{message}</p>}
     </form>
-    <section className="space-y-3">{areas.length === 0 ? <div className="dw-empty-state">No PIN codes are listed. Add verified service areas to enable the customer checker.</div> : areas.map((area) => <article key={area.pinCode} className="dw-workspace-panel flex flex-col gap-3 p-4 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:p-5"><div className="flex min-w-0 flex-wrap items-baseline gap-x-3 gap-y-1"><strong className="font-mono text-gray-900">{area.pinCode}</strong><span className="text-sm text-gray-600">{area.areaName}</span></div><label className="flex items-center gap-2 text-sm text-gray-600"><input type="checkbox" checked={area.active} onChange={(event) => setActive(area.pinCode, event.target.checked)} /> Accepting new addresses</label></article>)}</section>
+    <section className="space-y-3">{areas.length === 0 ? <div className="dw-empty-state">No custom PIN rules yet. All valid postal locations are enabled automatically.</div> : areas.map((area) => <article key={area.pinCode} className="dw-workspace-panel flex flex-col gap-3 p-4 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:p-5"><div className="flex min-w-0 flex-wrap items-baseline gap-x-3 gap-y-1"><strong className="font-mono text-gray-900">{area.pinCode}</strong><span className="text-sm text-gray-600">{area.areaName}</span></div><label className="flex items-center gap-2 text-sm text-gray-600"><input type="checkbox" checked={area.active} onChange={(event) => setActive(area.pinCode, event.target.checked)} /> Accepting orders (uncheck to pause)</label></article>)}</section>
   </div>;
 }
