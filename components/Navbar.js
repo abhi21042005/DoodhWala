@@ -5,47 +5,19 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useAuth } from '@/features/auth/AuthContext';
 import { useState, useSyncExternalStore } from 'react';
-import { labels } from '@/lib/i18n';
+import { getSavedLanguage, labels, setSavedLanguage, subscribeToLanguage } from '@/lib/i18n';
 import ThemeToggle from '@/components/ThemeToggle';
-
-const LANGUAGE_STORAGE_KEY = 'doodhwala-language';
-const LANGUAGE_CHANGE_EVENT = 'doodhwala-language-change';
-const SUPPORTED_LANGUAGES = ['en', 'hi', 'pa'];
-
-function subscribeToLanguage(callback) {
-  window.addEventListener('storage', callback);
-  window.addEventListener(LANGUAGE_CHANGE_EVENT, callback);
-  return () => {
-    window.removeEventListener('storage', callback);
-    window.removeEventListener(LANGUAGE_CHANGE_EVENT, callback);
-  };
-}
-
-function getSavedLanguage() {
-  try {
-    const saved = window.localStorage.getItem(LANGUAGE_STORAGE_KEY);
-    return SUPPORTED_LANGUAGES.includes(saved) ? saved : 'en';
-  } catch {
-    return 'en';
-  }
-}
-
-function getServerLanguage() {
-  return 'en';
-}
 
 export default function Navbar() {
   const pathname = usePathname();
   const { user, logout, isAdmin } = useAuth();
-  const lang = useSyncExternalStore(subscribeToLanguage, getSavedLanguage, getServerLanguage);
+  const lang = useSyncExternalStore(subscribeToLanguage, getSavedLanguage, () => 'en');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const t = labels[lang];
 
   const changeLanguage = (event) => {
-    const nextLanguage = event.target.value;
-    window.localStorage.setItem(LANGUAGE_STORAGE_KEY, nextLanguage);
-    window.dispatchEvent(new Event(LANGUAGE_CHANGE_EVENT));
+    setSavedLanguage(event.target.value);
   };
 
   const dashboardHref = user?.role === 'ADMIN' ? '/admin' : user?.role === 'DELIVERY_PARTNER' ? '/delivery-partner' : '/dashboard';
@@ -190,3 +162,4 @@ export default function Navbar() {
     </header>
   );
 }
+
