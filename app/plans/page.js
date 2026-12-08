@@ -21,7 +21,7 @@ export default async function PlansPage() {
   const products = await prisma.milkProduct.findMany({
     where: { active: true },
     orderBy: { pricePerLitre: 'asc' },
-  });
+  }.catch(() => []);
 
   return (
     <div className="dw-public-page dw-page-wrap py-10 sm:py-14 space-y-12">
@@ -37,6 +37,9 @@ export default async function PlansPage() {
 
       {/* Product Cards */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+        {products.length === 0 && (
+          <p className="dw-card p-6 text-center text-gray-600">Milk plans are temporarily unavailable. Please check back soon.</p>
+        )}
         {products.map((product) => {
           const isA2 = product.name.includes('A2');
           return (
