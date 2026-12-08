@@ -28,7 +28,12 @@ export default async function ProductsPage() {
       orderBy: { pricePerLitre: 'asc' },
     }).catch(() => []),
     prisma.dairyProductOption.findMany({
-      where: { active: true },
+      where: {
+        active: true,
+        archived: false,
+        deliveryAvailable: true,
+        OR: [{ stockQuantity: null }, { stockQuantity: { gt: 0 } }],
+      },
       orderBy: [{ category: 'asc' }, { price: 'asc' }],
     }).catch(() => []),
     prisma.waterOption.findMany({
@@ -112,21 +117,29 @@ export default async function ProductsPage() {
           <div className={styles.productGrid}>
             {groups.map((group) => {
               const options = dairyProducts.filter((option) => option.category === group.key);
+              const featuredOption = options[0];
               return (
                 <article className={styles.categoryCard} key={group.key}>
                   <CatalogProductImage
                     kind={group.image}
-                    alt={`${group.title} from the DoodhWala dairy`}
+                    src={featuredOption?.imageUrl}
+                    alt={`${featuredOption?.displayName || group.title} from the DoodhWala dairy`}
                     className={styles.categoryPhoto}
                     aspectRatio="16 / 10"
                   />
                   <div className={styles.categoryHead}>
-                    <div><h3>{group.title}</h3><p>{group.detail}</p></div>
+                    <div><h3>{featuredOption?.displayName || group.title}</h3><p>{featuredOption?.description || group.detail}</p></div>
                   </div>
                   {options.length ? (
                     <ul className={styles.optionList}>
                       {options.map((option) => (
-                        <li key={option.id}><span>{option.packLabel}</span><strong>{formatRupees(option.price)}</strong></li>
+                        <li key={option.id}>
+                          <span>{option.packLabel}</span>
+                          <strong>{formatRupees(option.price)}</strong>
+                          <Link className={styles.optionBuyLink} href={`/dashboard/dairy-products?optionId=${encodeURIComponent(option.id)}`}>
+                            Buy now
+                          </Link>
+                        </li>
                       ))}
                     </ul>
                   ) : <EmptyCatalog>Pack sizes and prices will show here when published.</EmptyCatalog>}

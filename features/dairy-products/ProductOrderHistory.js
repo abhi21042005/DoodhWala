@@ -7,11 +7,13 @@ import Card from '@/components/ui/Card';
 import { formatDateFull } from '@/lib/dates';
 import { formatRupees } from '@/lib/money';
 import { useUiStore } from '@/stores/uiStore';
+import { PAYMENT_METHODS } from '@/features/wallet/paymentMethods';
 import { cancelDairyProductOrderAction } from './actions';
 
 const STATUS_STYLES = {
   PENDING: 'bg-cream-dark text-gray-700',
   CONFIRMED: 'bg-blue-milk-light text-gray-700',
+  PACKED: 'bg-amber-100 text-amber-900',
   OUT_FOR_DELIVERY: 'bg-terracotta-light text-terracotta',
   DELIVERED: 'bg-green-light text-green-deep',
   CANCELLED: 'bg-red-light text-red-soft',
@@ -52,9 +54,13 @@ export default function ProductOrderHistory({ orders }) {
               <div className="space-y-1">
                 <p className="font-semibold text-gray-900">{order.productName} · {order.packLabel} × {order.quantity}</p>
                 <p className="text-xs text-gray-600">Delivery: {formatDateFull(order.deliveryDate)}</p>
+                {order.pinCode && <p className="text-xs text-gray-600">PIN: {order.pinCode}</p>}
                 <p className="text-xs text-gray-600">{order.address}</p>
                 {order.note && <p className="text-xs text-gray-500">Note: {order.note}</p>}
                 <p className="font-mono text-xs text-gray-700">{formatRupees(order.unitPrice)} each · Total {formatRupees(order.total)}</p>
+                <p className="text-xs text-gray-600">
+                  Payment: {PAYMENT_METHODS.find((method) => method.id === order.paymentMethod)?.name || 'Not selected'} · {order.paymentStatus === 'SIMULATED' ? 'Demo checkout recorded (no real charge)' : 'Awaiting checkout'}
+                </p>
               </div>
               <div className="flex items-center gap-3">
                 <span className={`rounded-full px-2.5 py-1 text-[10px] font-semibold uppercase ${STATUS_STYLES[order.status] || STATUS_STYLES.PENDING}`}>
@@ -73,3 +79,4 @@ export default function ProductOrderHistory({ orders }) {
     </Card>
   );
 }
+

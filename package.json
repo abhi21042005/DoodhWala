@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev --webpack",
-    "build": "prisma generate && next build --webpack",
+    "build": "node scripts/vercel-build.js",
     "start": "next start",
     "lint": "eslint",
     "test": "node --test tests/utils.test.mjs",
@@ -38,3 +38,4 @@
     "vercel": "^65.16.0"
   }
 }
+

@@ -5,15 +5,7 @@ import prisma from '@/lib/prisma';
 import { getSession } from '@/lib/session';
 import { topupSchema } from '@/lib/schemas';
 import { revalidatePath } from 'next/cache';
-
-const PAYMENT_METHODS = {
-  phonepe: 'PhonePe',
-  google_pay: 'Google Pay',
-  paytm: 'Paytm',
-  bhim_upi: 'BHIM UPI',
-  card: 'Debit / credit card',
-  netbanking: 'Net banking',
-};
+import { PAYMENT_METHOD_NAMES } from './paymentMethods';
 
 export async function topupAction(prevState, formData) {
   const session = await getSession();
@@ -22,7 +14,7 @@ export async function topupAction(prevState, formData) {
   }
 
   const paymentMethodId = formData.get ? String(formData.get('paymentMethod') || '') : String(formData.paymentMethod || '');
-  const paymentMethod = PAYMENT_METHODS[paymentMethodId];
+  const paymentMethod = PAYMENT_METHOD_NAMES[paymentMethodId];
   if (!paymentMethod) {
     return { success: false, error: 'Choose a valid payment method.' };
   }
@@ -77,3 +69,4 @@ export async function topupAction(prevState, formData) {
     return { success: false, error: 'Payment processing failed. Please try again.' };
   }
 }
+

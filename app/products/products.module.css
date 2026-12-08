@@ -81,6 +81,8 @@
 .optionList, .waterList { margin: 1.3rem 0; padding: 0; list-style: none; }
 .optionList li, .waterList li { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .7rem 0; border-top: 1px solid var(--dw-line); color: var(--dw-ink); font-size: .85rem; }
 .optionList strong, .waterList strong { color: var(--dw-ink); font-family: ui-monospace, monospace; font-size: .83rem; }
+.optionBuyLink { flex: 0 0 auto; padding: .35rem .7rem; border-radius: 999px; background: var(--dw-green); color: #fff; font-size: .72rem; font-weight: 750; text-decoration: none; transition: transform 180ms ease, background 180ms ease; }
+.optionBuyLink:hover { transform: translateY(-1px); background: var(--dw-green-bright); }
 .empty { margin: 1rem 0; padding: .8rem .9rem; border: 1px dashed var(--dw-line); border-radius: .8rem; background: color-mix(in srgb, var(--dw-cream) 70%, transparent); color: color-mix(in srgb, var(--dw-ink) 70%, transparent); font-size: .78rem; line-height: 1.55; }
 .textLink { margin-top: .3rem; color: var(--dw-green); font-size: .82rem; font-weight: 750; }
 .waterSection { display: grid; grid-template-columns: auto minmax(13rem, 1fr) minmax(15rem, 1.1fr) auto; align-items: center; gap: 1.25rem; padding: 1.5rem; border: 1px solid var(--dw-line); border-radius: 1.35rem; background: color-mix(in srgb, var(--dw-cream-deep) 60%, var(--dw-paper)); }

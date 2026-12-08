@@ -88,6 +88,14 @@ export default function Navbar() {
               >
                 {dashboardLabel}
               </Link>
+              {user.role !== 'ADMIN' && (
+                <Link
+                  href="/admin-login"
+                  className="dw-button dw-button-secondary hidden px-3 py-2 text-xs font-medium text-green-deep transition-colors sm:inline-flex"
+                >
+                  Admin Login
+                </Link>
+              )}
               <button
                 onClick={logout}
                 className="dw-button dw-button-secondary text-xs sm:text-sm font-medium px-4 py-2 rounded-full border border-gray-300 text-gray-700 hover:bg-gray-100 transition-colors"
@@ -108,6 +116,12 @@ export default function Navbar() {
                 className="dw-button dw-button-primary text-xs sm:text-sm font-medium px-4 py-2 rounded-full bg-green-deep text-white hover:bg-green-mid transition-colors"
               >
                 {t.register}
+              </Link>
+              <Link
+                href="/admin-login"
+                className="dw-button dw-button-secondary hidden px-3 py-2 text-xs font-medium text-green-deep transition-colors sm:inline-flex"
+              >
+                Admin Login
               </Link>
             </div>
           )}
@@ -154,7 +168,11 @@ export default function Navbar() {
               <>
                 <Link href="/login" onClick={() => setMobileMenuOpen(false)} className="dw-mobile-secondary">{t.login}</Link>
                 <Link href="/register" onClick={() => setMobileMenuOpen(false)} className="dw-mobile-primary">{t.register}</Link>
+                <Link href="/admin-login" onClick={() => setMobileMenuOpen(false)} className="dw-mobile-secondary">Admin Login</Link>
               </>
+            )}
+            {user && user.role !== 'ADMIN' && (
+              <Link href="/admin-login" onClick={() => setMobileMenuOpen(false)} className="dw-mobile-secondary">Admin Login</Link>
             )}
           </div>
         </div>

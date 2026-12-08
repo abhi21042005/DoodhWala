@@ -37,7 +37,7 @@ export async function proxy(request) {
 
   const isAuthRoute = pathname === '/login' || pathname === '/register';
   const isDashboardRoute = pathname.startsWith('/dashboard');
-  const isAdminRoute = pathname.startsWith('/admin');
+  const isAdminRoute = pathname === '/admin' || pathname.startsWith('/admin/');
   const isPartnerRoute = pathname.startsWith('/delivery-partner');
 
   // redirect authenticated users away from /login & /register
@@ -60,7 +60,7 @@ export async function proxy(request) {
   // protect admin routes
   if (isAdminRoute) {
     if (!session) {
-      const loginUrl = new URL('/login', request.url);
+      const loginUrl = new URL('/admin-login', request.url);
       loginUrl.searchParams.set('callbackUrl', pathname);
       return NextResponse.redirect(loginUrl);
     }
@@ -90,3 +90,4 @@ export const config = {
 };
 
 export default proxy;
+
