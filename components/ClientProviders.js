@@ -6,6 +6,7 @@ import { AuthProvider } from '@/features/auth/AuthContext';
 import Toast from '@/components/ui/Toast';
 import { ThemeProvider } from '@/components/ThemeProvider';
 import PwaRegistrar from '@/components/PwaRegistrar';
+import LanguageTranslator from '@/components/LanguageTranslator';
 import { useState } from 'react';
 
 export default function ClientProviders({ initialUser, children }) {
@@ -27,6 +28,7 @@ export default function ClientProviders({ initialUser, children }) {
       <AuthProvider initialUser={initialUser}>
         <ThemeProvider>
           <PwaRegistrar />
+          <LanguageTranslator />
           {children}
           <Toast />
         </ThemeProvider>
@@ -34,3 +36,4 @@ export default function ClientProviders({ initialUser, children }) {
     </QueryClientProvider>
   );
 }
+
