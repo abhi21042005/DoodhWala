@@ -6,16 +6,9 @@ import Link from 'next/link';
 import Input from '@/components/ui/Input';
 import Button from '@/components/ui/Button';
 import Card from '@/components/ui/Card';
+import PostalCodeLookup from '@/components/PostalCodeLookup';
 import { registerAction } from '@/features/auth/actions';
 import { registerSchema } from '@/lib/schemas';
-
-const DELIVERY_AREAS = [
-  'Fatehgarh Sahib',
-  'Mandi Gobindgarh',
-  'Amloh',
-  'Bassi Pathana',
-  'Sirhind',
-];
 
 export default function RegisterPage() {
   const [form, setForm] = useState({
@@ -36,6 +29,13 @@ export default function RegisterPage() {
     if (errors[name]) {
       setErrors((prev) => ({ ...prev, [name]: undefined }));
     }
+  };
+
+  const handleLocationResolved = (place) => {
+    if (!place) return;
+    const area = `${place.postOffice}, ${place.district}, ${place.state} (PIN ${place.pinCode})`;
+    setForm((prev) => ({ ...prev, area }));
+    setErrors((prev) => ({ ...prev, area: undefined }));
   };
 
   const handleSubmit = async (e) => {
@@ -140,30 +140,18 @@ export default function RegisterPage() {
               required
             />
 
-            <div>
-              <label
-                htmlFor="area"
-                className="block text-sm font-medium text-gray-700 mb-1"
-              >
-                Delivery Area
-              </label>
-              <select
-                id="area"
-                name="area"
-                value={form.area}
-                onChange={handleChange}
-                className="dw-input w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm focus:border-green-mid focus:ring-green-mid"
-              >
-                {DELIVERY_AREAS.map((area) => (
-                  <option key={area} value={area}>
-                    {area}
-                  </option>
-                ))}
-              </select>
-              {errors.area && (
-                <p className="mt-1 text-sm text-red-soft">{errors.area}</p>
-              )}
-            </div>
+            <PostalCodeLookup id="register-pin" onLocationResolved={handleLocationResolved} />
+
+            <Input
+              label="Town / delivery area"
+              id="area"
+              name="area"
+              placeholder="Enter your town or find it with a PIN code"
+              value={form.area}
+              onChange={handleChange}
+              error={errors.area}
+              required
+            />
 
             <div>
               <label
