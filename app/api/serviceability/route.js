@@ -19,10 +19,10 @@ export async function GET(request) {
       ? postalResult.PostOffice
         .filter((office) => office?.Name && office?.District && office?.State)
         .map((office) => ({
-          name: office.Name,
-          district: office.District,
-          state: office.State,
-          deliveryStatus: office.DeliveryStatus || '',
+          name: office.Name.trim(),
+          district: office.District.trim(),
+          state: office.State.trim(),
+          deliveryStatus: office.DeliveryStatus?.trim() || '',
         }))
       : [];
 
