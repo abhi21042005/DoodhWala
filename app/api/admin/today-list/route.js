@@ -38,7 +38,6 @@ export async function GET() {
 
     for (const sub of subscriptions) {
       const area = sub.user.area || 'Other Areas';
-      if (!areas[area]) areas[area] = [];
 
       const explicit = sub.deliveries[0];
       const paused = isPaused(today, sub.pauses);
@@ -46,6 +45,12 @@ export async function GET() {
 
       let litres = explicit ? explicit.litres : (paused ? 0 : planDay?.litres ?? 0);
       let status = explicit ? explicit.status : (paused ? 'PAUSED' : litres > 0 ? 'SCHEDULED' : 'OFF');
+
+      // Keep the dispatch board focused on today's actual stops. A customer's
+      // active weekly plan may have no delivery on this weekday.
+      if (status === 'OFF') continue;
+
+      if (!areas[area]) areas[area] = [];
 
       if (status === 'DELIVERED') deliveredCount++;
       if (status === 'SCHEDULED') scheduledCount++;
@@ -87,3 +92,4 @@ export async function GET() {
     return NextResponse.json({ error: 'Failed to fetch list' }, { status: 500 });
   }
 }
+
