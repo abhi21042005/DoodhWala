@@ -10,20 +10,21 @@ import { useUiStore } from '@/stores/uiStore';
 export default function AdminTodayDeliveriesPage() {
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
   const [processing, setProcessing] = useState(false);
   const [uploadingId, setUploadingId] = useState(null);
   const addToast = useUiStore((s) => s.addToast);
 
   const fetchTodayList = async () => {
     setLoading(true);
+    setError('');
     try {
       const res = await fetch('/api/admin/today-list');
-      if (res.ok) {
-        const json = await res.json();
-        setData(json);
-      }
+      const json = await res.json();
+      if (!res.ok) throw new Error(json.error || 'Failed to load today’s deliveries.');
+      setData(json);
     } catch (err) {
-      console.error(err);
+      setError(err.message || 'Could not load today’s delivery list.');
     } finally {
       setLoading(false);
     }
@@ -35,11 +36,11 @@ export default function AdminTodayDeliveriesPage() {
     const loadTodayList = async () => {
       try {
         const res = await fetch('/api/admin/today-list');
-        if (!res.ok) throw new Error('Failed to load today’s deliveries.');
         const json = await res.json();
+        if (!res.ok) throw new Error(json.error || 'Failed to load today’s deliveries.');
         if (active) setData(json);
       } catch (err) {
-        if (active) console.error(err);
+        if (active) setError(err.message || 'Could not load today’s delivery list.');
       } finally {
         if (active) setLoading(false);
       }
@@ -116,14 +117,26 @@ export default function AdminTodayDeliveriesPage() {
     );
   }
 
+  if (error && !data) {
+    return (
+      <Card className="mx-auto max-w-2xl border-red-200 p-8 text-center">
+        <span className="mx-auto mb-3 grid h-11 w-11 place-items-center rounded-full bg-red-50 text-lg font-bold text-red-700" aria-hidden="true">!</span>
+        <h2 className="font-serif text-xl font-bold text-gray-900">Dispatch list unavailable</h2>
+        <p role="alert" className="mt-2 text-sm leading-6 text-gray-600">{error}</p>
+        <Button className="mt-5" onClick={fetchTodayList}>Try again</Button>
+      </Card>
+    );
+  }
+
   const { areas = {}, totals = {} } = data || {};
 
   return (
     <div className="space-y-6">
       {/* Top Banner & Batch Button */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-5 rounded-xl border border-gray-200">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-2xl border border-gray-200 bg-white p-5 shadow-sm sm:p-6">
         <div>
-          <h2 className="text-xl font-bold font-serif text-gray-900">
+          <span className="dw-eyebrow">Milk delivery operations</span>
+          <h2 className="mt-1 text-xl font-bold font-serif text-gray-900 sm:text-2xl">
             Today&apos;s Dispatch Rounds ({totals.formattedDate || 'Today'})
           </h2>
           <p className="text-xs text-gray-600 mt-1">
@@ -142,33 +155,35 @@ export default function AdminTodayDeliveriesPage() {
       </div>
 
       {/* Summary KPI Counters */}
-      <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-5 gap-3">
-        <Card className="p-4 text-center">
-          <span className="text-[10px] font-mono uppercase text-gray-400 block">Total Litres</span>
-          <span className="text-2xl font-bold font-mono text-gray-900">{totals.totalLitres ?? 0} L</span>
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-5">
+        <Card className="p-4 text-center sm:p-5">
+          <span className="block text-[10px] font-semibold uppercase tracking-[.12em] text-gray-500">Total Litres</span>
+          <span className="mt-1 block font-mono text-2xl font-bold text-gray-900">{totals.totalLitres ?? 0} L</span>
         </Card>
-        <Card className="p-4 text-center border-l-4 border-l-green-deep">
-          <span className="text-[10px] font-mono uppercase text-gray-400 block">Scheduled</span>
-          <span className="text-2xl font-bold font-mono text-green-deep">{totals.scheduledCount ?? 0}</span>
+        <Card className="border-l-4 border-l-green-deep p-4 text-center sm:p-5">
+          <span className="block text-[10px] font-semibold uppercase tracking-[.12em] text-gray-500">Scheduled</span>
+          <span className="mt-1 block font-mono text-2xl font-bold text-green-deep">{totals.scheduledCount ?? 0}</span>
         </Card>
-        <Card className="p-4 text-center border-l-4 border-l-green-deep">
-          <span className="text-[10px] font-mono uppercase text-gray-400 block">Delivered</span>
-          <span className="text-2xl font-bold font-mono text-green-deep">{totals.deliveredCount ?? 0}</span>
+        <Card className="border-l-4 border-l-green-deep p-4 text-center sm:p-5">
+          <span className="block text-[10px] font-semibold uppercase tracking-[.12em] text-gray-500">Delivered</span>
+          <span className="mt-1 block font-mono text-2xl font-bold text-green-deep">{totals.deliveredCount ?? 0}</span>
         </Card>
-        <Card className="p-4 text-center border-l-4 border-l-red-soft">
-          <span className="text-[10px] font-mono uppercase text-gray-400 block">Missed / Failed</span>
-          <span className="text-2xl font-bold font-mono text-red-soft">{totals.missedCount ?? 0}</span>
+        <Card className="border-l-4 border-l-red-soft p-4 text-center sm:p-5">
+          <span className="block text-[10px] font-semibold uppercase tracking-[.12em] text-gray-500">Missed / Failed</span>
+          <span className="mt-1 block font-mono text-2xl font-bold text-red-soft">{totals.missedCount ?? 0}</span>
         </Card>
-        <Card className="p-4 text-center border-l-4 border-l-terracotta">
-          <span className="text-[10px] font-mono uppercase text-gray-400 block">Paused</span>
-          <span className="text-2xl font-bold font-mono text-terracotta">{totals.pausedCount ?? 0}</span>
+        <Card className="border-l-4 border-l-terracotta p-4 text-center sm:p-5">
+          <span className="block text-[10px] font-semibold uppercase tracking-[.12em] text-gray-500">Paused</span>
+          <span className="mt-1 block font-mono text-2xl font-bold text-terracotta">{totals.pausedCount ?? 0}</span>
         </Card>
       </div>
 
       {/* Deliveries Grouped by Area */}
       {Object.keys(areas).length === 0 ? (
-        <Card className="p-8 text-center text-sm text-gray-500">
-          No scheduled deliveries found for today.
+        <Card className="p-8 text-center text-sm text-gray-600">
+          <span className="mx-auto mb-3 grid h-12 w-12 place-items-center rounded-full bg-green-light/40 text-xl" aria-hidden="true">✓</span>
+          <strong className="block font-serif text-lg text-gray-900">No scheduled deliveries today</strong>
+          <span className="mt-1 block">New active customer schedules will appear here when they have a delivery planned for today.</span>
         </Card>
       ) : (
         Object.entries(areas).map(([areaName, deliveries]) => (
@@ -182,7 +197,7 @@ export default function AdminTodayDeliveriesPage() {
 
             <Card className="overflow-hidden">
               <div className="overflow-x-auto">
-                <table className="w-full text-sm text-left">
+                <table className="min-w-[900px] w-full text-sm text-left">
                   <thead>
                     <tr className="bg-gray-50 border-b border-gray-200 text-xs font-semibold uppercase text-gray-500">
                       <th className="py-3 px-4">Customer</th>
@@ -227,6 +242,16 @@ export default function AdminTodayDeliveriesPage() {
                         <td className="py-3 px-4 text-right">
                           {item.deliveryId ? (
                             <div className="flex items-center justify-end gap-2">
+                              {item.proofUrl && (
+                                <a
+                                  href={item.proofUrl}
+                                  target="_blank"
+                                  rel="noreferrer"
+                                  className="text-xs font-semibold text-green-deep underline-offset-2 hover:underline"
+                                >
+                                  View proof
+                                </a>
+                              )}
                               {/* File Upload for proof */}
                               <label
                                 className={`text-xs px-2 py-1 rounded border border-gray-300 bg-white hover:bg-cream-dark cursor-pointer ${

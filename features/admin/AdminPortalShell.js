@@ -4,8 +4,8 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 
 const ADMIN_LINKS = [
-  { href: '/admin', label: 'Overview' },
-  { href: '/admin/deliveries', label: "Today's Deliveries" },
+  { href: '/admin/deliveries', label: "Today's Dispatch" },
+  { href: '/admin/overview', label: 'Subscribers & Overview' },
   { href: '/admin/customers', label: 'Customers & Plans' },
   { href: '/admin/analytics', label: 'Analytics' },
   { href: '/admin/products', label: 'Milk Prices' },
@@ -27,12 +27,12 @@ export default function AdminPortalShell({ children, userName }) {
         <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
           <div>
             <span className="block text-[10px] font-mono uppercase tracking-[.18em] text-green-light">
-              DoodhWala Administration
+              Dairy owner administration
             </span>
-            <h1 className="mt-1 font-serif text-2xl font-bold sm:text-3xl">Admin Portal</h1>
-            <p className="mt-1 text-sm text-gray-600">Signed in as {userName}</p>
+            <h1 className="mt-1 font-serif text-2xl font-bold sm:text-3xl">DoodhWala Farm Dispatch</h1>
+            <p className="mt-1 text-sm text-gray-600">Dairy operations · Signed in as {userName}</p>
           </div>
-          <Link href="/" className="text-xs font-semibold text-green-light hover:underline">View customer website ↗</Link>
+          <Link href="/" className="relative z-10 text-xs font-semibold text-green-light hover:underline">View customer website ↗</Link>
         </div>
 
         <nav aria-label="Admin sections" className="flex flex-wrap gap-2">
